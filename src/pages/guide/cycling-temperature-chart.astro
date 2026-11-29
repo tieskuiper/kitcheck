@@ -4,6 +4,7 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import PageHero from "../../components/ui/PageHero.astro";
 import CtaBand from "../../components/ui/CtaBand.astro";
+import AboutAdvice from "../../components/guide/AboutAdvice.astro";
 import SectionHead from "../../components/ui/SectionHead.astro";
 import KitTable from "../../components/guide/KitTable.astro";
 import FaqList from "../../components/guide/FaqList.astro";
@@ -109,6 +110,7 @@ const crumbs = [
 
   <FaqList faq={faq} lead="How to read the chart, and how effort and the feels-like temperature change it." />
 
+  <AboutAdvice />
   <CtaBand
     title="Your ride is never one temperature"
     text="The calculator reads the hourly forecast for your location and ride window, and tells you what to wear for the whole ride."

@@ -25,7 +25,7 @@ export const TEMP_PAGES: { tempC: number; intro: string }[] = [
   },
   {
     tempC: 0,
-    intro: "Zero degrees is proper winter riding. The cold itself is manageable; it's the wind you make by riding that bites, especially on your hands and feet. Layer up fully, accept feeling a bit cold for the first ten minutes, and keep the pace steady so you don't soak your base layer on the first climb.",
+    intro: "At 0°C it's full winter kit: a thermal base layer under a winter jersey or softshell, thermal bib tights, and thermal gloves and overshoes over thermal socks, waterproof ones if rain is likely. The cold itself is manageable; it's the wind you make by riding that bites, especially on your hands and feet. Layer up fully, accept feeling a bit cold for the first ten minutes, and keep the pace steady so you don't soak your base layer on the first climb.",
   },
   {
     tempC: 5,

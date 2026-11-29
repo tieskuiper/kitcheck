@@ -5,6 +5,7 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import PageHero from "../../components/ui/PageHero.astro";
 import SectionHead from "../../components/ui/SectionHead.astro";
 import CtaBand from "../../components/ui/CtaBand.astro";
+import AboutAdvice from "../../components/guide/AboutAdvice.astro";
 import FaqList from "../../components/guide/FaqList.astro";
 import { TEMP_PAGES, kitAt, conditionsAt, toF, pathFor } from "../../lib/guideData";
 import { KIT_ITEM_PAGES, CONDITION_PAGES } from "../../lib/guideContent";
@@ -155,6 +156,7 @@ const faq = [
   </section>
 
   <FaqList faq={faq} />
+  <AboutAdvice />
   <CtaBand />
   <SiteFooter slot="footer" />
 </Base>

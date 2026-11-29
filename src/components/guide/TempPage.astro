@@ -8,6 +8,7 @@ import PageHero from "../ui/PageHero.astro";
 import AnswerCard from "../ui/AnswerCard.astro";
 import SectionHead from "../ui/SectionHead.astro";
 import CtaBand from "../ui/CtaBand.astro";
+import AboutAdvice from "./AboutAdvice.astro";
 import { IconArrowRight } from "@central-icons-react/round-outlined-radius-3-stroke-2";
 import { IconRacingFlag, IconBlip, IconWind, IconRainy, IconSnowFlakes, IconSun } from "@central-icons-react/round-outlined-radius-3-stroke-2";
 import {
@@ -88,6 +89,11 @@ const relatedGuides = [
   ...CONDITION_PAGES.filter((p) => p.slug === season),
 ];
 
+// Variations with a guide of their own link to it
+const VARIATION_LINKS: Record<string, { href: string; label: string }> = {
+  wind: { href: "/guide/what-to-wear-cycling-in-wind/", label: "Cycling in the wind" },
+  rain: { href: "/guide/what-to-wear-cycling-in-the-rain/", label: "Cycling in the rain" },
+};
 const VARIATION_ICONS: Record<string, typeof IconWind> = { race: IconRacingFlag, easy: IconBlip, wind: IconWind, rain: IconRainy, cold: IconSnowFlakes, warm: IconSun };
 
 const crumbs = [
@@ -120,7 +126,7 @@ const crumbs = [
     lead={intro}
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "Kit guide", href: "/guide/" }, { name: label }]}
   >
-    <div class="w-full"><AnswerCard text={answer} /></div>
+    <div slot="answer"><AnswerCard text={answer} /></div>
     <Fragment slot="aside">
       <KitCard kitResult={kit} score={score} unit="C" />
       <p class="text-xs text-text-light mt-3 px-1">
@@ -173,6 +179,9 @@ const crumbs = [
               ) : (
                 <p class="text-sm text-text-mid">No change: same kit as above.</p>
               )}
+              {VARIATION_LINKS[v.key] && (
+                <a href={VARIATION_LINKS[v.key].href} class="inline-flex items-center gap-1 font-head text-[13px] font-semibold text-coral mt-4 hover:opacity-75">{VARIATION_LINKS[v.key].label} <IconArrowRight size={14} /></a>
+              )}
             </div>
           );
         })}
@@ -221,6 +230,7 @@ const crumbs = [
     </div>
   </section>
 
+  <AboutAdvice />
   <CtaBand title={`It's never exactly ${label} for the whole ride`} />
   <SiteFooter slot="footer" />
 </Base>

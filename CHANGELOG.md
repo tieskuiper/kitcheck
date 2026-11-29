@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- SEO scan follow-up: the short answer now sits directly under the H1 on temperature and kit item pages (answer first); the 0°C intro opens with the kit
+- Every guide page ends with an "About this advice" block: same rules as the calculator, link to How it works and About, brand-neutral, Open-Meteo, last checked date
+- Homepage says who makes kitcheck.cc, with a link to About
+- Wind and rain variations on temperature pages link to their guides; wind guide added to the footer
+- Rain guide title shortened to 62 characters
+
 ## [1.4.0] - 2026-11-24
 
 ### Added
