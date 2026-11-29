@@ -1,0 +1,24 @@
+---
+/**
+ * "About this advice": who is behind the guide pages and where the numbers come from.
+ * No personal byline (owner decision); the About page names the maker.
+ */
+import { CONTENT_UPDATED } from "../../lib/site";
+
+const checked = new Date(CONTENT_UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<section class="bg-bg border-t border-border">
+  <div class="container py-12 md:py-16">
+    <div class="max-w-3xl bg-white rounded-2xl border border-border p-6 sm:p-7">
+      <h2 class="font-head text-[11px] font-semibold tracking-[0.08em] uppercase text-coral mb-3">About this advice</h2>
+      <p class="text-[15px] text-text-mid leading-relaxed">
+        The kit on this page comes from the same rules as the kitcheck.cc calculator: the feels-like temperature from the forecast, how hard you ride and how warm you run.
+        Every rule and threshold is explained in <a href="/how-it-works/" class="text-coral">How it works</a>.
+        kitcheck.cc is made by a road cyclist in the Netherlands and is <a href="/about/" class="text-coral">independent and brand-neutral</a>: no product recommendations, affiliate links or ads.
+        Forecasts come from <a href="https://open-meteo.com/" rel="noopener" class="text-coral">Open-Meteo</a>.
+      </p>
+      <p class="text-[13px] text-text-light mt-3">Last checked <time datetime={CONTENT_UPDATED}>{checked}</time></p>
+    </div>
+  </div>
+</section>

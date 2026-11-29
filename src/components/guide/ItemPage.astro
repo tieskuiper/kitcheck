@@ -6,6 +6,7 @@ import PageHero from "../ui/PageHero.astro";
 import AnswerCard from "../ui/AnswerCard.astro";
 import SectionHead from "../ui/SectionHead.astro";
 import CtaBand from "../ui/CtaBand.astro";
+import AboutAdvice from "./AboutAdvice.astro";
 import { IconArrowRight } from "@central-icons-react/round-outlined-radius-3-stroke-2";
 import FaqList from "./FaqList.astro";
 import EffortRanges from "./EffortRanges.astro";
@@ -69,7 +70,7 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
     lead={page.intro[0]}
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "Kit guide", href: "/guide/" }, { name: page.label }]}
   >
-    <div class="w-full"><AnswerCard text={answer} /></div>
+    <div slot="answer"><AnswerCard text={answer} /></div>
     <Fragment slot="aside">
       <div class="flex flex-col gap-3">
         <EffortRanges match={page.match} overrides={page.overrides} label={extra ? page.name.charAt(0).toUpperCase() + page.name.slice(1) : page.label} />
@@ -143,6 +144,7 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
     </div>
   </section>
 
+  <AboutAdvice />
   <CtaBand />
   <SiteFooter slot="footer" />
 </Base>

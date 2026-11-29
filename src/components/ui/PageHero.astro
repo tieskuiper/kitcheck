@@ -31,6 +31,7 @@ const updated = new Date(CONTENT_UPDATED).toLocaleDateString("en-GB", { day: "nu
           <h1 class="font-head text-[2.125rem] md:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.06] text-text text-balance">
             <Fragment set:html={title} />
           </h1>
+          {Astro.slots.has("answer") && <div class="mt-6"><slot name="answer" /></div>}
           {lead && <p class="text-lg text-text-mid leading-relaxed mt-5 max-w-xl">{lead}</p>}
           {byline && (
             <p class="text-[13px] text-text-light mt-4">

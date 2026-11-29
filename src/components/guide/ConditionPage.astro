@@ -5,6 +5,7 @@ import SiteFooter from "../SiteFooter.astro";
 import PageHero from "../ui/PageHero.astro";
 import SectionHead from "../ui/SectionHead.astro";
 import CtaBand from "../ui/CtaBand.astro";
+import AboutAdvice from "./AboutAdvice.astro";
 import FaqList from "./FaqList.astro";
 import KitTable from "./KitTable.astro";
 import { CONDITION_PAGES, KIT_ITEM_PAGES, type ConditionPage } from "../../lib/guideContent";
@@ -148,6 +149,7 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
     </div>
   </section>
 
+  <AboutAdvice />
   <CtaBand />
   <SiteFooter slot="footer" />
 </Base>

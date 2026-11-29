@@ -191,7 +191,7 @@ export const CONDITION_PAGES: ConditionPage[] = [
       { value: '15°C', text: '59°F: below this at a moderate pace, a proper waterproof jacket' },
     ],
     title: 'What to wear cycling in the rain: kit by temperature',
-    metaTitle: 'What to Wear Cycling in the Rain: Kit by Temperature | kitcheck.cc',
+    metaTitle: 'What to Wear Cycling in the Rain, by Temperature | kitcheck.cc',
     description: 'Rain clothing for road cycling, scaled to the temperature: waterproof jacket or packable, gloves, overshoes, legs, head and eyes, plus bike prep and riding in the wet.',
     intro: "What to wear cycling in the rain depends mostly on how cold it is. In cold rain you want a proper waterproof jacket, waterproof gloves and waterproof overshoes; in mild rain a packable rain jacket and light rain overshoes are enough; in warm rain the jacket is optional. Your legs follow the temperature, not the rain. Cold rain is the most dangerous weather for a road cyclist, because wet hands and feet go numb fast, so the real question is: how cold will it be when I'm wet?",
     sections: [
