@@ -50,8 +50,9 @@ export function setConsent(status: ConsentStatus) {
 
 /** Inject gtag.js. Only ever called after an explicit Accept. */
 export function loadAnalytics() {
+  // Clear a Decline from earlier in this page view, also when gtag.js was never loaded
+  window[`ga-disable-${GA_ID}`] = false
   if (window.gtag) {
-    window[`ga-disable-${GA_ID}`] = false
     window.gtag('consent', 'update', { analytics_storage: 'granted' })
     return
   }

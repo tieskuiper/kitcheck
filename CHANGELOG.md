@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-11-30
+
+### Fixed
+- Analytics: the `recommendation_shown` parameter `source` is renamed to `location_mode`; GA4 read it as the traffic source, so "gpx" and "location" showed up as session sources
+- Analytics: declining and then accepting on the same page now starts Google Analytics straight away (the earlier Decline kept it switched off until the next page)
+- Privacy policy lists the scroll and outbound-click events that Google Analytics records
+
 ## [1.4.2] - 2026-11-30
 
 ### Fixed
