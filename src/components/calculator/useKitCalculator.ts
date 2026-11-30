@@ -319,7 +319,7 @@ export function useKitCalculator() {
     if (!kitResult || !score) return
     track('recommendation_shown', {
       conditions: score.label, score: kitResult.score, feels_like_c: kitResult.feelsLikeC, rain: kitResult.rain ?? 'none', intensity, warmth_bias: warmthBias,
-      ride_hours: rideDuration, source: gpxRoute ? 'gpx' : 'location',
+      ride_hours: rideDuration, location_mode: gpxRoute ? 'gpx' : 'location',
     }, 1500)
   }, [kitResult])
 
