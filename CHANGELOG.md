@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-11-30
+
 ### Fixed
 - XML sitemaps send `X-Robots-Tag: noindex`, so Google stops listing `sitemap-index.xml` and `sitemap-0.xml` as indexed pages (they still work as sitemaps)
 
