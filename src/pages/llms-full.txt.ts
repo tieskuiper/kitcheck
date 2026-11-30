@@ -5,6 +5,7 @@
 import type { APIRoute } from 'astro'
 import { TEMP_PAGES, ZONES, ZONE_LABELS, kitAt, kitSentence, variationsAt, toF, pathFor } from '../lib/guideData'
 import { KIT_ITEM_PAGES, CONDITION_PAGES } from '../lib/guideContent'
+import { PRINCIPLES, GUIDE_FAQ } from '../lib/guideHub'
 import { itemRanges, itemRangesByIntensity, itemSentence, rangePhrase } from '../lib/kitRanges'
 import { abs, CONTENT_UPDATED } from '../lib/site'
 import type { KitResult } from '../lib/kitLogic'
@@ -35,6 +36,10 @@ export const GET: APIRoute = () => {
     }
     out.push('')
   }
+
+  out.push('## How to dress for cycling', `Source: ${abs('/guide/')}`, '')
+  for (const p of PRINCIPLES) out.push(`### ${p.heading}`, p.body, '')
+  out.push(...GUIDE_FAQ.flatMap(f => [`Q: ${f.q}`, `A: ${f.a}`, '']))
 
   out.push('## When to wear each piece of kit', '')
   for (const p of KIT_ITEM_PAGES) {

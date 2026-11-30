@@ -1,25 +1,54 @@
 ---
+/**
+ * The main guide: "what to wear cycling", temperature by temperature.
+ * One complete page for the head term (competitors rank with a single long guide), with
+ * kit generated from kitLogic and links down to the temperature, kit item and condition pages.
+ */
 import Base from "../../layouts/Base.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import PageHero from "../../components/ui/PageHero.astro";
+import AnswerCard from "../../components/ui/AnswerCard.astro";
 import SectionHead from "../../components/ui/SectionHead.astro";
 import CtaBand from "../../components/ui/CtaBand.astro";
 import AboutAdvice from "../../components/guide/AboutAdvice.astro";
 import FaqList from "../../components/guide/FaqList.astro";
-import { TEMP_PAGES, kitAt, conditionsAt, toF, pathFor } from "../../lib/guideData";
+import KitTable from "../../components/guide/KitTable.astro";
+import { kitAt, conditionsAt, toF, fmtTemp, ZONES, ZONE_LABELS } from "../../lib/guideData";
 import { KIT_ITEM_PAGES, CONDITION_PAGES } from "../../lib/guideContent";
+import { BANDS, PRINCIPLES, GUIDE_FAQ } from "../../lib/guideHub";
 import { itemRanges, rangePhrase } from "../../lib/kitRanges";
-import { abs, breadcrumbNode, faqNode } from "../../lib/site";
-import { TIER_ACCENT, TIER_BG, CAT_ICONS } from "../../components/calculator/constants";
+import { abs, articleNode, breadcrumbNode, faqNode, CONTENT_PUBLISHED } from "../../lib/site";
+import { TIER_ACCENT, CAT_ICONS } from "../../components/calculator/constants";
 import { IconRainy, IconWind, IconSnowFlakes, IconSun, IconClock, IconArrowRight } from "@central-icons-react/round-outlined-radius-3-stroke-2";
 
-// One headline per temperature: the upper body and legs items say most
-const temps = TEMP_PAGES.map(({ tempC }) => {
-  const kit = kitAt(tempC);
-  const pick = (z: "torso" | "legs") => kit[z].items.filter((i) => !i.optional).map((i) => i.name);
-  return { tempC, label: conditionsAt(tempC).label, headline: [...pick("torso").slice(0, 1), ...pick("legs")].join(" + ") };
-});
+const canonical = abs("/guide/");
+const title = "What to wear cycling, temperature by temperature";
+const description = "What to wear cycling at every temperature, from below freezing to 30°C (86°F): kit per temperature, layering, hands and feet, effort, rain and wind. In °C and °F.";
+
+const bands = BANDS.map((b) => ({ ...b, kit: kitAt(b.tempC), label: conditionsAt(b.tempC).label }));
+
+// Short answer from the calculator's own switch points (moderate pace), so it can't drift
+const rangeOf = (slug: string, extra = false) => {
+  const p = KIT_ITEM_PAGES.find((x) => x.slug === slug)!;
+  return itemRanges(extra ? p.extra!.match : p.match, { ...p.overrides, intensity: "moderate" });
+};
+const tightsTo = rangeOf("bib-tights-or-bib-shorts").required!.to!;
+const legWarmersTo = rangeOf("bib-tights-or-bib-shorts", true).required!.to!;
+const armWarmers = rangeOf("when-to-wear-arm-and-knee-warmers");
+const summerFrom = armWarmers.optional?.to ?? armWarmers.required!.to!;
+const answer =
+  `Dress for the feels-like temperature and start slightly cold. At a moderate pace: below ${fmtTemp(tightsTo)}, bib tights, winter layers and warm gloves and overshoes. ` +
+  `From ${tightsTo} to ${legWarmersTo}°C, a long-sleeve jersey with bib shorts and leg warmers. ` +
+  `From ${legWarmersTo} to ${summerFrom}°C, a short-sleeve jersey with arm and knee warmers, optional at the warmer end. ` +
+  `Above ${fmtTemp(summerFrom)}, a summer jersey and bib shorts. Ride harder and you can usually go a layer lighter, except near freezing.`;
+
+const tableRows = bands.map((b) => ({
+  label: `${b.tempC}°C`,
+  sublabel: `${toF(b.tempC)}°F`,
+  href: b.href.includes("degrees") ? b.href : undefined,
+  kit: b.kit,
+}));
 
 const items = KIT_ITEM_PAGES.map((p) => {
   const r = itemRanges(p.match, { ...p.overrides, intensity: "moderate" });
@@ -27,52 +56,21 @@ const items = KIT_ITEM_PAGES.map((p) => {
 });
 
 const CONDITION_ICONS = { rain: IconRainy, wind: IconWind, snow: IconSnowFlakes, sun: IconSun, clock: IconClock };
-
-const faq = [
-  {
-    q: "When do I need a cycling gilet?",
-    a: "A gilet is worth it when the wind is strong (over about 25 km/h, 16 mph) and it is cool rather than cold, up to about 18°C (64°F), or on routes with long descents. It keeps your core warm without overheating on climbs, and packs into a jersey pocket easily. In rain, swap it for a waterproof jacket instead.",
-  },
-  {
-    q: "What cycling kit do I need for riding in rain?",
-    a: "It depends on the temperature. Below about 15°C you want a proper waterproof jacket, and below 10°C waterproof gloves and overshoes too, because cold and wet hands and feet go numb fast. In mild rain a packable jacket is enough, with thin rain overshoes if you want dry shoes. Above about 22°C many riders skip the jacket altogether. kitcheck.cc reads the rain chance from the forecast and scales the rain kit to the temperature.",
-  },
-  {
-    q: "Does ride intensity affect what cycling kit I need?",
-    a: "Yes — a hard effort can feel 4–8°C warmer than an easy ride, so you need fewer layers on your body, except near freezing, where kitcheck.cc keeps the winter layers and mentions the lighter option. Your hands and feet don't warm up nearly as much, though: even when racing in the cold you still want proper gloves and overshoes. kitcheck.cc adjusts the body layers fully for your effort level and the gloves and overshoes only partly.",
-  },
-  {
-    q: "Should I wear bib shorts or bib tights?",
-    a: "Bib tights below about 8°C, then bib shorts with leg warmers from 8–11°C, and bib shorts with knee warmers for the 11–14°C range. Above 14°C bib shorts alone are usually fine, with knee warmers optional if it feels fresh. Strong wind pushes those thresholds up. kitcheck.cc picks the right option based on your actual conditions.",
-  },
-];
+const faq = GUIDE_FAQ;
 ---
 
 <Base
-  title="What to Wear Cycling by Temperature (°C and °F) | kitcheck.cc"
-  description="What to wear cycling at every temperature, from -5°C (23°F) to 25°C (77°F). Kit lists per temperature, an interactive chart, and kit for rain, wind, winter, summer and when to set off."
-  canonical="https://kitcheck.cc/guide/"
+  title="What to Wear Cycling by Temperature: Full Guide | kitcheck.cc"
+  description={description}
+  canonical={canonical}
+  article
+  published={CONTENT_PUBLISHED}
   schema={[
-    {
-      "@type": "CollectionPage",
-      "@id": `${abs("/guide/")}#page`,
-      url: abs("/guide/"),
-      name: "What to wear cycling at any temperature",
-      isPartOf: { "@id": `${abs("/")}#website` },
-      mainEntity: {
-        "@type": "ItemList",
-        itemListElement: [
-          { url: abs("/guide/cycling-temperature-chart/"), name: "Cycling clothing temperature chart" },
-          ...TEMP_PAGES.map((p) => ({ url: abs(pathFor(p.tempC)), name: `What to wear cycling at ${p.tempC}°C (${toF(p.tempC)}°F)` })),
-          ...KIT_ITEM_PAGES.map((p) => ({ url: abs(`/guide/${p.slug}/`), name: p.title })),
-          ...CONDITION_PAGES.map((p) => ({ url: abs(`/guide/${p.slug}/`), name: p.title })),
-        ].map((it, i) => ({ "@type": "ListItem", position: i + 1, ...it })),
-      },
-    },
+    articleNode({ url: canonical, headline: title, description, lang: "en", published: CONTENT_PUBLISHED }),
     faqNode(faq),
     breadcrumbNode([
       { name: "kitcheck.cc", url: abs("/") },
-      { name: "Kit guide", url: abs("/guide/") },
+      { name: "What to wear cycling", url: canonical },
     ]),
   ]}
 >
@@ -81,53 +79,111 @@ const faq = [
   </SiteHeader>
 
   <PageHero
+    byline
     eyebrow="Kit guide"
-    title="What to wear cycling, <span class='text-coral'>at any temperature</span>"
-    lead="What to wear at each temperature, when each piece of kit comes in, and what changes with rain, wind, cold and heat."
-    crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "Kit guide" }]}
+    title="What to wear cycling, <span class='text-coral'>temperature by temperature</span>"
+    lead="A complete guide for road cyclists: the kit for every temperature from below freezing to real heat, how to layer, and what changes with effort, wind and rain. Every kit list comes from the same rules as the kitcheck.cc calculator."
+    crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling" }]}
   >
-    <a href="/guide/cycling-temperature-chart/" class="btn-primary py-3! px-5! text-[14px]!">Open the temperature chart</a>
-    <a href="/" class="btn-secondary-outline py-3! px-5! text-[14px]!">Use the calculator</a>
+    <div slot="answer"><AnswerCard text={answer} /></div>
+    <a href="#by-temperature" class="btn-primary py-3! px-5! text-[14px]!">Find your temperature</a>
+    <a href="/" class="btn-secondary-outline py-3! px-5! text-[14px]!">Check your ride</a>
   </PageHero>
 
-  <!-- BY TEMPERATURE: a scale from cold to hot -->
+  <!-- AT A GLANCE -->
   <section class="bg-bg">
     <div class="container py-16 md:py-20">
-      <SectionHead eyebrow="By temperature" title="Pick your temperature" lead="Feels-like temperature, moderate pace, light wind and no rain." />
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-        {temps.map((t) => (
-          <a href={pathFor(t.tempC)} class="group relative flex flex-col bg-white rounded-2xl border border-border overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.18)] transition-all">
-            <span class="flex flex-col flex-1 p-4">
-              <span class="font-head font-bold text-[1.75rem] tracking-tight text-text leading-none">{t.tempC}°C</span>
-              <span class="text-xs text-text-light mt-1">{toF(t.tempC)}°F</span>
-              <span class="inline-flex w-fit font-head text-[10px] font-bold tracking-[0.07em] uppercase rounded-full px-2 py-0.5 mt-3" style={`color:${TIER_ACCENT[t.label]};background:${TIER_BG[t.label]}`}>{t.label}</span>
-              <span class="text-[13px] text-text-mid leading-snug mt-3 flex-1">{t.headline}</span>
-              <span class="inline-flex items-center gap-1 font-head text-[12px] font-semibold text-coral mt-3 group-hover:translate-x-0.5 transition-transform">Full kit <IconArrowRight size={13} /></span>
-            </span>
-          </a>
-        ))}
-      </div>
-
+      <SectionHead
+        id="at-a-glance"
+        eyebrow="At a glance"
+        title="What to wear cycling by temperature"
+        lead="Feels-like temperature, moderate pace, light wind and no rain. Click a temperature for the full kit list, with what changes for effort, wind and rain."
+      />
+      <KitTable rows={tableRows} caption="Optional items in grey. Generated from the same logic as the calculator." />
+      <p class="text-sm text-text-mid mt-4">
+        Want every degree from -10°C to 35°C? Use the <a href="/guide/cycling-temperature-chart/" class="text-coral">interactive temperature chart</a>.
+      </p>
     </div>
   </section>
 
-  <!-- KIT ITEMS -->
+  <!-- TEMPERATURE BY TEMPERATURE -->
   <section class="bg-white border-y border-border">
     <div class="container py-16 md:py-24">
-      <SectionHead eyebrow="By piece of kit" title="When to wear what" lead="The temperature where each piece of kit comes in, at a moderate pace. Every page shows the range per effort level." />
+      <SectionHead
+        id="by-temperature"
+        eyebrow="Temperature by temperature"
+        title="What to wear at each temperature"
+        lead="The kit the calculator recommends at each feels-like temperature (moderate pace, light wind, no rain), and what to keep in mind."
+      />
+      <div class="divide-y divide-border border-y border-border">
+        {bands.map((b) => (
+          <article id={`t${b.tempC}`} class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-6 lg:gap-12 py-8 md:py-10">
+            <div>
+              <p class="flex items-center gap-2 font-head text-[11px] font-semibold tracking-[0.08em] uppercase text-text-light">
+                <span class="size-2 rounded-full" style={`background:${TIER_ACCENT[b.label]}`}></span>
+                {b.heading}
+              </p>
+              <h2 class="font-head font-bold text-2xl md:text-[1.75rem] tracking-tight text-text mt-2">
+                {b.tempC >= 30 ? `${b.tempC}°C (${toF(b.tempC)}°F) and hotter` : b.tempC < 0 ? `Below 0°C (32°F)` : `Around ${b.tempC}°C (${toF(b.tempC)}°F)`}
+              </h2>
+              <p class="text-[15px] text-text-mid leading-relaxed mt-3">{b.note}</p>
+              <a href={b.href} class="inline-flex items-center gap-1 font-head text-[13px] font-semibold text-coral mt-4 hover:opacity-75">{b.linkLabel} <IconArrowRight size={14} /></a>
+            </div>
+            <dl class="bg-bg rounded-2xl border border-border divide-y divide-border self-start">
+              {ZONES.map((z) => {
+                const zoneItems = b.kit[z].items.filter((i) => i.name !== "Helmet");
+                return (
+                  <div class="grid grid-cols-[110px_1fr] gap-3 px-4 sm:px-5 py-3">
+                    <dt class="font-head text-[10px] font-bold tracking-[0.07em] uppercase text-text-light pt-0.5">{ZONE_LABELS[z]}</dt>
+                    <dd class="text-sm leading-snug">
+                      {zoneItems.length ? zoneItems.map((i) => (
+                        <span class="block">
+                          {i.optional
+                            ? <span class="text-text-light">{i.name} <span class="text-[11px]">(optional)</span></span>
+                            : <span class="text-text">{i.name}</span>}
+                        </span>
+                      )) : <span class="text-text-light">Helmet only</span>}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="bg-bg">
+    <div class="container py-16 md:py-24">
+      <SectionHead eyebrow="How to dress" title="Six rules for dressing on the bike" lead="What holds at every temperature, and what the calculator takes into account for you." />
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        {PRINCIPLES.map((p, i) => (
+          <article class="bg-white rounded-2xl border border-border p-6 sm:p-7">
+            <span class="font-head text-[11px] font-bold tracking-[0.08em] text-coral">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="font-head font-bold text-lg text-text mt-2 mb-2">{p.heading}</h3>
+            <p class="text-[15px] text-text-mid leading-relaxed">{p.body}</p>
+            {p.link && <a href={p.link.href} class="inline-flex items-center gap-1 font-head text-[13px] font-semibold text-coral mt-3 hover:opacity-75">{p.link.label} <IconArrowRight size={14} /></a>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONDITIONS -->
+  <section class="bg-white border-y border-border">
+    <div class="container py-16 md:py-24">
+      <SectionHead eyebrow="By weather" title="Rain, wind, seasons and timing" lead="What changes when the weather does, and when to set off." />
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        {items.map((p) => {
-          const Icon = CAT_ICONS[p.zone];
+        {CONDITION_PAGES.map((p) => {
+          const Icon = CONDITION_ICONS[p.icon];
           return (
-            <a href={`/guide/${p.slug}/`} class="group flex items-start gap-3.5 bg-bg rounded-2xl border border-border p-4 hover:border-text-light transition-colors">
-              <span class="flex items-center justify-center size-10 rounded-xl bg-white border border-border text-coral shrink-0"><Icon size={18} /></span>
-              <span class="min-w-0">
-                <span class="block font-head font-bold text-[15px] text-text">{p.label}</span>
-                <span class="block text-[13px] text-text-mid mt-0.5">
-                  {p.range ? <>{p.optionalOnly ? "Optional at " : ""}{rangePhrase(p.range)}</> : "Depends on conditions"}
-                  {p.condition && <span class="text-text-light"> {p.condition.replace(/ \(.*\)$/, "")}</span>}
-                </span>
-              </span>
+            <a href={`/guide/${p.slug}/`} class="group flex flex-col bg-bg rounded-2xl border border-border p-5 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.18)] transition-all">
+              <span class="flex items-center justify-center size-11 rounded-xl bg-coral/10 text-coral mb-5"><Icon size={22} /></span>
+              <span class="font-head font-bold text-lg text-text">{p.label}</span>
+              <span class="text-sm text-text-mid leading-relaxed mt-1.5 flex-1">{p.teaser}</span>
+              <span class="inline-flex items-center gap-1 font-head text-[13px] font-semibold text-coral mt-4">Read the guide <IconArrowRight size={14} /></span>
             </a>
           );
         })}
@@ -135,19 +191,23 @@ const faq = [
     </div>
   </section>
 
-  <!-- CONDITIONS -->
+  <!-- KIT ITEMS -->
   <section class="bg-bg">
     <div class="container py-16 md:py-24">
-      <SectionHead eyebrow="By weather" title="Rain, wind, seasons and timing" lead="What changes when the weather does, and when to set off." />
+      <SectionHead eyebrow="By piece of kit" title="When to wear what" lead="The temperature where each piece of kit comes in, at a moderate pace. Every page shows the range per effort level." />
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        {CONDITION_PAGES.map((p) => {
-          const Icon = CONDITION_ICONS[p.icon];
+        {items.map((p) => {
+          const Icon = CAT_ICONS[p.zone];
           return (
-            <a href={`/guide/${p.slug}/`} class="group flex flex-col bg-white rounded-2xl border border-border p-5 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.18)] transition-all">
-              <span class="flex items-center justify-center size-11 rounded-xl bg-coral/10 text-coral mb-5"><Icon size={22} /></span>
-              <span class="font-head font-bold text-lg text-text">{p.label}</span>
-              <span class="text-sm text-text-mid leading-relaxed mt-1.5 flex-1">{p.teaser}</span>
-              <span class="inline-flex items-center gap-1 font-head text-[13px] font-semibold text-coral mt-4">Read the guide <IconArrowRight size={14} /></span>
+            <a href={`/guide/${p.slug}/`} class="group flex items-start gap-3.5 bg-white rounded-2xl border border-border p-4 hover:border-text-light transition-colors">
+              <span class="flex items-center justify-center size-10 rounded-xl bg-bg border border-border text-coral shrink-0"><Icon size={18} /></span>
+              <span class="min-w-0">
+                <span class="block font-head font-bold text-[15px] text-text">{p.label}</span>
+                <span class="block text-[13px] text-text-mid mt-0.5">
+                  {p.range ? <>{p.optionalOnly ? "Optional at " : ""}{rangePhrase(p.range)}</> : "Depends on conditions"}
+                  {p.condition && <span class="text-text-light"> {p.condition.replace(/ \(.*\)$/, "")}</span>}
+                </span>
+              </span>
             </a>
           );
         })}

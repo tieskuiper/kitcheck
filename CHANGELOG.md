@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- /guide/ is now the full "what to wear cycling" guide instead of a link hub: a short answer generated from the calculator's switch points, a kit table, one section per temperature from below freezing to 30°C (kit generated from the engine, hand-written notes), six dressing principles, the weather and kit-item guides, and a wider FAQ (new copy in `src/lib/guideHub.ts`)
+- One page per search intent: the homepage is the calculator ("what to wear cycling today"), /guide/ the guide, the chart page the chart; breadcrumbs on all guide pages now read "What to wear cycling", and the homepage links to the full guide
+- llms.txt and llms-full.txt include the guide and its dressing principles
+
 ## [1.4.3] - 2026-11-30
 
 ### Fixed

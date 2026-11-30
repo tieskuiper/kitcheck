@@ -98,7 +98,7 @@ const VARIATION_ICONS: Record<string, typeof IconWind> = { race: IconRacingFlag,
 
 const crumbs = [
   { name: "kitcheck.cc", url: abs("/") },
-  { name: "Kit guide", url: abs("/guide/") },
+  { name: "What to wear cycling", url: abs("/guide/") },
   { name: `What to wear at ${label}`, url: canonical },
 ];
 ---
@@ -124,7 +124,7 @@ const crumbs = [
     eyebrow={`${score.label} conditions`}
     title={`${h1} <span class="text-text-light">(${other})</span>`}
     lead={intro}
-    crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "Kit guide", href: "/guide/" }, { name: label }]}
+    crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling", href: "/guide/" }, { name: label }]}
   >
     <div slot="answer"><AnswerCard text={answer} /></div>
     <Fragment slot="aside">
