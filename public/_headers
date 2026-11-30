@@ -14,3 +14,7 @@
 # Hashed build output: file names change on every deploy, so cache forever
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# XML sitemaps are for crawlers, not search results (/sitemap/ the HTML page stays indexable)
+/sitemap-*.xml
+  X-Robots-Tag: noindex
