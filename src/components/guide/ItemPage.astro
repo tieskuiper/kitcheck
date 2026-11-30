@@ -42,7 +42,7 @@ const faq = [
 ];
 const crumbs = [
   { name: "kitcheck.cc", url: abs("/") },
-  { name: "Kit guide", url: abs("/guide/") },
+  { name: "What to wear cycling", url: abs("/guide/") },
   { name: page.label, url: canonical },
 ];
 const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
@@ -68,7 +68,7 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
     eyebrow={`Kit guide · ${CAT_LABELS[page.zone]}`}
     title={page.title}
     lead={page.intro[0]}
-    crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "Kit guide", href: "/guide/" }, { name: page.label }]}
+    crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling", href: "/guide/" }, { name: page.label }]}
   >
     <div slot="answer"><AnswerCard text={answer} /></div>
     <Fragment slot="aside">

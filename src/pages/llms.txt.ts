@@ -33,7 +33,7 @@ export const GET: APIRoute = () => {
     '## Guides',
     '',
     `- [Cycling clothing temperature chart](${abs('/guide/cycling-temperature-chart/')}): interactive: kit per temperature from -10°C to 35°C (14°F to 95°F), by effort, wind and rain`,
-    `- [Kit guide](${abs('/guide/')}): overview of all guides`,
+    `- [What to wear cycling, temperature by temperature](${abs('/guide/')}): the full guide: kit per temperature from below freezing to 30°C (86°F), dressing principles, and links to every guide`,
     ...TEMP_PAGES.map(({ tempC }) => `- [What to wear cycling at ${tempC}°C (${toF(tempC)}°F)](${abs(pathFor(tempC))})`),
     ...KIT_ITEM_PAGES.map(p => `- [${p.title}](${abs(`/guide/${p.slug}/`)}): ${p.description}`),
     ...CONDITION_PAGES.map(p => `- [${p.title}](${abs(`/guide/${p.slug}/`)}): ${p.description}`),

@@ -105,7 +105,10 @@ const faq = [
             The short version, at a moderate pace in light wind and no rain. Your ride is never
             exactly one temperature, which is what the calculator above is for.
           </p>
-          <a href="/guide/cycling-temperature-chart/" class="btn-secondary-outline">Open the temperature chart <IconArrowRight size={16} /></a>
+          <div class="flex flex-wrap gap-3">
+            <a href="/guide/" class="btn-secondary-outline">Read the full guide <IconArrowRight size={16} /></a>
+            <a href="/guide/cycling-temperature-chart/" class="btn-secondary-outline">Temperature chart <IconArrowRight size={16} /></a>
+          </div>
         </div>
         <dl class="bg-white rounded-2xl border border-border divide-y divide-border overflow-hidden">
           {QUICK_TEMPS.map((c) => (
