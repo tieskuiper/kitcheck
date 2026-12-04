@@ -12,34 +12,34 @@ const { rows, caption, zones = ZONES, firstColumn = "Feels like" } = Astro.props
 ---
 
 <div class="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
-  <table class="w-full min-w-[640px] text-sm border-separate border-spacing-0 bg-white rounded-2xl border border-border overflow-hidden">
-    <caption class="caption-bottom text-left text-xs text-text-light pt-3">{caption}</caption>
+  <table class="w-full min-w-[640px] text-sm border-separate border-spacing-0 bg-white rounded-2xl border border-mist overflow-hidden">
+    <caption class="caption-bottom text-left text-xs text-stone pt-3">{caption}</caption>
     <thead>
       <tr class="text-left">
-        <th scope="col" class="font-head text-[10px] font-bold tracking-[0.07em] uppercase text-text-light px-4 py-3 border-b border-border">{firstColumn}</th>
+        <th scope="col" class="font-display text-[10px] font-bold tracking-[0.07em] uppercase text-stone px-4 py-3 border-b border-mist">{firstColumn}</th>
         {zones.map((z) => (
-          <th scope="col" class="font-head text-[10px] font-bold tracking-[0.07em] uppercase text-text-light px-4 py-3 border-b border-border">{ZONE_LABELS[z]}</th>
+          <th scope="col" class="font-display text-[10px] font-bold tracking-[0.07em] uppercase text-stone px-4 py-3 border-b border-mist">{ZONE_LABELS[z]}</th>
         ))}
       </tr>
     </thead>
     <tbody>
       {rows.map((r, ri) => (
         <tr class="align-top">
-          <th scope="row" class={`text-left font-head font-semibold text-text px-4 py-3 whitespace-nowrap ${ri < rows.length - 1 ? "border-b border-border" : ""}`}>
-            {r.href ? <a href={r.href} aria-label={`What to wear cycling at ${r.label}`} class="hover:text-coral transition-colors">{r.label}</a> : r.label}
-            {r.sublabel && <span class="block text-xs font-normal text-text-light">{r.sublabel}</span>}
+          <th scope="row" class={`text-left font-sans font-semibold text-ink px-4 py-3 whitespace-nowrap ${ri < rows.length - 1 ? "border-b border-mist" : ""}`}>
+            {r.href ? <a href={r.href} aria-label={`What to wear cycling at ${r.label}`} class="hover:text-signal-ink transition-colors">{r.label}</a> : r.label}
+            {r.sublabel && <span class="block text-xs font-normal text-stone">{r.sublabel}</span>}
           </th>
           {zones.map((z) => {
             const items = r.kit[z].items.filter((i) => i.name !== "Helmet");
             return (
-              <td class={`px-4 py-3 text-text-mid leading-snug ${ri < rows.length - 1 ? "border-b border-border" : ""}`}>
+              <td class={`px-4 py-3 text-stone leading-snug ${ri < rows.length - 1 ? "border-b border-mist" : ""}`}>
                 {items.length ? items.map((i) => (
                   <span class="block">
                     {i.optional
-                      ? <span class="text-text-light">{i.name} <span class="text-[11px]">(optional)</span></span>
-                      : <span class="text-text">{i.name}</span>}
+                      ? <span class="text-stone">{i.name} <span class="text-[11px]">(optional)</span></span>
+                      : <span class="text-ink">{i.name}</span>}
                   </span>
-                )) : <span class="text-text-light">Helmet only</span>}
+                )) : <span class="text-stone">Helmet only</span>}
               </td>
             );
           })}

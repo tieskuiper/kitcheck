@@ -33,22 +33,22 @@ export default function RideTiming({
 
   return (
     <Card>
-      <div className="font-head text-[14px] font-bold mb-4">Day & departure time</div>
+      <div className="font-sans text-[14px] font-bold mb-4">Day & departure time</div>
       <DayTabs days={days} selected={selectedDay} onChange={onDayChange} />
 
       {/* Start time — 30-minute steps */}
       <div className="mb-1 flex justify-between items-baseline">
         <Label text="Start time" />
         <div className="flex items-center gap-1.5">
-          <span className="font-head text-[22px] font-bold text-coral">{hourLabel}</span>
-          <span className="text-text-light text-base">→</span>
-          <span className="font-head text-[22px] font-bold text-coral">{endLabel}</span>
+          <span className="font-sans text-[22px] font-bold text-signal-ink">{hourLabel}</span>
+          <span className="text-stone text-base">→</span>
+          <span className="font-sans text-[22px] font-bold text-signal-ink">{endLabel}</span>
         </div>
       </div>
       <input type="range" min={0} max={23.5} step={0.5} value={selectedHour}
         aria-label="Start time"
         onChange={e => onHourChange(Number(e.target.value))} />
-      <div className="flex justify-between mt-1 font-head text-[10px] sm:text-[11px] text-text-light">
+      <div className="flex justify-between mt-1 font-sans text-[10px] sm:text-[11px] text-stone">
         {([[0, 0], [6, 0], [12, 0], [18, 0], [23, 0]] as [number, number][]).map(([h, m]) => (
           <span key={h}>{fmtTime(h, m, unit)}</span>
         ))}
@@ -65,12 +65,12 @@ export default function RideTiming({
         <div className="mt-4">
           <div className="flex justify-between items-baseline mb-1">
             <Label text="Ride duration" />
-            <span className="font-head text-[22px] font-bold text-coral">{fmtDuration(rideDuration)}</span>
+            <span className="font-sans text-[22px] font-bold text-signal-ink">{fmtDuration(rideDuration)}</span>
           </div>
           <input type="range" min={1} max={8} step={0.5} value={rideDuration}
             aria-label="Ride duration"
             onChange={e => onDurationChange(Number(e.target.value))} />
-          <div className="flex justify-between mt-1 font-head text-[11px] text-text-light">
+          <div className="flex justify-between mt-1 font-sans text-[11px] text-stone">
             <span>1h</span><span>4h 30m</span><span>8h</span>
           </div>
         </div>

@@ -45,12 +45,12 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
   <PageHero
     byline
     eyebrow="How it works"
-    title="From forecast to <span class='text-coral'>kit list</span>"
+    title="From forecast to <span class='text-signal-ink'>kit list</span>"
     lead="kitcheck.cc turns the weather for your ride into a kit list for head, upper body, hands, legs and feet. Here's how, in five steps."
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "How it works" }]}
   />
 
-  <section class="bg-bg">
+  <section class="bg-chalk">
     <div class="container py-16 md:py-20">
       <ol class="max-w-4xl mx-auto flex flex-col gap-4">
 
@@ -60,7 +60,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
             <p class="step-eyebrow">Step 1</p>
             <h2 class="step-title">The forecast for your whole ride</h2>
             <p class="step-text">
-              The hourly forecast from <a href="https://open-meteo.com" rel="noopener" class="text-coral">Open-Meteo</a> for every
+              The hourly forecast from <a href="https://open-meteo.com" rel="noopener" class="text-signal-ink">Open-Meteo</a> for every
               hour of your ride window: the feels-like temperature (wind chill and humidity included), wind speed and
               the chance of rain. A cold start or rain later in the ride shows up in the advice.
             </p>
@@ -81,16 +81,16 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
             <ul class="grid gap-2 mt-4">
               {effort.map((e) => (
                 <li class="grid grid-cols-[110px_1fr_auto] sm:grid-cols-[150px_1fr_auto] items-center gap-3 text-sm">
-                  <span><strong class="font-head text-text">{e.label}</strong><span class="block text-xs text-text-light">{e.desc}</span></span>
-                  <span class="h-2.5 rounded-full bg-bg-card overflow-hidden"><span class="block h-full rounded-full bg-coral" style={`width:${barWidth(e.c)}`}></span></span>
-                  <span class="font-head font-semibold text-text tabular-nums">{e.c}°C <span class="text-text-light font-normal">{toF(e.c)}°F</span></span>
+                  <span><strong class="font-sans text-ink">{e.label}</strong><span class="block text-xs text-stone">{e.desc}</span></span>
+                  <span class="h-2.5 rounded-full bg-chalk overflow-hidden"><span class="block h-full rounded-full bg-signal" style={`width:${barWidth(e.c)}`}></span></span>
+                  <span class="font-sans font-semibold text-ink tabular-nums">{e.c}°C <span class="text-stone font-normal">{toF(e.c)}°F</span></span>
                 </li>
               ))}
             </ul>
             <p class="step-text mt-5">How warm you naturally run counts too. At a moderate pace and {t(10)}:</p>
             <div class="flex flex-wrap gap-1.5 mt-3">
               {warmth.map((w) => (
-                <span class="font-head text-[12px] font-semibold text-text-mid bg-bg rounded-lg border border-border px-2.5 py-1.5">{w.label}: <span class="text-text">{w.c}°C</span></span>
+                <span class="font-sans text-[12px] font-semibold text-stone bg-chalk rounded-lg border border-mist px-2.5 py-1.5">{w.label}: <span class="text-ink">{w.c}°C</span></span>
               ))}
             </div>
             <p class="step-text mt-4">
@@ -153,21 +153,21 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
       </ol>
 
       <div class="max-w-4xl mx-auto mt-10 rounded-2xl border border-dashed border-black/15 p-6 sm:p-7">
-        <h2 class="font-head font-bold text-lg text-text mb-2">Limits</h2>
-        <p class="text-[15px] text-text-mid leading-relaxed">
+        <h2 class="font-display font-bold text-lg text-ink mb-2">Limits</h2>
+        <p class="text-[15px] text-stone leading-relaxed">
           The recommendation is a well-informed starting point, not a guarantee. Forecasts can be wrong, especially for
           rain more than a day ahead, and people differ: use the warmth tendency setting if the advice is consistently
-          too warm or too cold for you. The logic is built for road cycling. The <a href="/guide/" class="text-coral">kit guide</a> and
-          the <a href="/guide/cycling-temperature-chart/" class="text-coral">temperature chart</a> use the same logic.
+          too warm or too cold for you. The logic is built for road cycling. The <a href="/guide/" class="text-signal-ink">kit guide</a> and
+          the <a href="/guide/cycling-temperature-chart/" class="text-signal-ink">temperature chart</a> use the same logic.
         </p>
       </div>
 
-      <div class="max-w-4xl mx-auto mt-4 rounded-2xl border border-border bg-white p-6 sm:p-7">
-        <h2 class="font-head font-bold text-lg text-text mb-2">Sources and independence</h2>
-        <ul class="text-[15px] text-text-mid leading-relaxed list-disc pl-5 space-y-1">
-          <li>Forecast data, including the feels-like (apparent) temperature: <a href="https://open-meteo.com/en/docs" rel="noopener" class="text-coral">Open-Meteo forecast API</a></li>
-          <li>Place search and names: <a href="https://open-meteo.com/en/docs/geocoding-api" rel="noopener" class="text-coral">Open-Meteo geocoding</a> and <a href="https://nominatim.org" rel="noopener" class="text-coral">Nominatim</a> (OpenStreetMap)</li>
-          <li>The kit rules are kitcheck.cc's own, tuned on real rides with <a href="/about/" class="text-coral">Raas Racing Team</a>.</li>
+      <div class="max-w-4xl mx-auto mt-4 rounded-2xl border border-mist bg-white p-6 sm:p-7">
+        <h2 class="font-display font-bold text-lg text-ink mb-2">Sources and independence</h2>
+        <ul class="text-[15px] text-stone leading-relaxed list-disc pl-5 space-y-1">
+          <li>Forecast data, including the feels-like (apparent) temperature: <a href="https://open-meteo.com/en/docs" rel="noopener" class="text-signal-ink">Open-Meteo forecast API</a></li>
+          <li>Place search and names: <a href="https://open-meteo.com/en/docs/geocoding-api" rel="noopener" class="text-signal-ink">Open-Meteo geocoding</a> and <a href="https://nominatim.org" rel="noopener" class="text-signal-ink">Nominatim</a> (OpenStreetMap)</li>
+          <li>The kit rules are kitcheck.cc's own, tuned on real rides with <a href="/about/" class="text-signal-ink">Raas Racing Team</a>.</li>
           <li>Brand-neutral: no sponsored products, affiliate links or ads in the advice.</li>
         </ul>
       </div>
@@ -183,7 +183,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
       grid-template-columns: auto minmax(0, 1fr);
       gap: 1rem 1.25rem;
       background: #fff;
-      border: 1px solid var(--color-border);
+      border: 1px solid var(--color-mist);
       border-radius: 1rem;
       padding: 1.5rem;
     }
@@ -191,13 +191,13 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
     .step-num {
       display: flex; align-items: center; justify-content: center;
       width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
-      background: rgb(255 81 48 / 0.1); color: var(--color-coral);
+      background: rgb(255 81 48 / 0.1); color: var(--color-signal);
     }
-    .step-eyebrow { font-family: var(--font-head); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-coral); }
-    .step-title { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; color: var(--color-text); margin: 0.25rem 0 0.5rem; }
-    .step-text { font-size: 0.9375rem; line-height: 1.75; color: var(--color-text-mid); margin-top: 0.5rem; }
-    .fact { display: flex; flex-direction: column; gap: 0.25rem; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 0.75rem; padding: 0.875rem 1rem; }
-    .fact-value { font-family: var(--font-head); font-weight: 700; font-size: 1.375rem; color: var(--color-text); }
-    .fact-text { font-size: 0.8125rem; line-height: 1.5; color: var(--color-text-mid); }
+    .step-eyebrow { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-signal); }
+    .step-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.25rem; color: var(--color-ink); margin: 0.25rem 0 0.5rem; }
+    .step-text { font-size: 0.9375rem; line-height: 1.75; color: var(--color-stone); margin-top: 0.5rem; }
+    .fact { display: flex; flex-direction: column; gap: 0.25rem; background: var(--color-chalk); border: 1px solid var(--color-mist); border-radius: 0.75rem; padding: 0.875rem 1rem; }
+    .fact-value { font-family: var(--font-sans); font-weight: 700; font-size: 1.375rem; color: var(--color-ink); }
+    .fact-text { font-size: 0.8125rem; line-height: 1.5; color: var(--color-stone); }
   </style>
 </Base>

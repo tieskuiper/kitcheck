@@ -10,9 +10,9 @@ export default function DayTabs({ days, selected, onChange }: {
         const active = d.index === selected
         return (
           <button key={d.index} onClick={() => onChange(d.index)}
-            className={`shrink-0 flex flex-col items-center px-[14px] py-[9px] rounded-[10px] cursor-pointer font-head text-[12px] font-semibold transition-all min-w-[68px] hover:opacity-90 ${active
-              ? 'border-[1.5px] border-coral bg-coral/[6%] text-coral'
-              : 'border-[1.5px] border-border bg-transparent text-text-mid'
+            className={`shrink-0 flex flex-col items-center px-[14px] py-[9px] rounded-[10px] cursor-pointer font-sans text-[12px] font-semibold transition-all min-w-[68px] hover:opacity-90 ${active
+              ? 'border-[1.5px] border-signal bg-signal/[6%] text-signal-ink'
+              : 'border-[1.5px] border-mist bg-transparent text-stone'
               }`}>
             <span>{d.label}</span>
             <span className="text-[10px] font-normal opacity-70 mt-0.5">{d.date}</span>

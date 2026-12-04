@@ -40,19 +40,19 @@ const facts = [
 
   <PageHero
     eyebrow="About"
-    title="About <span class='text-coral'>kitcheck.cc</span>"
+    title="About <span class='text-signal-ink'>kitcheck.cc</span>"
     lead="kitcheck.cc is a free cycling kit calculator by Ties Kuiper, a road cyclist in the Netherlands. It answers the question every rider asks before a ride: what do I wear today?"
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "About" }]}
   />
 
-  <section class="bg-bg">
+  <section class="bg-chalk">
     <div class="container py-16 md:py-20">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         {facts.map((f) => (
-          <div class="bg-white rounded-2xl border border-border p-6">
-            <span class="flex items-center justify-center size-11 rounded-xl bg-coral/10 text-coral mb-5"><f.icon size={22} /></span>
-            <h2 class="font-head font-bold text-lg text-text mb-2">{f.title}</h2>
-            <p class="text-[15px] text-text-mid leading-relaxed">{f.text}</p>
+          <div class="bg-white rounded-2xl border border-mist p-6">
+            <span class="flex items-center justify-center size-11 rounded-xl bg-signal/10 text-signal-ink mb-5"><f.icon size={22} /></span>
+            <h2 class="font-display font-bold text-lg text-ink mb-2">{f.title}</h2>
+            <p class="text-[15px] text-stone leading-relaxed">{f.text}</p>
           </div>
         ))}
       </div>
@@ -62,22 +62,22 @@ const facts = [
   <!-- Team: same banner as the homepage -->
   <TeamBanner />
 
-  <section class="bg-white border-y border-border">
+  <section class="bg-white border-y border-mist">
     <div class="container py-16 md:py-20">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 max-w-5xl">
         <div>
-          <h2 class="font-head font-bold text-2xl tracking-tight text-text mb-3">How it works</h2>
-          <p class="text-[15px] text-text-mid leading-relaxed">
+          <h2 class="font-display font-bold text-2xl tracking-tight text-ink mb-3">How it works</h2>
+          <p class="text-[15px] text-stone leading-relaxed">
             The calculator combines the hourly forecast for your ride with your effort level and how warm you naturally
-            run. <a href="/how-it-works/" class="text-coral">How it works</a> explains every step, and the <a href="/guide/" class="text-coral">kit guide</a> and the <a href="/guide/cycling-temperature-chart/" class="text-coral">temperature chart</a> use exactly the same logic.
+            run. <a href="/how-it-works/" class="text-signal-ink">How it works</a> explains every step, and the <a href="/guide/" class="text-signal-ink">kit guide</a> and the <a href="/guide/cycling-temperature-chart/" class="text-signal-ink">temperature chart</a> use exactly the same logic.
           </p>
         </div>
         <div>
-          <h2 class="font-head font-bold text-2xl tracking-tight text-text mb-3">Data sources</h2>
-          <p class="text-[15px] text-text-mid leading-relaxed">
-            Forecasts and place search come from <a href="https://open-meteo.com" rel="noopener" class="text-coral">Open-Meteo</a>,
-            place names from <a href="https://nominatim.org" rel="noopener" class="text-coral">Nominatim</a> and maps from <a href="https://openfreemap.org" rel="noopener" class="text-coral">OpenFreeMap</a>.
-            Privacy details are in the <a href="/privacy/" class="text-coral">privacy policy</a>.
+          <h2 class="font-display font-bold text-2xl tracking-tight text-ink mb-3">Data sources</h2>
+          <p class="text-[15px] text-stone leading-relaxed">
+            Forecasts and place search come from <a href="https://open-meteo.com" rel="noopener" class="text-signal-ink">Open-Meteo</a>,
+            place names from <a href="https://nominatim.org" rel="noopener" class="text-signal-ink">Nominatim</a> and maps from <a href="https://openfreemap.org" rel="noopener" class="text-signal-ink">OpenFreeMap</a>.
+            Privacy details are in the <a href="/privacy/" class="text-signal-ink">privacy policy</a>.
           </p>
         </div>
       </div>

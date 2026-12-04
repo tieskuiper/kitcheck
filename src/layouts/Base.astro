@@ -1,15 +1,14 @@
 ---
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/600.css";
-import "@fontsource/space-grotesk/700.css";
-import "@fontsource/dm-sans/300.css";
-import "@fontsource/dm-sans/400.css";
-import "@fontsource/dm-sans/500.css";
-import "@fontsource/dm-sans/400-italic.css";
+// Brand fonts (BRAND.md §5), self-hosted via Fontsource
+import "@fontsource-variable/unbounded";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/dm-sans";
 import "../styles/global.css";
 import CookieBanner from "../components/CookieBanner.astro";
-// The headline weight: preloaded so the H1 (the largest element on most pages) renders in the right font straight away
-import headingFont from "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url";
+// Above-the-fold fonts, preloaded so headings and body render in the right face straight away (less CLS)
+import displayFont from "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url";
+import bodyFont from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 import { SITE_URL, siteGraph, CONTENT_UPDATED } from "../lib/site";
 
 interface Props {
@@ -98,7 +97,8 @@ const jsonLd = {
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large"} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/logo.png" />
-    <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     {
       alternates.length > 0 && [
         ...alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />),
@@ -110,7 +110,7 @@ const jsonLd = {
     <slot name="head" />
     <!-- Google Analytics loads only after consent: see lib/consent.ts + CookieBanner -->
   </head>
-  <body class="bg-bg text-text min-h-screen flex flex-col">
+  <body class="bg-chalk text-ink min-h-screen flex flex-col">
     <slot name="header" />
     <main class="flex-1">
       <slot />

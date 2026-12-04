@@ -26,10 +26,10 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
 
       {/* ── Header ── */}
       <div style={{ background: accent }} className="rounded-t-2xl py-5 px-5 sm:px-6 text-white">
-        <div className="text-[11px] font-head font-semibold tracking-[0.08em] uppercase opacity-70 mb-1">
+        <div className="text-[11px] font-display font-semibold tracking-[0.08em] uppercase opacity-70 mb-1">
           Kit recommendation
         </div>
-        <div className="font-head text-[20px] sm:text-[24px] font-bold tracking-[-0.02em] mb-1.5">
+        <div className="font-sans text-[20px] sm:text-[24px] font-bold tracking-[-0.02em] mb-1.5">
           {score.label} conditions
         </div>
         {/* Feels like on the bike — what the whole kit list is based on */}
@@ -42,8 +42,8 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
             <button aria-label="What 'feels like on the bike' means" className="flex items-center">
               <IconCircleInfo size={15} className="text-white/60 hover:text-white/90 transition-colors" />
             </button>
-            <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-[260px] max-w-[calc(100vw-3rem)] bg-white text-text rounded-xl p-3 shadow-[0_8px_32px_rgba(0,0,0,0.15)] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50 pointer-events-none">
-              <div className="font-head font-semibold mb-[6px] text-[11px] uppercase tracking-[0.06em] text-coral">Feels like on the bike</div>
+            <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-[260px] max-w-[calc(100vw-3rem)] bg-white text-ink rounded-xl p-3 shadow-[0_8px_32px_rgba(0,0,0,0.15)] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50 pointer-events-none">
+              <div className="font-display font-semibold mb-[6px] text-[11px] uppercase tracking-[0.06em] text-signal-ink">Feels like on the bike</div>
               <p className="text-[11px] leading-[1.6] m-0">
                 The forecast's feels-like temperature, adjusted for how hard you ride, how warm you naturally run and riding into the wind. Your hands and feet don't warm up as much from effort, so their kit is chosen a bit warmer.
               </p>
@@ -62,7 +62,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
               {/* Zone header */}
               <div className="flex items-center gap-[6px] mb-[10px]">
                 <Icon size={14} style={{ color: accent }} className="shrink-0" />
-                <span style={{ color: accent }} className="font-head text-[10px] font-bold tracking-[0.07em] uppercase">
+                <span style={{ color: accent }} className="font-display text-[10px] font-bold tracking-[0.07em] uppercase">
                   {CAT_LABELS[z.key]}
                 </span>
               </div>
@@ -71,12 +71,12 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
               <div className="flex flex-wrap gap-[6px]">
                 {(z.items as ZoneItem[]).map((zitem, i) => (
                   zitem.optional ? (
-                    <span key={i} className="inline-flex items-center gap-1 font-head text-[12px] font-medium text-text-light px-[10px] py-[5px] rounded-lg border border-dashed border-black/15 bg-black/[3%]">
+                    <span key={i} className="inline-flex items-center gap-1 font-sans text-[12px] font-medium text-stone px-[10px] py-[5px] rounded-lg border border-dashed border-black/15 bg-black/[3%]">
                       {zitem.name}
                       <span className="text-[9px] font-semibold uppercase tracking-[0.05em] opacity-60">opt</span>
                     </span>
                   ) : (
-                    <span key={i} className="inline-flex items-center font-head text-[12px] font-semibold text-text px-[10px] py-[5px] rounded-lg bg-white shadow-[0_1px_3px_rgba(0,0,0,0.07)] border border-black/[5%]">
+                    <span key={i} className="inline-flex items-center font-sans text-[12px] font-semibold text-ink px-[10px] py-[5px] rounded-lg bg-white shadow-[0_1px_3px_rgba(0,0,0,0.07)] border border-black/[5%]">
                       {zitem.name}
                     </span>
                   )
@@ -85,7 +85,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
 
               {/* Phase notes */}
               {(z as { phaseNotes?: PhaseNote[] }).phaseNotes?.map((pn, pi) => (
-                <div key={pi} style={{ borderColor: `${accent}50` }} className="mt-3 flex items-center gap-2 text-xs text-text-mid/80">
+                <div key={pi} style={{ borderColor: `${accent}50` }} className="mt-3 flex items-center gap-2 text-xs text-stone/80">
                   <IconClock size={12} className="shrink-0" />
                   {formatNote(pn, unit)}
                 </div>
@@ -102,9 +102,9 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
 
       {routeFallback && (
         <div className="mt-2 bg-white rounded-xl py-[11px] px-[14px] border border-black/[6%] flex gap-2 items-center">
-          <IconMap size={16} className="text-text-mid shrink-0" />
-          <span className="text-[12px] text-text-mid leading-[1.5]">
-            <strong className="text-text">Weather along your route couldn't be loaded.</strong> This advice uses the forecast at the start; try again later for the full route.
+          <IconMap size={16} className="text-stone shrink-0" />
+          <span className="text-[12px] text-stone leading-[1.5]">
+            <strong className="text-ink">Weather along your route couldn't be loaded.</strong> This advice uses the forecast at the start; try again later for the full route.
           </span>
         </div>
       )}
@@ -122,9 +122,9 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
       )}
       {kitResult.lighterOption && (
         <div className="mt-2 bg-white rounded-xl py-[11px] px-[14px] border border-black/[8%] flex gap-2 items-center">
-          <IconCircleInfo size={16} className="text-text-mid shrink-0" />
-          <span className="text-[12px] text-text-mid leading-[1.5]">
-            <strong className="text-text">Riding hard in the cold?</strong> You could go lighter ({kitResult.lighterOption}), but expect to feel cold at the start and on descents.
+          <IconCircleInfo size={16} className="text-stone shrink-0" />
+          <span className="text-[12px] text-stone leading-[1.5]">
+            <strong className="text-ink">Riding hard in the cold?</strong> You could go lighter ({kitResult.lighterOption}), but expect to feel cold at the start and on descents.
           </span>
         </div>
       )}
@@ -153,9 +153,9 @@ function RouteNotes({ highlights, startHour, unit }: { highlights: RouteHighligh
     : `km ${Math.round(a)}–${Math.round(b)}`
   return (
     <div className="mt-2 bg-white rounded-xl py-[11px] px-[14px] border border-black/[6%] flex gap-2 items-start">
-      <IconMap size={16} className="text-text-mid shrink-0 mt-[2px]" />
-      <div className="text-[12px] text-text-mid leading-[1.5]">
-        <strong className="text-text">Along your route</strong>
+      <IconMap size={16} className="text-stone shrink-0 mt-[2px]" />
+      <div className="text-[12px] text-stone leading-[1.5]">
+        <strong className="text-ink">Along your route</strong>
         {coldest && (
           <div>
             Coldest around {dist(coldest.km)}

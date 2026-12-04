@@ -122,21 +122,21 @@ const crumbs = [
   <PageHero
     byline
     eyebrow={`${score.label} conditions`}
-    title={`${h1} <span class="text-text-light">(${other})</span>`}
+    title={`${h1} <span class="text-stone">(${other})</span>`}
     lead={intro}
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling", href: "/guide/" }, { name: label }]}
   >
     <div slot="answer"><AnswerCard text={answer} /></div>
     <Fragment slot="aside">
       <KitCard kitResult={kit} score={score} unit="C" />
-      <p class="text-xs text-text-light mt-3 px-1">
+      <p class="text-xs text-stone mt-3 px-1">
         Feels like {label}, moderate pace, light wind (10 km/h, 6 mph), no rain. Same logic as the calculator.
       </p>
       {relatedGuides.length > 0 && (
-        <p class="text-[13px] text-text-mid mt-3 px-1">
+        <p class="text-[13px] text-stone mt-3 px-1">
           More on:{" "}
           {relatedGuides.map((p, i) => (
-            <>{i > 0 && " · "}<a href={`/guide/${p.slug}/`} class="text-coral hover:opacity-75">{p.slug === season ? `${p.label.toLowerCase()} cycling clothing` : p.label.toLowerCase()}</a></>
+            <>{i > 0 && " · "}<a href={`/guide/${p.slug}/`} class="text-signal-ink hover:opacity-75">{p.slug === season ? `${p.label.toLowerCase()} cycling clothing` : p.label.toLowerCase()}</a></>
           ))}
         </p>
       )}
@@ -144,7 +144,7 @@ const crumbs = [
   </PageHero>
 
   <!-- VARIATIONS -->
-  <section class="bg-bg">
+  <section class="bg-chalk">
     <div class="container py-16 md:py-20">
       <SectionHead
         eyebrow="Adjust"
@@ -155,39 +155,39 @@ const crumbs = [
         {variations.filter((v) => v.changes.length).map((v) => {
           const Icon = VARIATION_ICONS[v.key];
           return (
-            <div class="bg-white rounded-2xl border border-border p-5">
+            <div class="bg-white rounded-2xl border border-mist p-5">
               <div class="flex items-center gap-3 mb-4">
-                <span class="flex items-center justify-center size-9 rounded-xl bg-white border border-border text-coral shrink-0"><Icon size={17} /></span>
+                <span class="flex items-center justify-center size-9 rounded-xl bg-white border border-mist text-signal-ink shrink-0"><Icon size={17} /></span>
                 <div>
-                  <h3 class="font-head text-[15px] font-bold text-text leading-tight">{v.title}</h3>
-                  <p class="text-xs text-text-light">{v.detail}</p>
+                  <h3 class="font-display text-[15px] font-bold text-ink leading-tight">{v.title}</h3>
+                  <p class="text-xs text-stone">{v.detail}</p>
                 </div>
               </div>
               {v.changes.length ? (
                 <dl class="space-y-2.5">
                   {v.changes.map((ch) => (
                     <div>
-                      <dt class="font-head text-[10px] font-bold tracking-[0.07em] uppercase text-text-light mb-1">{ZONE_LABELS[ch.zone]}</dt>
+                      <dt class="font-display text-[10px] font-bold tracking-[0.07em] uppercase text-stone mb-1">{ZONE_LABELS[ch.zone]}</dt>
                       <dd class="flex flex-wrap gap-1.5">
                         {ch.items.map((it) => it.optional
-                          ? <span class="font-head text-[12px] font-medium text-text-light px-2.5 py-1 rounded-lg border border-dashed border-black/15">{it.name} <span class="text-[9px] uppercase opacity-70">opt</span></span>
-                          : <span class="font-head text-[12px] font-semibold text-text px-2.5 py-1 rounded-lg bg-white border border-black/5 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">{it.name}</span>)}
+                          ? <span class="font-display text-[12px] font-medium text-stone px-2.5 py-1 rounded-lg border border-dashed border-black/15">{it.name} <span class="text-[9px] uppercase opacity-70">opt</span></span>
+                          : <span class="font-sans text-[12px] font-semibold text-ink px-2.5 py-1 rounded-lg bg-white border border-black/5 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">{it.name}</span>)}
                       </dd>
                     </div>
                   ))}
                 </dl>
               ) : (
-                <p class="text-sm text-text-mid">No change: same kit as above.</p>
+                <p class="text-sm text-stone">No change: same kit as above.</p>
               )}
               {VARIATION_LINKS[v.key] && (
-                <a href={VARIATION_LINKS[v.key].href} class="inline-flex items-center gap-1 font-head text-[13px] font-semibold text-coral mt-4 hover:opacity-75">{VARIATION_LINKS[v.key].label} <IconArrowRight size={14} /></a>
+                <a href={VARIATION_LINKS[v.key].href} class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-4 hover:opacity-75">{VARIATION_LINKS[v.key].label} <IconArrowRight size={14} /></a>
               )}
             </div>
           );
         })}
       </div>
       {unchanged.length > 0 && (
-        <p class="text-sm text-text-mid mt-5">
+        <p class="text-sm text-stone mt-5">
           No change at {label} for: {listJoin(unchanged.map((v) => lower(v.title)))}.
         </p>
       )}
@@ -197,36 +197,36 @@ const crumbs = [
   <FaqList faq={faq} heading={`Cycling at ${label}: quick answers`} lead={`What riders ask about kit at ${label} (${other}), from gloves to rain.`} />
 
   <!-- OTHER TEMPERATURES -->
-  <section class="bg-bg border-t border-border">
+  <section class="bg-chalk border-t border-mist">
     <div class="container py-16 md:py-20">
       <SectionHead eyebrow="Other temperatures" title="Colder or warmer?" lead={`What changes compared with ${label}, at the same moderate pace.`} />
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
         {neighbours.map((n) => (
-          <a href={pathFor(n.tempC)} class="group bg-white rounded-2xl border border-border p-5 hover:border-text-light transition-colors">
-            <p class="font-head text-[11px] font-semibold tracking-[0.08em] uppercase text-text-light">{n.dir}</p>
-            <h3 class="font-head font-bold text-lg text-text mt-1 mb-3">What to wear at {n.tempC}°C <span class="text-text-light font-semibold">({toF(n.tempC)}°F)</span></h3>
+          <a href={pathFor(n.tempC)} class="group bg-white rounded-2xl border border-mist p-5 hover:border-stone transition-colors">
+            <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-stone">{n.dir}</p>
+            <h3 class="font-display font-bold text-lg text-ink mt-1 mb-3">What to wear at {n.tempC}°C <span class="text-stone font-semibold">({toF(n.tempC)}°F)</span></h3>
             <dl class="space-y-1.5 text-sm">
               {n.changes.map((ch) => (
                 <div class="flex gap-2">
-                  <dt class="text-text-light shrink-0 w-24">{ZONE_LABELS[ch.zone]}</dt>
-                  <dd class="text-text-mid">{listJoin(ch.items.map((i, n) => (n ? lower(i.name) : i.name) + (i.optional ? " (optional)" : "")))}</dd>
+                  <dt class="text-stone shrink-0 w-24">{ZONE_LABELS[ch.zone]}</dt>
+                  <dd class="text-stone">{listJoin(ch.items.map((i, n) => (n ? lower(i.name) : i.name) + (i.optional ? " (optional)" : "")))}</dd>
                 </div>
               ))}
             </dl>
-            <span class="inline-flex items-center gap-1 font-head text-[13px] font-semibold text-coral mt-4 group-hover:opacity-75">Full kit list <IconArrowRight size={14} /></span>
+            <span class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-4 group-hover:opacity-75">Full kit list <IconArrowRight size={14} /></span>
           </a>
         ))}
       </div>
       <nav class="grid grid-cols-4 sm:grid-cols-7 gap-2" aria-label="Other temperatures">
         {siblings.map((s) => (
           <a href={s.href} aria-current={s.current ? "page" : undefined}
-            class={`flex flex-col items-center rounded-xl border overflow-hidden transition-colors ${s.current ? "border-coral bg-coral/6" : "border-border bg-white hover:border-text-light"}`}>
-            <span class={`font-head font-bold text-base sm:text-lg pt-2.5 ${s.current ? "text-coral" : "text-text"}`}>{s.label}</span>
-            <span class="text-[11px] text-text-light pb-2.5">{s.sub}</span>
+            class={`flex flex-col items-center rounded-xl border overflow-hidden transition-colors ${s.current ? "border-signal bg-signal/6" : "border-mist bg-white hover:border-stone"}`}>
+            <span class={`font-sans font-bold text-base sm:text-lg pt-2.5 ${s.current ? "text-signal-ink" : "text-ink"}`}>{s.label}</span>
+            <span class="text-[11px] text-stone pb-2.5">{s.sub}</span>
           </a>
         ))}
       </nav>
-      <a href="/guide/cycling-temperature-chart/" class="inline-flex items-center gap-1 mt-5 font-head text-sm font-semibold text-coral hover:opacity-75">Every temperature in the interactive chart <IconArrowRight size={15} /></a>
+      <a href="/guide/cycling-temperature-chart/" class="inline-flex items-center gap-1 mt-5 font-sans text-sm font-semibold text-signal-ink hover:opacity-75">Every temperature in the interactive chart <IconArrowRight size={15} /></a>
     </div>
   </section>
 

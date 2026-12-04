@@ -1,25 +1,10 @@
 @import "tailwindcss";
+@import "./brand.css";
 
+/* Brand tokens (colour, type, radius, shadow) live in brand.css, straight from brand/BRAND.md.
+   Only the partner colours below are local. */
 @theme {
-  /* ── Fonts ──────────────────────────────────────────────────────────── */
-  --font-head: 'Space Grotesk', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-
-  /* ── Background scale ───────────────────────────────────────────────── */
-  --color-bg: #FAF9F7;
-  --color-bg-card: #F2F1EE;
-  --color-bg-dark: #111110;
-
-  /* ── Text scale ─────────────────────────────────────────────────────── */
-  --color-text: #111110;
-  --color-text-mid: #6B6A67;
-  --color-text-light: #72716D;  /* 4.6:1 on bg, 4.9:1 on white (WCAG AA); was #9E9D9A at 2.6:1 */
-
-  /* ── Brand accents ──────────────────────────────────────────────────── */
-  --color-coral: #FF5130;
-  --color-orange: #FF7A1A;
-
-  /* ── Raas Racing Team (design spec) — used by TeamBanner.astro ─────── */
+  /* ── Raas Racing Team (their design spec) — used by TeamBanner.astro only ── */
   --color-team-night: #010D14;   /* base */
   --color-team-forest: #052117;  /* second-biggest area */
   --color-team-petrol: #083B3D;
@@ -27,30 +12,16 @@
   --color-team-lagoon: #35898C;  /* 4.8:1 on night — OK for small accent text */
   --color-team-moss: #3F5546;
   --color-team-mint: #8FD6C4;   /* light print colour from the jersey */
-
-  /* ── Border ─────────────────────────────────────────────────────────── */
-  --color-border: #E5E4DF;
-
-  /* ── Container sizes ────────────────────────────────────────────────── */
-  --container-8xl: 88rem;
-  /* 1408px */
-  --container-9xl: 96rem;
-  /* 1536px */
-  --container-10xl: 100rem;
-  /* 1600px */
-  --container-11xl: 104rem;
-  /* 1664px */
-  --container-12xl: 112rem;
-  /* 1792px */
 }
 
-/* ── Container utility ──────────────────────────────────────────────────── */
+/* ── Container: 1200px, 16px side padding on mobile, 24px gutters from md ── */
 @utility container {
-  @apply max-w-7xl mx-auto px-4 md:px-6 lg:px-8;
+  @apply max-w-site mx-auto px-4 md:px-6;
 }
 
+/* Buttons: pills (brand §7). Primary = signal with ink text (never white on orange). */
 @utility btn-primary {
-  @apply flex items-center justify-center gap-2 w-fit py-2 px-3 bg-coral text-white border-0 rounded-lg font-head text-[13px] font-semibold cursor-pointer transition-opacity hover:opacity-85;
+  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-signal text-on-signal border-0 rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-colors hover:bg-[#ff6a4a];
 
   svg {
     @apply size-4.5;
@@ -58,7 +29,7 @@
 }
 
 @utility btn-primary-outline {
-  @apply flex items-center justify-center gap-2 w-fit py-2 px-3 bg-transparent text-coral ring-inset ring ring-coral rounded-lg font-head text-[13px] font-semibold cursor-pointer transition-all hover:bg-coral/[8%] hover:ring-coral/70;
+  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-transparent text-ink ring-inset ring-[1.5px] ring-signal rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-colors hover:bg-signal/10;
 
   svg {
     @apply size-4.5;
@@ -66,7 +37,7 @@
 }
 
 @utility btn-secondary {
-  @apply flex items-center justify-center gap-2 w-fit py-2 px-3 bg-text text-white border-0 rounded-lg font-head text-[13px] font-semibold cursor-pointer transition-opacity hover:opacity-85;
+  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-ink text-chalk border-0 rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-opacity hover:opacity-85;
 
   svg {
     @apply size-4.5;
@@ -74,7 +45,7 @@
 }
 
 @utility btn-secondary-outline {
-  @apply flex items-center justify-center gap-2 w-fit py-2 px-3 bg-transparent text-text/90 ring-inset ring ring-text/60 rounded-lg font-head text-[13px] font-semibold cursor-pointer transition-all hover:bg-text/[7%] hover:ring-text/70;
+  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-transparent text-ink ring-inset ring-[1.5px] ring-ink rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-colors hover:bg-ink hover:text-chalk;
 
   svg {
     @apply size-4;
@@ -88,7 +59,7 @@ input[type="range"] {
   width: 100%;
   height: 4px;
   border-radius: 9999px;
-  background: var(--color-border);
+  background: var(--color-mist);
   outline: none;
   cursor: pointer;
 }
@@ -98,17 +69,17 @@ input[type="range"]::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--color-coral);
+  background: var(--color-signal);
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(255, 81, 48, 0.35);
+  box-shadow: 0 0 0 2px var(--color-ink);
 }
 
 input[type="range"]::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--color-coral);
-  border: none;
+  background: var(--color-signal);
+  border: 2px solid var(--color-ink);
   cursor: pointer;
 }
 
@@ -174,20 +145,17 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Font, chalk background, ink text and 17px body come from brand.css (@layer base) */
 body {
-  font-family: var(--font-body);
-  background: var(--color-bg);
-  color: var(--color-text);
-  -webkit-font-smoothing: antialiased;
   text-wrap: pretty;
   overflow-x: clip;
 }
 /* ── Long-form text (about, how it works; privacy and cookies add their own extras) ── */
 .prose-custom h2 {
-  font-family: var(--font-head);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.125rem;
-  color: var(--color-text);
+  color: var(--color-ink);
   margin-top: 2rem;
   margin-bottom: 0.5rem;
 }
@@ -196,7 +164,7 @@ body {
 .prose-custom ul {
   font-size: 0.9375rem;
   line-height: 1.75;
-  color: var(--color-text-mid);
+  color: var(--color-stone);
   margin-bottom: 1rem;
 }
 
@@ -210,7 +178,7 @@ body {
 }
 
 .prose-custom a {
-  color: var(--color-coral);
+  color: var(--color-signal-ink);
   text-decoration: none;
 }
 

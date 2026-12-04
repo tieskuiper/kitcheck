@@ -42,15 +42,15 @@ function tempAtKm(samples: RouteSample[], km: number): number {
 function WindBadge({ weather, unit }: { weather: HourlySlice; unit: Unit }) {
   const fromLabel = WIND_DIRS[Math.round(weather.windDirection / 45) % 8]
   return (
-    <div className="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur-sm rounded-lg px-[10px] py-[8px] shadow-[0_2px_12px_rgba(0,0,0,0.12)] flex items-center gap-[10px] border border-border pointer-events-none">
+    <div className="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur-sm rounded-lg px-[10px] py-[8px] shadow-[0_2px_12px_rgba(0,0,0,0.12)] flex items-center gap-[10px] border border-mist pointer-events-none">
       <div style={{ transform: `rotate(${weather.windDirection}deg)` }} className="flex items-center justify-center text-[#4A90D9] shrink-0">
         <svg viewBox="0 0 14 18" fill="currentColor" width="13" height="17">
           <path d="M7 0 L13.5 15 L7 10.5 L0.5 15 Z" />
         </svg>
       </div>
       <div>
-        <div className="font-head text-[12px] font-bold text-text leading-[1.2]">{fmtWind(weather.windspeed, unit)}</div>
-        <div className="text-[10px] text-text-light mt-[1px]">From {fromLabel}</div>
+        <div className="font-sans text-[12px] font-bold text-ink leading-[1.2]">{fmtWind(weather.windspeed, unit)}</div>
+        <div className="text-[10px] text-stone mt-[1px]">From {fromLabel}</div>
       </div>
     </div>
   )
@@ -200,29 +200,29 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
 
   return (
     <div className="mt-7 animate-fade-up">
-      <div className="bg-white rounded-2xl border border-border overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3 sm:px-[22px] border-b border-border">
+      <div className="bg-white rounded-2xl border border-mist overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 sm:px-[22px] border-b border-mist">
           <div className="flex items-center gap-2">
-            <IconMap size={16} className="text-coral shrink-0" />
-            <span className="font-head text-[14px] font-bold text-text truncate max-w-[140px] sm:max-w-[220px]">{route.name}</span>
+            <IconMap size={16} className="text-signal-ink shrink-0" />
+            <span className="font-sans text-[14px] font-bold text-ink truncate max-w-[140px] sm:max-w-[220px]">{route.name}</span>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <span className="font-head text-[12px] text-text-mid">{fmtDistance(route.distanceKm, unit)}</span>
+            <span className="font-sans text-[12px] text-stone">{fmtDistance(route.distanceKm, unit)}</span>
             <span className="text-border">·</span>
-            <span className="font-head text-[12px] text-text-mid">↑ {fmtElevation(route.elevationGainM, unit)}</span>
+            <span className="font-sans text-[12px] text-stone">↑ {fmtElevation(route.elevationGainM, unit)}</span>
           </div>
         </div>
         <div className="relative">
           <div ref={mapRef} className="w-full h-[320px] sm:h-[400px]" />
           {/* Custom zoom controls */}
-          <div className="absolute top-3 left-3 z-[400] flex flex-col bg-white/95 backdrop-blur-sm rounded-lg border border-border shadow-[0_2px_12px_rgba(0,0,0,0.12)] overflow-hidden">
+          <div className="absolute top-3 left-3 z-[400] flex flex-col bg-white/95 backdrop-blur-sm rounded-lg border border-mist shadow-[0_2px_12px_rgba(0,0,0,0.12)] overflow-hidden">
             <button onClick={() => leafletMapRef.current?.zoomIn()} aria-label="Zoom in"
-              className="p-[9px] flex items-center justify-center text-text hover:bg-black/5 transition-colors cursor-pointer">
+              className="p-[9px] flex items-center justify-center text-ink hover:bg-black/5 transition-colors cursor-pointer">
               <IconPlusMedium size={14} />
             </button>
             <div className="h-px bg-border" />
             <button onClick={() => leafletMapRef.current?.zoomOut()} aria-label="Zoom out"
-              className="p-[9px] flex items-center justify-center text-text hover:bg-black/5 transition-colors cursor-pointer">
+              className="p-[9px] flex items-center justify-center text-ink hover:bg-black/5 transition-colors cursor-pointer">
               <IconMinusMedium size={14} />
             </button>
           </div>
@@ -232,9 +232,9 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
 
         {/* Legend: feels-like range along the route, under the map so it never covers the line */}
         {samples.length >= 2 && (
-          <div className="flex items-center gap-3 px-4 py-[10px] sm:px-[22px] border-t border-border">
-            <span className="font-head text-[11px] font-semibold uppercase tracking-[0.06em] text-text-light">Feels like on the route</span>
-            <div className="flex items-center gap-2 font-head text-[12px] font-semibold text-text">
+          <div className="flex items-center gap-3 px-4 py-[10px] sm:px-[22px] border-t border-mist">
+            <span className="font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-stone">Feels like on the route</span>
+            <div className="flex items-center gap-2 font-sans text-[12px] font-semibold text-ink">
               <span>{legendTemp(tMin)}</span>
               <span className="block w-16 sm:w-24 h-1.5 rounded-full"
                 style={{ background: `linear-gradient(to right, ${tempColor(tMin)}, ${tempColor((tMin + tMax) / 2)}, ${tempColor(tMax)})` }} />

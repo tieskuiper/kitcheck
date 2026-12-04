@@ -12,7 +12,7 @@ export default function Calculator() {
   const c = useKitCalculator()
 
   return (
-    <section id="calculator" className="bg-bg">
+    <section id="calculator" className="bg-chalk">
       <div className="container">
         <div className="pt-6 md:pt-10 pb-10 md:pb-16 lg:pb-20">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 items-start">
@@ -21,7 +21,7 @@ export default function Calculator() {
             <div className="flex flex-col gap-3.5 min-w-0">
 
               <Card>
-                <div className="font-head text-[14px] font-bold mb-4">Where are you riding?</div>
+                <div className="font-sans text-[14px] font-bold mb-4">Where are you riding?</div>
                 <LocationSearch
                   query={c.cityQuery} setQuery={c.handleSearchInput}
                   suggestions={c.suggestions} onSearch={c.handleSearch}
@@ -55,9 +55,9 @@ export default function Calculator() {
                 <KitCard kitResult={c.kitResult} score={c.score} unit={c.unit} highlights={c.highlights} startHour={c.selectedHour}
                   routeFallback={c.routeFallback} />
               ) : (
-                <div className="bg-white rounded-2xl p-12 border-[1.5px] border-dashed border-border text-center text-text-light">
+                <div className="bg-white rounded-2xl p-12 border-[1.5px] border-dashed border-mist text-center text-stone">
                   <IconPinLocation size={26} className="mx-auto mb-3" />
-                  <div className="font-head text-[15px] font-semibold text-text-mid mb-[6px]">
+                  <div className="font-sans text-[15px] font-semibold text-stone mb-[6px]">
                     Enter your ride location
                   </div>
                   <div className="text-[13px]">Search a city or tap auto-detect to get your kit</div>

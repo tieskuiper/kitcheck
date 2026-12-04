@@ -1,0 +1,148 @@
+/* ==========================================================================
+   KitCheck brand — Tailwind CSS v4 theme + base styles
+   Import once in your global stylesheet, after `@import "tailwindcss";`
+     @import "tailwindcss";
+     @import "./brand.css";
+   Fonts are self-hosted via Fontsource (see BRAND.md → Fonts).
+   ========================================================================== */
+
+@theme {
+  /* ---------- Colour ---------- */
+  --color-chalk: #f4f3f0;      /* page background */
+  --color-paper: #ffffff;      /* cards, inputs */
+  --color-mist: #e4e3df;       /* hairlines, tracks, dividers */
+  --color-ink: #111111;        /* text, icons */
+  --color-stone: #6b6a66;      /* secondary text (4.9:1 on chalk) */
+  --color-signal: #ff5130;     /* the cap orange: primary button, emblem, accents */
+  --color-on-signal: #111111;  /* text on signal — never white */
+  --color-signal-ink: #c23516; /* orange as text (links, eyebrows) — 5:1 */
+  --color-cream: #f6efe2;      /* only on the cap artwork, not a UI surface */
+
+  /* temperature scale — data only */
+  --color-temp-freeze: #2e4bc6; /* < -2°C, white text */
+  --color-temp-cold: #5a8fe8;   /* -2..4 */
+  --color-temp-cool: #9cc3ee;   /* 4..9 */
+  --color-temp-mild: #e9e1c7;   /* 9..14 */
+  --color-temp-warm: #ffb13b;   /* 14..20 */
+  --color-temp-hot: #ff5130;    /* 20+ */
+
+  /* ---------- Type ---------- */
+  --font-display: "Unbounded Variable", "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* type scale (font-size / line-height / tracking / weight) */
+  --text-temp: 6rem;      --text-temp--line-height: 5.5rem;   --text-temp--letter-spacing: -0.04em;  --text-temp--font-weight: 700;
+  --text-display: 4rem;   --text-display--line-height: 4rem;  --text-display--letter-spacing: -0.035em; --text-display--font-weight: 700;
+  --text-h1: 2.5rem;      --text-h1--line-height: 2.75rem;    --text-h1--letter-spacing: -0.03em;    --text-h1--font-weight: 700;
+  --text-h2: 1.75rem;     --text-h2--line-height: 2.125rem;   --text-h2--letter-spacing: -0.02em;    --text-h2--font-weight: 600;
+  --text-h3: 1.25rem;     --text-h3--line-height: 1.625rem;   --text-h3--letter-spacing: -0.015em;   --text-h3--font-weight: 600;
+  --text-label: 0.6875rem; --text-label--line-height: 1rem;   --text-label--letter-spacing: 0.1em;   --text-label--font-weight: 600;
+  --text-accent-xl: 5rem; --text-accent-xl--line-height: 4.375rem; --text-accent-xl--letter-spacing: -0.01em;
+  --text-accent: 2rem;    --text-accent--line-height: 2.25rem;
+  --text-kicker: 1.5rem;  --text-kicker--line-height: 1.75rem;
+  --text-lead: 1.1875rem; --text-lead--line-height: 1.75rem;
+  --text-body: 1.0625rem; --text-body--line-height: 1.625rem;
+  --text-small: 0.875rem; --text-small--line-height: 1.25rem;
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 8px;    /* small chips, temp bands */
+  --radius-card: 16px; /* inputs, cards */
+  --radius-panel: 24px;/* big panels, result card, sheets */
+  /* buttons/nav/toggles use rounded-full */
+
+  --shadow-pop: 0 1px 0 rgb(17 17 17 / 0.05), 0 14px 36px -14px rgb(17 17 17 / 0.28);
+
+  /* ---------- Layout ---------- */
+  --container-site: 75rem; /* 1200px */
+}
+
+/* ---------- Dark theme (optional): add class="dark" on <html> ---------- */
+@custom-variant dark (&:where(.dark, .dark *));
+.dark {
+  --color-chalk: #121211;
+  --color-paper: #1c1c1a;
+  --color-mist: #2a2a27;
+  --color-ink: #f4f3f0;
+  --color-stone: #a6a49c;
+  --color-signal-ink: #ff6a4a;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body { font-size: var(--text-body); line-height: var(--text-body--line-height); }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  ::selection { background: var(--color-signal); color: var(--color-on-signal); }
+}
+
+/* ---------- Brand components ---------- */
+@layer components {
+  /* Headline recipe: kicker (serif) → display (Unbounded, lowercase) → accent (serif italic) */
+  .kc-kicker   { font-family: var(--font-serif); font-size: var(--text-kicker); line-height: var(--text-kicker--line-height); }
+  .kc-display  { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing); font-weight: 700; text-transform: lowercase; }
+  .kc-accent   { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: var(--text-accent-xl); line-height: var(--text-accent-xl--line-height); letter-spacing: var(--text-accent-xl--letter-spacing); }
+  .kc-label    { font-family: var(--font-display); font-size: var(--text-label); line-height: var(--text-label--line-height); letter-spacing: var(--text-label--letter-spacing); font-weight: 600; text-transform: uppercase; }
+  .kc-num      { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 640px) {
+    .kc-display { font-size: 2.5rem; line-height: 2.625rem; }
+    .kc-accent  { font-size: 3.25rem; line-height: 3rem; }
+  }
+
+  /* Buttons */
+  .kc-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+    min-height: 3rem; padding: 0 1.5rem; border-radius: 9999px;
+    font-family: var(--font-sans); font-weight: 600; font-size: 1rem;
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .kc-btn-primary   { background: var(--color-signal); color: var(--color-on-signal); }
+  .kc-btn-primary:hover { background: #ff6a4a; }
+  .kc-btn-primary:active { transform: translateY(1px); }
+  .kc-btn-secondary { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
+  .kc-btn-secondary:hover { background: var(--color-ink); color: var(--color-chalk); }
+
+  /* Pill nav */
+  .kc-nav { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 9999px; background: var(--color-paper); }
+  .kc-nav a {
+    font-family: var(--font-display); font-size: 0.6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    padding: .55rem .9rem; border-radius: 9999px; color: var(--color-ink);
+  }
+  .kc-nav a[aria-current="page"] { background: var(--color-ink); color: var(--color-chalk); }
+
+  /* Card */
+  .kc-card  { background: var(--color-paper); border-radius: var(--radius-card); }
+  .kc-panel { background: var(--color-paper); border-radius: var(--radius-panel); }
+
+  /* Hand-drawn wavy underline for the ONE main text link in a view */
+  .kc-wave {
+    font-family: var(--font-serif); font-style: italic;
+    padding-bottom: .5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M0 6.5 Q8 1 16 6 T32 6' fill='none' stroke='%23ff5130' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x; background-position: 0 100%; background-size: 24px 9px;
+    color: var(--color-ink); text-decoration: none;
+  }
+
+  /* Round checkbox for the kit list */
+  .kc-check {
+    appearance: none; width: 1.375rem; height: 1.375rem; border-radius: 9999px;
+    border: 1.5px solid var(--color-ink); display: inline-grid; place-content: center; flex: none; cursor: pointer;
+  }
+  .kc-check:checked { background: var(--color-signal); border-color: var(--color-signal); }
+  .kc-check:checked::after {
+    content: ""; width: .7rem; height: .7rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+
+  /* Section opener */
+  .kc-rule { border-top: 2px solid var(--color-ink); padding-top: .75rem; }
+}
