@@ -91,7 +91,7 @@ export default function ChartExplorer() {
 
   const toggle = (on: boolean, set: (v: boolean) => void, label: string, Icon: typeof IconWind) => (
     <button type="button" aria-pressed={on} onClick={() => set(!on)}
-      className={`flex items-center gap-2 px-3 py-2 rounded-[10px] border-[1.5px] font-sans text-[12px] font-bold cursor-pointer transition-colors ${on ? 'border-signal bg-signal/6 text-signal-ink' : 'border-mist text-stone hover:border-stone'}`}>
+      className={`flex items-center gap-2 px-3 py-2 rounded-[10px] border-[1.5px] font-sans text-[12px] font-bold cursor-pointer transition-colors ${on ? 'border-signal bg-signal/6 text-signal-ink' : 'border-mist text-stone hover:bg-mist/50'}`}>
       <Icon size={16} />{label}
     </button>
   )
@@ -101,7 +101,7 @@ export default function ChartExplorer() {
 
       {/* ── Kit finder ── */}
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 md:gap-7 items-start">
-        <div className="bg-white rounded-2xl border border-mist p-5 sm:p-7 md:sticky md:top-[88px]">
+        <div className="bg-paper rounded-card p-5 sm:p-7 md:sticky md:top-[88px]">
           <div className="flex items-start justify-between gap-4 mb-5">
             <div>
               <p className="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink mb-1">Feels like</p>
@@ -110,10 +110,10 @@ export default function ChartExplorer() {
               </p>
               <p className="text-sm text-stone mt-1.5 tabular-nums">{unit === 'F' ? `${Math.round(tempC)}°C` : `${toF(tempC)}°F`}</p>
             </div>
-            <div className="flex rounded-lg border border-mist overflow-hidden font-sans text-[13px] font-semibold leading-none" role="group" aria-label="Temperature unit">
+            <div className="kc-seg bg-chalk!" role="group" aria-label="Temperature unit">
               {(['C', 'F'] as const).map(u => (
                 <button key={u} type="button" aria-pressed={unit === u} onClick={() => changeUnit(u)}
-                  className={`px-3 py-[9px] cursor-pointer transition-colors ${unit === u ? 'bg-signal text-white' : 'text-stone'}`}>°{u}</button>
+                  >°{u}</button>
               ))}
             </div>
           </div>
@@ -128,7 +128,7 @@ export default function ChartExplorer() {
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-1.5">
             {INTENSITY_OPTIONS.map(o => (
               <button key={o.value} type="button" aria-pressed={intensity === o.value} onClick={() => setIntensity(o.value)}
-                className={`flex items-center gap-2 px-3 py-[9px] rounded-[10px] border-[1.5px] cursor-pointer text-left transition-colors ${intensity === o.value ? 'border-signal bg-signal/6' : 'border-mist hover:border-stone'}`}>
+                className={`flex items-center gap-2 px-3 py-[9px] rounded-[10px] border-[1.5px] cursor-pointer text-left transition-colors ${intensity === o.value ? 'border-signal bg-signal/6' : 'border-mist hover:bg-mist/50'}`}>
                 {o.icon(intensity === o.value)}
                 <span className={`font-sans text-[12px] font-bold ${intensity === o.value ? 'text-signal-ink' : 'text-ink'}`}>{o.label}</span>
               </button>
@@ -160,7 +160,7 @@ export default function ChartExplorer() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-mist p-4 sm:p-6 select-none">
+        <div className="bg-paper rounded-card p-4 sm:p-6 select-none">
           {/* Axis */}
           <div className="grid grid-cols-[96px_1fr] sm:grid-cols-[180px_1fr] gap-3 mb-2">
             <span />

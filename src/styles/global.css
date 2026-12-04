@@ -63,6 +63,11 @@
   text-transform: none;
 }
 
+/* ── Segmented controls and the °C/°F pill (brand §7): mist track, selected = paper pill ── */
+.kc-seg { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 9999px; background: var(--color-paper); }
+.kc-seg > button { min-width: 2.75rem; min-height: 2.25rem; padding: 0 0.75rem; border-radius: 9999px; font-family: var(--font-display); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; color: var(--color-ink); cursor: pointer; transition: background-color .15s, color .15s; }
+.kc-seg > button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-chalk); }
+
 /* ── Range input ────────────────────────────────────────────────────────── */
 input[type="range"] {
   -webkit-appearance: none;

@@ -4,7 +4,7 @@ interface Props { text: string; label?: string }
 const { text, label = "Short answer" } = Astro.props;
 ---
 
-<div class="bg-white rounded-2xl border border-mist p-5 sm:p-6">
-  <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink mb-2">{label}</p>
-  <p class="text-[15px] text-ink leading-relaxed">{text}</p>
+<div class="bg-paper rounded-card p-5 sm:p-6">
+  <p class="kc-label text-stone mb-2">{label}</p>
+  <p class="text-ink">{text}</p>
 </div>

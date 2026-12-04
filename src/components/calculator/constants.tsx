@@ -20,7 +20,7 @@ export const TIER_BG: Record<string, string> = {
   'Hot': '#FFF3ED',
 }
 
-const intensityIcon = (active: boolean) => `shrink-0 ${active ? 'text-signal-ink' : 'text-dark'}`
+const intensityIcon = (active: boolean) => `shrink-0 ${active ? 'text-signal' : 'text-ink'}`
 
 export const INTENSITY_OPTIONS: { value: Intensity; label: string; desc: string; icon: (active: boolean) => ReactNode }[] = [
   { value: 'easy', label: 'Easy', desc: 'Recovery / leisure', icon: (a) => <IconBlip size={18} className={intensityIcon(a)} /> },

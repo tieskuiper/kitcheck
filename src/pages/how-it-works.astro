@@ -39,7 +39,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -90,7 +90,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
             <p class="step-text mt-5">How warm you naturally run counts too. At a moderate pace and {t(10)}:</p>
             <div class="flex flex-wrap gap-1.5 mt-3">
               {warmth.map((w) => (
-                <span class="font-sans text-[12px] font-semibold text-stone bg-chalk rounded-lg border border-mist px-2.5 py-1.5">{w.label}: <span class="text-ink">{w.c}°C</span></span>
+                <span class="font-sans text-[12px] font-semibold text-stone bg-chalk rounded-lg px-2.5 py-1.5">{w.label}: <span class="text-ink">{w.c}°C</span></span>
               ))}
             </div>
             <p class="step-text mt-4">
@@ -152,7 +152,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
         </li>
       </ol>
 
-      <div class="max-w-4xl mx-auto mt-10 rounded-2xl border border-dashed border-black/15 p-6 sm:p-7">
+      <div class="max-w-4xl mx-auto mt-10 rounded-card border border-dashed border-black/15 p-6 sm:p-7">
         <h2 class="font-display font-bold text-lg text-ink mb-2">Limits</h2>
         <p class="text-[15px] text-stone leading-relaxed">
           The recommendation is a well-informed starting point, not a guarantee. Forecasts can be wrong, especially for
@@ -162,7 +162,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
         </p>
       </div>
 
-      <div class="max-w-4xl mx-auto mt-4 rounded-2xl border border-mist bg-white p-6 sm:p-7">
+      <div class="max-w-4xl mx-auto mt-4 rounded-card bg-paper p-6 sm:p-7">
         <h2 class="font-display font-bold text-lg text-ink mb-2">Sources and independence</h2>
         <ul class="text-[15px] text-stone leading-relaxed list-disc pl-5 space-y-1">
           <li>Forecast data, including the feels-like (apparent) temperature: <a href="https://open-meteo.com/en/docs" rel="noopener" class="text-signal-ink">Open-Meteo forecast API</a></li>

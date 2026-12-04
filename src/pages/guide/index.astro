@@ -75,7 +75,7 @@ const faq = GUIDE_FAQ;
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -107,7 +107,7 @@ const faq = GUIDE_FAQ;
   </section>
 
   <!-- TEMPERATURE BY TEMPERATURE -->
-  <section class="bg-white border-y border-mist">
+  <section class="bg-paper border-y border-mist">
     <div class="container py-16 md:py-24">
       <SectionHead
         id="by-temperature"
@@ -129,7 +129,7 @@ const faq = GUIDE_FAQ;
               <p class="text-[15px] text-stone leading-relaxed mt-3">{b.note}</p>
               <a href={b.href} class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-4 hover:opacity-75">{b.linkLabel} <IconArrowRight size={14} /></a>
             </div>
-            <dl class="bg-chalk rounded-2xl border border-mist divide-y divide-mist self-start">
+            <dl class="bg-chalk rounded-card divide-y divide-mist self-start">
               {ZONES.map((z) => {
                 const zoneItems = b.kit[z].items.filter((i) => i.name !== "Helmet");
                 return (
@@ -160,7 +160,7 @@ const faq = GUIDE_FAQ;
       <SectionHead eyebrow="How to dress" title="Six rules for dressing on the bike" lead="What holds at every temperature, and what the calculator takes into account for you." />
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         {PRINCIPLES.map((p, i) => (
-          <article class="bg-white rounded-2xl border border-mist p-6 sm:p-7">
+          <article class="bg-paper rounded-card p-6 sm:p-7">
             <span class="font-display text-[11px] font-bold tracking-[0.08em] text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
             <h3 class="font-display font-bold text-lg text-ink mt-2 mb-2">{p.heading}</h3>
             <p class="text-[15px] text-stone leading-relaxed">{p.body}</p>
@@ -172,15 +172,15 @@ const faq = GUIDE_FAQ;
   </section>
 
   <!-- CONDITIONS -->
-  <section class="bg-white border-y border-mist">
+  <section class="bg-paper border-y border-mist">
     <div class="container py-16 md:py-24">
       <SectionHead eyebrow="By weather" title="Rain, wind, seasons and timing" lead="What changes when the weather does, and when to set off." />
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         {CONDITION_PAGES.map((p) => {
           const Icon = CONDITION_ICONS[p.icon];
           return (
-            <a href={`/guide/${p.slug}/`} class="group flex flex-col bg-chalk rounded-2xl border border-mist p-5 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.18)] transition-all">
-              <span class="flex items-center justify-center size-11 rounded-xl bg-signal/10 text-signal-ink mb-5"><Icon size={22} /></span>
+            <a href={`/guide/${p.slug}/`} class="group flex flex-col bg-chalk rounded-card p-5 transition-colors hover:bg-mist/50">
+              <span class="flex items-center justify-center size-11 rounded-card bg-signal/10 text-signal-ink mb-5"><Icon size={22} /></span>
               <span class="font-sans font-bold text-lg text-ink">{p.label}</span>
               <span class="text-sm text-stone leading-relaxed mt-1.5 flex-1">{p.teaser}</span>
               <span class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-4">Read the guide <IconArrowRight size={14} /></span>
@@ -199,8 +199,8 @@ const faq = GUIDE_FAQ;
         {items.map((p) => {
           const Icon = CAT_ICONS[p.zone];
           return (
-            <a href={`/guide/${p.slug}/`} class="group flex items-start gap-3.5 bg-white rounded-2xl border border-mist p-4 hover:border-stone transition-colors">
-              <span class="flex items-center justify-center size-10 rounded-xl bg-chalk border border-mist text-signal-ink shrink-0"><Icon size={18} /></span>
+            <a href={`/guide/${p.slug}/`} class="group flex items-start gap-3.5 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
+              <span class="flex items-center justify-center size-10 rounded-card bg-chalk text-signal-ink shrink-0"><Icon size={18} /></span>
               <span class="min-w-0">
                 <span class="block font-sans font-bold text-[15px] text-ink">{p.label}</span>
                 <span class="block text-[13px] text-stone mt-0.5">

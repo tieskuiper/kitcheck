@@ -22,7 +22,7 @@ const {
       </div>
       <div class="flex flex-col gap-2.5">
         {faq.map((f, i) => (
-          <details class="group bg-white rounded-2xl border border-mist open:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)] transition-shadow" open={i === 0}>
+          <details class="group bg-paper rounded-card transition-shadow" open={i === 0}>
             <summary class="faq-summary flex items-center justify-between gap-4 cursor-pointer px-5 py-4 sm:px-6 sm:py-5">
               <h3 class="font-sans font-semibold text-[16px] sm:text-[17px] text-ink">{f.q}</h3>
               <span class="flex items-center justify-center size-7 rounded-full bg-chalk text-stone shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">

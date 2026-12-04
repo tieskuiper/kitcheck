@@ -48,22 +48,9 @@ const faq = [
 >
   <!-- HEADER -->
   <SiteHeader slot="header">
-    <div
-      class="flex rounded-lg border border-mist overflow-hidden"
-      style="font-family:var(--font-sans); font-size:13px; font-weight:600; line-height:1"
-    >
-      <button
-        id="unit-c"
-        class="px-3 py-[9px] border-none cursor-pointer"
-        style="background:#FF5130; color:#ffffff; transition:background 0.15s,color 0.15s"
-        >°C</button
-      >
-      <button
-        id="unit-f"
-        class="px-3 py-[9px] border-none cursor-pointer"
-        style="background:transparent; color:#6B6A67; transition:background 0.15s,color 0.15s"
-        >°F</button
-      >
+    <div class="kc-seg" role="group" aria-label="Temperature unit">
+      <button id="unit-c" type="button" aria-pressed="true">°C</button>
+      <button id="unit-f" type="button" aria-pressed="false">°F</button>
     </div>
   </SiteHeader>
 
@@ -111,7 +98,7 @@ const faq = [
             <a href="/guide/cycling-temperature-chart/" class="btn-secondary-outline">Temperature chart <IconArrowRight size={16} /></a>
           </div>
         </div>
-        <dl class="bg-white rounded-2xl border border-mist divide-y divide-mist overflow-hidden">
+        <dl class="bg-paper rounded-card divide-y divide-mist overflow-hidden">
           {QUICK_TEMPS.map((c) => (
             <div class="grid grid-cols-[84px_1fr] sm:grid-cols-[110px_1fr] gap-3 px-4 sm:px-5 py-3.5">
               <dt class="flex items-start gap-2">
@@ -140,10 +127,8 @@ const faq = [
     const btnF = document.getElementById("unit-f") as HTMLButtonElement;
 
     function paint(unit: "C" | "F") {
-      btnC.style.background = unit === "C" ? "#FF5130" : "transparent";
-      btnC.style.color = unit === "C" ? "#ffffff" : "#6B6A67";
-      btnF.style.background = unit === "F" ? "#FF5130" : "transparent";
-      btnF.style.color = unit === "F" ? "#ffffff" : "#6B6A67";
+      btnC.setAttribute("aria-pressed", String(unit === "C"));
+      btnF.setAttribute("aria-pressed", String(unit === "F"));
     }
 
     function setUnit(unit: "C" | "F") {

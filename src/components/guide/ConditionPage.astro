@@ -52,7 +52,7 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -65,9 +65,9 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
     {page.table && <a href="#kit-table" class="btn-primary py-3! px-5! text-[14px]!">{page.table.heading}</a>}
     <a href="/" class="btn-secondary-outline py-3! px-5! text-[14px]!">Check your ride</a>
     <Fragment slot="aside">
-      <div class="bg-white rounded-2xl border border-mist p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.12)]">
+      <div class="bg-paper rounded-card p-5 sm:p-6">
         <div class="flex items-center gap-3 mb-5">
-          <span class="flex items-center justify-center size-11 rounded-xl bg-signal/10 text-signal-ink"><Icon size={22} /></span>
+          <span class="flex items-center justify-center size-11 rounded-card bg-signal/10 text-signal-ink"><Icon size={22} /></span>
           <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink">{page.label} at a glance</p>
         </div>
         <dl class="divide-y divide-mist">
@@ -96,7 +96,7 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
       <SectionHead eyebrow="What to know" title={`${page.label}: the essentials`} />
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         {page.sections.map((s, i) => (
-          <article class="bg-white rounded-2xl border border-mist p-6 sm:p-7">
+          <article class="bg-paper rounded-card p-6 sm:p-7">
             <span class="font-display text-[11px] font-bold tracking-[0.08em] text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
             <h3 class="font-display font-bold text-lg text-ink mt-2 mb-2">{s.heading}</h3>
             {s.body.map((p) => <p class="text-[15px] text-stone leading-relaxed mt-2">{p}</p>)}
@@ -118,8 +118,8 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
               {related.map((p) => {
                 const Icon = CAT_ICONS[p!.zone];
                 return (
-                  <a href={`/guide/${p!.slug}/`} class="flex items-center gap-3 bg-white rounded-2xl border border-mist p-4 hover:border-stone transition-colors">
-                    <span class="flex items-center justify-center size-9 rounded-xl bg-signal/10 text-signal-ink shrink-0"><Icon size={16} /></span>
+                  <a href={`/guide/${p!.slug}/`} class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
+                    <span class="flex items-center justify-center size-9 rounded-card bg-signal/10 text-signal-ink shrink-0"><Icon size={16} /></span>
                     <span class="font-sans font-bold text-[14px] text-ink">{p!.label}</span>
                   </a>
                 );
@@ -133,14 +133,14 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
             {others.map((p) => {
               const Icon = ICONS[p.icon];
               return (
-                <a href={`/guide/${p.slug}/`} class="flex items-center gap-3 bg-white rounded-2xl border border-mist p-4 hover:border-stone transition-colors">
-                  <span class="flex items-center justify-center size-9 rounded-xl bg-signal/10 text-signal-ink shrink-0"><Icon size={16} /></span>
+                <a href={`/guide/${p.slug}/`} class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
+                  <span class="flex items-center justify-center size-9 rounded-card bg-signal/10 text-signal-ink shrink-0"><Icon size={16} /></span>
                   <span class="font-sans font-bold text-[14px] text-ink">{p.label}</span>
                 </a>
               );
             })}
-            <a href="/guide/cycling-temperature-chart/" class="flex items-center gap-3 bg-white rounded-2xl border border-mist p-4 hover:border-stone transition-colors">
-              <span class="flex items-center justify-center size-9 rounded-xl bg-signal/10 text-signal-ink shrink-0 font-sans font-bold text-sm">°</span>
+            <a href="/guide/cycling-temperature-chart/" class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
+              <span class="flex items-center justify-center size-9 rounded-card bg-signal/10 text-signal-ink shrink-0 font-sans font-bold text-sm">°</span>
               <span class="font-sans font-bold text-[14px] text-ink">Temperature chart</span>
             </a>
           </div>

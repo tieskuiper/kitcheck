@@ -1,4 +1,5 @@
 ---
+import { keepUnits } from "../../lib/headline";
 import { IconArrowRight } from "@central-icons-react/round-outlined-radius-3-stroke-2";
 interface Props { title?: string; text?: string; href?: string; label?: string }
 const {
@@ -11,11 +12,11 @@ const {
 
 <section class="bg-chalk">
   <div class="container py-12 md:py-16">
-    <div class="rounded-2xl bg-ink px-6 py-10 sm:px-10 md:px-12 md:py-12">
+    <div class="kc-panel px-6 py-10 sm:px-10 md:px-12 md:py-12">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
         <div class="max-w-xl">
-          <p class="font-sans font-bold text-xl md:text-2xl tracking-tight text-white mb-2 text-balance">{title}</p>
-          <p class="text-white/65 leading-relaxed">{text}</p>
+          <p class="font-display font-semibold text-[1.375rem] leading-[1.75rem] md:text-h2 tracking-[-0.02em] lowercase text-ink mb-2 text-balance" set:html={keepUnits(title)} />
+          <p class="text-stone">{text}</p>
         </div>
         <a href={href} class="btn-primary py-3! px-5! text-[14px]! shrink-0">{label} <IconArrowRight size={16} /></a>
       </div>

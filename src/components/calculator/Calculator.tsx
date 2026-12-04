@@ -55,7 +55,7 @@ export default function Calculator() {
                 <KitCard kitResult={c.kitResult} score={c.score} unit={c.unit} highlights={c.highlights} startHour={c.selectedHour}
                   routeFallback={c.routeFallback} />
               ) : (
-                <div className="bg-white rounded-2xl p-12 border-[1.5px] border-dashed border-mist text-center text-stone">
+                <div className="bg-paper rounded-card p-12 border-[1.5px] border-dashed border-mist text-center text-stone">
                   <IconPinLocation size={26} className="mx-auto mb-3" />
                   <div className="font-sans text-[15px] font-semibold text-stone mb-[6px]">
                     Enter your ride location

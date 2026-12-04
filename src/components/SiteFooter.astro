@@ -30,36 +30,36 @@ const columns = [
 ];
 ---
 
-<footer class="bg-ink text-white mt-auto">
+<footer class="bg-chalk text-ink mt-auto">
   <div class="container">
-    <div class="grid grid-cols-2 md:grid-cols-[1.5fr_repeat(3,1fr)] gap-x-6 gap-y-8 py-12">
+    <div class="grid grid-cols-2 md:grid-cols-[1.5fr_repeat(3,1fr)] gap-x-6 gap-y-8 py-12 border-t-2 border-ink">
       <div class="col-span-2 md:col-span-1">
         <a href="/" aria-label="KitCheck home" class="inline-block hover:opacity-80 transition-opacity">
-          <img src="/logo/kitcheck-logo-on-ink.svg" alt="kitcheck" width="245" height="32" class="h-7 md:h-8 w-auto" loading="lazy" />
+          <img src="/logo/kitcheck-logo.svg" alt="kitcheck" width="245" height="32" class="h-7 md:h-8 w-auto" loading="lazy" />
         </a>
-        <p class="text-sm text-white/55 leading-relaxed mt-2 max-w-xs">
+        <p class="text-sm text-stone leading-relaxed mt-2 max-w-xs">
           Know exactly what to wear before you ride.
         </p>
       </div>
       {columns.map((col) => (
         <nav aria-label={col.title}>
-          <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-white/40 mb-3">{col.title}</p>
+          <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-stone mb-3">{col.title}</p>
           <ul class="space-y-2">
             {col.links.map((l) => (
-              <li><a href={l.href} class="text-sm text-white/70 hover:text-white transition-colors">{l.label}</a></li>
+              <li><a href={l.href} class="text-[15px] text-ink hover:text-signal-ink transition-colors">{l.label}</a></li>
             ))}
           </ul>
         </nav>
       ))}
     </div>
 
-    <div class="flex flex-wrap justify-between gap-3 py-5 border-t border-white/10">
-      <span class="text-xs text-white/50">
-        © 2026 kitcheck.cc · Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener" class="text-white/50 hover:text-white/80">Open-Meteo</a> · Free to use
+    <div class="flex flex-wrap justify-between gap-3 py-5 border-t border-mist">
+      <span class="text-[14px] text-stone">
+        © 2026 kitcheck.cc · Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener" class="text-stone hover:text-ink">Open-Meteo</a> · Free to use
       </span>
       <div class="flex items-center gap-4">
-        <a href="/sitemap/" class="text-xs text-white/50 hover:text-white/80 transition-colors">Sitemap</a>
-        <button type="button" data-consent-open class="text-xs text-white/50 hover:text-white/80 transition-colors cursor-pointer bg-transparent border-0 p-0">Cookie settings</button>
+        <a href="/sitemap/" class="text-[14px] text-stone hover:text-ink transition-colors">Sitemap</a>
+        <button type="button" data-consent-open class="text-[14px] text-stone hover:text-ink transition-colors cursor-pointer bg-transparent border-0 p-0">Cookie settings</button>
       </div>
     </div>
   </div>

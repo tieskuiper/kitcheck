@@ -42,7 +42,7 @@ function tempAtKm(samples: RouteSample[], km: number): number {
 function WindBadge({ weather, unit }: { weather: HourlySlice; unit: Unit }) {
   const fromLabel = WIND_DIRS[Math.round(weather.windDirection / 45) % 8]
   return (
-    <div className="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur-sm rounded-lg px-[10px] py-[8px] shadow-[0_2px_12px_rgba(0,0,0,0.12)] flex items-center gap-[10px] border border-mist pointer-events-none">
+    <div className="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur-sm rounded-lg px-[10px] py-[8px] shadow-pop flex items-center gap-[10px] border border-mist pointer-events-none">
       <div style={{ transform: `rotate(${weather.windDirection}deg)` }} className="flex items-center justify-center text-[#4A90D9] shrink-0">
         <svg viewBox="0 0 14 18" fill="currentColor" width="13" height="17">
           <path d="M7 0 L13.5 15 L7 10.5 L0.5 15 Z" />
@@ -200,7 +200,7 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
 
   return (
     <div className="mt-7 animate-fade-up">
-      <div className="bg-white rounded-2xl border border-mist overflow-hidden">
+      <div className="bg-paper rounded-card overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 sm:px-[22px] border-b border-mist">
           <div className="flex items-center gap-2">
             <IconMap size={16} className="text-signal-ink shrink-0" />
@@ -215,12 +215,12 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
         <div className="relative">
           <div ref={mapRef} className="w-full h-[320px] sm:h-[400px]" />
           {/* Custom zoom controls */}
-          <div className="absolute top-3 left-3 z-[400] flex flex-col bg-white/95 backdrop-blur-sm rounded-lg border border-mist shadow-[0_2px_12px_rgba(0,0,0,0.12)] overflow-hidden">
+          <div className="absolute top-3 left-3 z-[400] flex flex-col bg-white/95 backdrop-blur-sm rounded-lg border border-mist shadow-pop overflow-hidden">
             <button onClick={() => leafletMapRef.current?.zoomIn()} aria-label="Zoom in"
               className="p-[9px] flex items-center justify-center text-ink hover:bg-black/5 transition-colors cursor-pointer">
               <IconPlusMedium size={14} />
             </button>
-            <div className="h-px bg-border" />
+            <div className="h-px bg-mist" />
             <button onClick={() => leafletMapRef.current?.zoomOut()} aria-label="Zoom out"
               className="p-[9px] flex items-center justify-center text-ink hover:bg-black/5 transition-colors cursor-pointer">
               <IconMinusMedium size={14} />

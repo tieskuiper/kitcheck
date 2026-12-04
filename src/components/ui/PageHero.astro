@@ -22,7 +22,7 @@ const hasAside = Astro.slots.has("aside");
 const updated = new Date(CONTENT_UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 ---
 
-<section class="bg-white border-b border-mist">
+<section class="bg-chalk">
   <div class="container">
     <div class="pt-8 md:pt-10 pb-14 md:pb-20">
       {crumbs && <Breadcrumb items={crumbs} />}

@@ -35,7 +35,7 @@ const facts = [
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -49,8 +49,8 @@ const facts = [
     <div class="container py-16 md:py-20">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         {facts.map((f) => (
-          <div class="bg-white rounded-2xl border border-mist p-6">
-            <span class="flex items-center justify-center size-11 rounded-xl bg-signal/10 text-signal-ink mb-5"><f.icon size={22} /></span>
+          <div class="bg-paper rounded-card p-6">
+            <span class="flex items-center justify-center size-11 rounded-card bg-signal/10 text-signal-ink mb-5"><f.icon size={22} /></span>
             <h2 class="font-display font-bold text-lg text-ink mb-2">{f.title}</h2>
             <p class="text-[15px] text-stone leading-relaxed">{f.text}</p>
           </div>
@@ -62,7 +62,7 @@ const facts = [
   <!-- Team: same banner as the homepage -->
   <TeamBanner />
 
-  <section class="bg-white border-y border-mist">
+  <section class="bg-paper border-y border-mist">
     <div class="container py-16 md:py-20">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 max-w-5xl">
         <div>

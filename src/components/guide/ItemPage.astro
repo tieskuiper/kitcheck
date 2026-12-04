@@ -60,7 +60,7 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -94,8 +94,8 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
         </div>
         <ol class="grid grid-cols-1 sm:grid-cols-3 gap-3 self-start">
           {page.tips.map((t, i) => (
-            <li class="bg-white rounded-2xl border border-mist p-5">
-              <span class="flex items-center justify-center size-8 rounded-full bg-signal text-white font-sans text-sm font-bold mb-4">{i + 1}</span>
+            <li class="bg-paper rounded-card p-5">
+              <span class="flex items-center justify-center size-8 rounded-full bg-ink text-chalk font-sans text-sm font-bold mb-4">{i + 1}</span>
               <p class="text-sm text-stone leading-relaxed">{t}</p>
             </li>
           ))}
@@ -114,7 +114,7 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
           {inRange.map(({ tempC }) => {
             const label = conditionsAt(tempC).label;
             return (
-              <a href={pathFor(tempC)} class="flex items-center gap-3 bg-white rounded-xl border border-mist pl-3 pr-4 py-2.5 hover:border-stone transition-colors">
+              <a href={pathFor(tempC)} class="flex items-center gap-3 bg-paper rounded-card pl-3 pr-4 py-2.5 hover:bg-mist/50 transition-colors">
                 <span class="size-2.5 rounded-full" style={`background:${TIER_ACCENT[label]}`}></span>
                 <span class="font-sans font-bold text-ink">{tempC}°C</span>
                 <span class="text-sm text-stone">{toF(tempC)}°F</span>
@@ -134,8 +134,8 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
         {related.map((p) => {
           const Icon = CAT_ICONS[p.zone];
           return (
-            <a href={`/guide/${p.slug}/`} class="flex items-center gap-3 bg-white rounded-2xl border border-mist p-4 hover:border-stone transition-colors">
-              <span class="flex items-center justify-center size-9 rounded-xl bg-signal/10 text-signal-ink shrink-0"><Icon size={16} /></span>
+            <a href={`/guide/${p.slug}/`} class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
+              <span class="flex items-center justify-center size-9 rounded-card bg-signal/10 text-signal-ink shrink-0"><Icon size={16} /></span>
               <span class="font-sans font-bold text-[14px] text-ink">{p.label}</span>
             </a>
           );

@@ -42,7 +42,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
             <button aria-label="What 'feels like on the bike' means" className="flex items-center">
               <IconCircleInfo size={15} className="text-white/60 hover:text-white/90 transition-colors" />
             </button>
-            <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-[260px] max-w-[calc(100vw-3rem)] bg-white text-ink rounded-xl p-3 shadow-[0_8px_32px_rgba(0,0,0,0.15)] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50 pointer-events-none">
+            <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-2 w-[260px] max-w-[calc(100vw-3rem)] bg-paper text-ink rounded-card p-3 shadow-pop opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50 pointer-events-none">
               <div className="font-display font-semibold mb-[6px] text-[11px] uppercase tracking-[0.06em] text-signal-ink">Feels like on the bike</div>
               <p className="text-[11px] leading-[1.6] m-0">
                 The forecast's feels-like temperature, adjusted for how hard you ride, how warm you naturally run and riding into the wind. Your hands and feet don't warm up as much from effort, so their kit is chosen a bit warmer.
@@ -76,7 +76,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
                       <span className="text-[9px] font-semibold uppercase tracking-[0.05em] opacity-60">opt</span>
                     </span>
                   ) : (
-                    <span key={i} className="inline-flex items-center font-sans text-[12px] font-semibold text-ink px-[10px] py-[5px] rounded-lg bg-white shadow-[0_1px_3px_rgba(0,0,0,0.07)] border border-black/[5%]">
+                    <span key={i} className="inline-flex items-center font-sans text-[12px] font-semibold text-ink px-[10px] py-[5px] rounded-lg bg-paper border border-black/[5%]">
                       {zitem.name}
                     </span>
                   )
@@ -101,7 +101,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
       )}
 
       {routeFallback && (
-        <div className="mt-2 bg-white rounded-xl py-[11px] px-[14px] border border-black/[6%] flex gap-2 items-center">
+        <div className="mt-2 bg-paper rounded-card py-[11px] px-[14px] border border-black/[6%] flex gap-2 items-center">
           <IconMap size={16} className="text-stone shrink-0" />
           <span className="text-[12px] text-stone leading-[1.5]">
             <strong className="text-ink">Weather along your route couldn't be loaded.</strong> This advice uses the forecast at the start; try again later for the full route.
@@ -111,7 +111,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
 
       {/* ── Rain / heat alerts ── */}
       {kitResult.rain && (
-        <div className="mt-2 bg-[#4A90D9]/[8%] rounded-xl py-[11px] px-[14px] border border-[#4A90D9]/20 flex gap-2 items-center">
+        <div className="mt-2 bg-[#4A90D9]/[8%] rounded-card py-[11px] px-[14px] border border-[#4A90D9]/20 flex gap-2 items-center">
           <IconRainy size={16} className="text-[#4A90D9] shrink-0" />
           <span className="text-[12px] text-[#4A90D9] leading-[1.5]">
             {kitResult.rain === 'likely'
@@ -121,7 +121,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
         </div>
       )}
       {kitResult.lighterOption && (
-        <div className="mt-2 bg-white rounded-xl py-[11px] px-[14px] border border-black/[8%] flex gap-2 items-center">
+        <div className="mt-2 bg-paper rounded-card py-[11px] px-[14px] border border-black/[8%] flex gap-2 items-center">
           <IconCircleInfo size={16} className="text-stone shrink-0" />
           <span className="text-[12px] text-stone leading-[1.5]">
             <strong className="text-ink">Riding hard in the cold?</strong> You could go lighter ({kitResult.lighterOption}), but expect to feel cold at the start and on descents.
@@ -129,7 +129,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
         </div>
       )}
       {kitResult.heat && (
-        <div className="mt-2 bg-[#F5A623]/[10%] rounded-xl py-[11px] px-[14px] border border-[#F5A623]/30 flex gap-2 items-center">
+        <div className="mt-2 bg-[#F5A623]/[10%] rounded-card py-[11px] px-[14px] border border-[#F5A623]/30 flex gap-2 items-center">
           <IconSun size={16} className="text-[#B7791F] shrink-0" />
           <span className="text-[12px] text-[#8A5A12] leading-[1.5]">
             <strong>Hot ride</strong> — take an extra bottle and put on sunscreen.
@@ -152,7 +152,7 @@ function RouteNotes({ highlights, startHour, unit }: { highlights: RouteHighligh
     ? `miles ${Math.round(a * 0.621371)}–${Math.round(b * 0.621371)}`
     : `km ${Math.round(a)}–${Math.round(b)}`
   return (
-    <div className="mt-2 bg-white rounded-xl py-[11px] px-[14px] border border-black/[6%] flex gap-2 items-start">
+    <div className="mt-2 bg-paper rounded-card py-[11px] px-[14px] border border-black/[6%] flex gap-2 items-start">
       <IconMap size={16} className="text-stone shrink-0 mt-[2px]" />
       <div className="text-[12px] text-stone leading-[1.5]">
         <strong className="text-ink">Along your route</strong>
