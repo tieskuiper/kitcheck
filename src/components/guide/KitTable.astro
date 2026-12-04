@@ -25,7 +25,7 @@ const { rows, caption, zones = ZONES, firstColumn = "Feels like" } = Astro.props
     <tbody>
       {rows.map((r, ri) => (
         <tr class="align-top">
-          <th scope="row" class={`text-left font-sans font-semibold text-ink px-4 py-3 whitespace-nowrap ${ri < rows.length - 1 ? "border-b border-mist" : ""}`}>
+          <th scope="row" class={`text-left kc-num font-semibold text-ink px-4 py-3 whitespace-nowrap ${ri < rows.length - 1 ? "border-b border-mist" : ""}`}>
             {r.href ? <a href={r.href} aria-label={`What to wear cycling at ${r.label}`} class="hover:text-signal-ink transition-colors">{r.label}</a> : r.label}
             {r.sublabel && <span class="block text-xs font-normal text-stone">{r.sublabel}</span>}
           </th>

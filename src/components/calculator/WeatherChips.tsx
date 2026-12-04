@@ -17,7 +17,7 @@ export default function WeatherChips({ weather, unit }: { weather: HourlySlice; 
         <div key={c.label} className="bg-signal/5 border border-signal/[13%] rounded-[10px] py-[10px] px-3 flex items-center gap-2 md:gap-3">
           {c.icon}
           <div>
-            <div className="font-sans text-[15px] font-bold text-ink leading-[1.1]">{c.value}</div>
+            <div className="kc-num text-[15px] font-semibold text-ink leading-[1.1]">{c.value}</div>
             <div className="text-[10px] text-stone uppercase tracking-[0.05em]">{c.label}</div>
           </div>
         </div>

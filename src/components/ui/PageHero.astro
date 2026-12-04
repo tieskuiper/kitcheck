@@ -5,6 +5,7 @@
  * slot) and an optional aside (named slot "aside") next to the text on desktop.
  * The section after it should use the page background (bg-chalk) so the band stands apart.
  */
+import { keepUnits } from "../../lib/headline";
 import Breadcrumb from "../guide/Breadcrumb.astro";
 import { CONTENT_UPDATED } from "../../lib/site";
 
@@ -27,12 +28,12 @@ const updated = new Date(CONTENT_UPDATED).toLocaleDateString("en-GB", { day: "nu
       {crumbs && <Breadcrumb items={crumbs} />}
       <div class={hasAside ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-16 items-start mt-6 md:mt-10" : "mt-6 md:mt-10"}>
         <div class="max-w-2xl">
-          {eyebrow && <p class="font-display text-[12px] font-semibold tracking-[0.08em] uppercase text-signal-ink mb-4">{eyebrow}</p>}
-          <h1 class="font-display text-[2.125rem] md:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.06] text-ink text-balance">
-            <Fragment set:html={title} />
+          {eyebrow && <p class="font-serif text-xl md:text-kicker text-ink mb-3">{eyebrow}</p>}
+          <h1 class="font-display text-[2rem] leading-[2.375rem] tracking-[-0.03em] font-bold md:text-h1 lowercase text-ink text-balance">
+            <Fragment set:html={keepUnits(title)} />
           </h1>
           {Astro.slots.has("answer") && <div class="mt-6"><slot name="answer" /></div>}
-          {lead && <p class="text-lg text-stone leading-relaxed mt-5 max-w-xl">{lead}</p>}
+          {lead && <p class="text-[18px] leading-[27px] md:text-lead text-stone mt-5 max-w-xl">{lead}</p>}
           {byline && (
             <p class="text-[13px] text-stone mt-4">
               Updated <time datetime={CONTENT_UPDATED}>{updated}</time>

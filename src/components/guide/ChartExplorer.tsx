@@ -105,7 +105,7 @@ export default function ChartExplorer() {
           <div className="flex items-start justify-between gap-4 mb-5">
             <div>
               <p className="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink mb-1">Feels like</p>
-              <p className="font-sans font-bold text-5xl sm:text-6xl tracking-tight text-ink tabular-nums leading-none">
+              <p className="kc-num font-bold text-[56px] sm:text-[72px] tracking-[-0.04em] text-ink leading-none">
                 {fmt(tempC, unit)}
               </p>
               <p className="text-sm text-stone mt-1.5 tabular-nums">{unit === 'F' ? `${Math.round(tempC)}°C` : `${toF(tempC)}°F`}</p>

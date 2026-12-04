@@ -52,6 +52,17 @@
   }
 }
 
+/* ── Typography helpers (brand §5) ──────────────────────────────────────── */
+/* The serif "quiet half" inside an Unbounded headline: italic, never lowercased */
+.kc-accent-inline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.2em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* ── Range input ────────────────────────────────────────────────────────── */
 input[type="range"] {
   -webkit-appearance: none;
