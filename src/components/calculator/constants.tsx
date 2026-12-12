@@ -2,16 +2,6 @@ import type { ComponentType, CSSProperties, ReactNode } from 'react'
 import { IconBlip, IconLightning, IconFire2, IconRacingFlag, IconConstructionHelmet, IconFashion, IconHand5Finger, IconBathMan1, IconFootsteps } from '@central-icons-react/round-outlined-radius-3-stroke-2'
 import type { Intensity } from '../../lib/kitLogic'
 
-// ── Condition colours: the brand's temperature bands (data only, brand §4) ──
-export const TIER_ACCENT: Record<string, string> = {
-  'Extreme cold': 'var(--color-temp-freezing)',
-  'Cold': 'var(--color-temp-cold)',
-  'Cool': 'var(--color-temp-cool)',
-  'Comfortable': 'var(--color-temp-mild)',
-  'Warm': 'var(--color-temp-warm)',
-  'Hot': 'var(--color-temp-hot)',
-}
-
 const intensityIcon = (active: boolean) => `shrink-0 ${active ? 'text-signal' : 'text-ink'}`
 
 export const INTENSITY_OPTIONS: { value: Intensity; label: string; desc: string; icon: (active: boolean) => ReactNode }[] = [

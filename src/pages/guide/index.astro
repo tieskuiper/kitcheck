@@ -19,7 +19,8 @@ import { KIT_ITEM_PAGES, CONDITION_PAGES } from "../../lib/guideContent";
 import { BANDS, PRINCIPLES, GUIDE_FAQ } from "../../lib/guideHub";
 import { itemRanges, rangePhrase } from "../../lib/kitRanges";
 import { abs, articleNode, breadcrumbNode, faqNode, CONTENT_PUBLISHED } from "../../lib/site";
-import { TIER_ACCENT, CAT_ICONS } from "../../components/calculator/constants";
+import { CAT_ICONS } from "../../components/calculator/constants";
+import { getTempBand } from "../../lib/tempBand";
 import { IconRainy, IconWind, IconSnowFlakes, IconSun, IconClock, IconArrowRight } from "@central-icons-react/round-outlined-radius-3-stroke-2";
 
 const canonical = abs("/guide/");
@@ -47,7 +48,7 @@ const tableRows = bands.map((b) => ({
   label: `${b.tempC}°C`,
   sublabel: `${toF(b.tempC)}°F`,
   href: b.href.includes("degrees") ? b.href : undefined,
-  kit: b.kit,
+  kit: b.kit, tempC: b.tempC,
 }));
 
 const items = KIT_ITEM_PAGES.map((p) => {
@@ -120,7 +121,7 @@ const faq = GUIDE_FAQ;
           <article id={`t${b.tempC}`} class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-6 lg:gap-12 py-8 md:py-10">
             <div>
               <p class="flex items-center gap-2 kc-label">
-                <span class="size-2 rounded-full" style={`background:${TIER_ACCENT[b.label]}`}></span>
+                <span class="size-2 rounded-full" style={`background:${getTempBand(b.tempC).color}`}></span>
                 {b.heading}
               </p>
               <h2 class="font-display text-h3 text-ink mt-2">

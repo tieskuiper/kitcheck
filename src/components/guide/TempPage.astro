@@ -5,6 +5,7 @@ import SiteFooter from "../SiteFooter.astro";
 import KitCard from "../calculator/KitCard";
 import FaqList from "./FaqList.astro";
 import PageHero from "../ui/PageHero.astro";
+import { getTempBand } from "../../lib/tempBand";
 import AnswerCard from "../ui/AnswerCard.astro";
 import SectionHead from "../ui/SectionHead.astro";
 import CtaBand from "../ui/CtaBand.astro";
@@ -72,7 +73,7 @@ const faq = [
   ...(changeText(race) ? [{ q: `What if I ride hard at ${label}?`, a: `At race pace or on a fast group ride you warm up a lot more. Change this: ${changeText(race)}.` }] : []),
 ];
 
-const siblings = TEMP_PAGES.map((p) => ({ label: `${p.tempC}°C`, sub: `${toF(p.tempC)}°F`, href: pathFor(p.tempC), current: p.tempC === c, tier: conditionsAt(p.tempC).label }));
+const siblings = TEMP_PAGES.map((p) => ({ label: `${p.tempC}°C`, sub: `${toF(p.tempC)}°F`, href: pathFor(p.tempC), current: p.tempC === c, band: getTempBand(p.tempC).color }));
 
 // Neighbouring temperature pages and what changes towards them: unique, useful content per page
 const idx = TEMP_PAGES.findIndex((p) => p.tempC === c);
@@ -121,6 +122,7 @@ const crumbs = [
 
   <PageHero
     byline
+    swatch={getTempBand(c).color}
     eyebrow={`${score.label} conditions`}
     title={`${h1} <span class="text-stone">(${other})</span>`}
     lead={intro}
@@ -221,6 +223,7 @@ const crumbs = [
         {siblings.map((s) => (
           <a href={s.href} aria-current={s.current ? "page" : undefined}
             class={`flex flex-col items-center rounded-card overflow-hidden transition-colors ${s.current ? "bg-ink text-chalk" : "bg-paper hover:bg-mist/50"}`}>
+            <span class="block self-stretch h-1.5" style={`background:${s.band}`} aria-hidden="true"></span>
             <span class={`kc-num font-semibold text-base sm:text-lg pt-2.5 ${s.current ? "text-chalk" : "text-ink"}`}>{s.label}</span>
             <span class={`text-[12px] pb-2.5 ${s.current ? "text-chalk/70" : "text-stone"}`}>{s.sub}</span>
           </a>

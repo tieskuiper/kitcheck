@@ -239,8 +239,8 @@ body {
   opacity: 0.75;
 }
 
-/* ── Optional bars in the temperature chart: light coral stripes ── */
+/* ── Optional bars in the temperature chart: stone stripes (required bars are ink) ── */
 .bar-optional {
-  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-signal) 35%, transparent) 0 3px, color-mix(in srgb, var(--color-signal) 15%, transparent) 3px 6px);
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-stone) 45%, transparent) 0 3px, color-mix(in srgb, var(--color-stone) 15%, transparent) 3px 6px);
 }
 

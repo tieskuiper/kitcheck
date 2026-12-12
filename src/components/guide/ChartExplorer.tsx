@@ -4,6 +4,7 @@ import { getKitRecommendation, scoreLabel, type Intensity, type KitResult, type 
 import { BASELINE, ZONES } from '../../lib/guideBase'
 import { KIT_ROWS as ROWS, type KitRow as Row } from '../../lib/kitRows'
 import { preferredUnit, saveUnit, type Unit } from '../../lib/units'
+import { TEMP_BANDS, getTempBand } from '../../lib/tempBand'
 import KitCard from '../calculator/KitCard'
 import { INTENSITY_OPTIONS, CAT_LABELS, CAT_ICONS } from '../calculator/constants'
 
@@ -105,8 +106,9 @@ export default function ChartExplorer() {
           <div className="flex items-start justify-between gap-4 mb-5">
             <div>
               <p className="kc-label text-stone mb-1">Feels like</p>
-              <p className="kc-num font-semibold text-[44px] sm:text-[52px] tracking-[-0.04em] text-ink leading-none">
-                {fmt(tempC, unit)}
+              <p className="flex items-center gap-3">
+                <span className="kc-num-xl text-ink">{fmt(tempC, unit)}</span>
+                <span className="inline-block w-2 h-10 rounded-[3px]" style={{ background: getTempBand(tempC).color }} aria-hidden="true" />
               </p>
               <p className="text-sm text-stone mt-1.5 tabular-nums">{unit === 'F' ? `${Math.round(tempC)}°C` : `${toF(tempC)}°F`}</p>
             </div>
@@ -155,7 +157,7 @@ export default function ChartExplorer() {
             </p>
           </div>
           <div className="flex items-center gap-4 text-xs text-stone">
-            <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-2.5 rounded-full bg-signal" />Recommended</span>
+            <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-2.5 rounded-full bg-ink" />Recommended</span>
             <span className="flex items-center gap-1.5"><span className="inline-block w-5 h-2.5 rounded-full bar-optional" />Optional</span>
           </div>
         </div>
@@ -164,7 +166,15 @@ export default function ChartExplorer() {
           {/* Axis */}
           <div className="grid grid-cols-[96px_1fr] sm:grid-cols-[180px_1fr] gap-3 mb-2">
             <span />
-            <div className="relative h-5">
+            <div className="relative h-7">
+              {/* The temperature bands along the axis (lib/tempBand), next to the numbers */}
+              <div className="absolute inset-x-0 bottom-0 h-1.5" aria-hidden="true">
+                {TEMP_BANDS.map(b => {
+                  const from = Math.max(MIN_C, b.fromC - 0.5), to = Math.min(MAX_C, b.toC + 0.5)
+                  return to > from && <span key={b.key} className="absolute inset-y-0 rounded-[2px]"
+                    style={{ left: `calc(${pct(from)}% + 1px)`, width: `calc(${pct(to) - pct(from)}% - 2px)`, background: b.color }} />
+                })}
+              </div>
               {ticks.map(t => (
                 <span key={t.c} className={`absolute -translate-x-1/2 font-sans text-[10px] sm:text-[11px] font-semibold text-stone tabular-nums ${t.wide ? 'max-sm:hidden' : ''}`}
                   style={{ left: `${pct(t.c)}%` }}>{fmt(t.c, unit)}</span>
@@ -192,10 +202,10 @@ export default function ChartExplorer() {
                       onPointerMove={e => { if (e.buttons === 1) pickFromPointer(e.clientX) }}>
                       {r.segments.map((s, i) => (
                         <span key={i} title={`${r.label}: ${s.status} from ${fmt(s.from, unit)} to ${fmt(s.to, unit)}`}
-                          className={`absolute inset-y-0 rounded-full transition-all duration-300 ${s.status === 'required' ? 'bg-signal' : 'bar-optional'}`}
+                          className={`absolute inset-y-0 rounded-full transition-all duration-300 ${s.status === 'required' ? 'bg-ink' : 'bar-optional'}`}
                           style={{ left: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%` }} />
                       ))}
-                      <span aria-hidden="true" className="absolute -inset-y-1.5 w-0.5 -translate-x-1/2 bg-ink rounded-full pointer-events-none"
+                      <span aria-hidden="true" className="absolute -inset-y-1.5 w-[3px] -translate-x-1/2 bg-signal rounded-full pointer-events-none"
                         style={{ left: `${pct(tempC)}%` }} />
                     </div>
                   </div>

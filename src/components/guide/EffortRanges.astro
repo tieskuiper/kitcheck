@@ -26,7 +26,7 @@ const ticks = [-10, 0, 10, 20, 30];
   <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
     <p class="kc-label text-stone">{label} by effort</p>
     <div class="flex items-center gap-3 text-[11px] text-stone">
-      <span class="flex items-center gap-1.5"><span class="inline-block w-4 h-2 rounded-full bg-signal"></span>Wear</span>
+      <span class="flex items-center gap-1.5"><span class="inline-block w-4 h-2 rounded-full bg-ink"></span>Wear</span>
       <span class="flex items-center gap-1.5"><span class="inline-block w-4 h-2 rounded-full bar-optional"></span>Optional</span>
     </div>
   </div>
@@ -38,7 +38,7 @@ const ticks = [-10, 0, 10, 20, 30];
         </div>
         <div class="relative h-3 rounded-full bg-chalk">
           {r.optional && <span class="absolute inset-y-0 rounded-full bar-optional" style={bar(r.optional)}></span>}
-          {r.required && <span class="absolute inset-y-0 rounded-full bg-signal" style={bar(r.required)}></span>}
+          {r.required && <span class="absolute inset-y-0 rounded-full bg-ink" style={bar(r.required)}></span>}
         </div>
         <p class="text-xs text-stone mt-1.5">
           {r.required ? rangePhrase(r.required) : "Not needed"}

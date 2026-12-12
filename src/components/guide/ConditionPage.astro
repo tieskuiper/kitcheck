@@ -26,6 +26,7 @@ const rows = page.table?.temps.map((c) => ({
   sublabel: `${toF(c)}°F`,
   // Link the row to its temperature page when there is one
   href: TEMP_PAGES.some((p) => p.tempC === c) ? pathFor(c) : undefined,
+  tempC: c,
   kit: kitAt(c, page.table!.overrides),
 }));
 

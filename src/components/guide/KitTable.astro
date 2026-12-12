@@ -5,8 +5,9 @@
  */
 import type { KitResult } from "../../lib/kitLogic";
 import { ZONES, ZONE_LABELS, type Zone } from "../../lib/guideData";
+import { getTempBand } from "../../lib/tempBand";
 
-interface Row { label: string; sublabel?: string; href?: string; kit: KitResult }
+interface Row { label: string; sublabel?: string; href?: string; kit: KitResult; /** °C, for the band swatch */ tempC?: number }
 interface Props { rows: Row[]; caption: string; zones?: readonly Zone[]; firstColumn?: string }
 const { rows, caption, zones = ZONES, firstColumn = "Feels like" } = Astro.props;
 ---
@@ -26,6 +27,7 @@ const { rows, caption, zones = ZONES, firstColumn = "Feels like" } = Astro.props
       {rows.map((r, ri) => (
         <tr class="align-top">
           <th scope="row" class={`text-left kc-num font-semibold text-ink px-4 py-3 whitespace-nowrap ${ri < rows.length - 1 ? "border-b border-mist" : ""}`}>
+            {r.tempC !== undefined && <span class="inline-block w-1.5 h-3.5 rounded-[2px] mr-2 align-[-2px]" style={`background:${getTempBand(r.tempC).color}`} aria-hidden="true"></span>}
             {r.href ? <a href={r.href} aria-label={`What to wear cycling at ${r.label}`} class="hover:text-signal-ink transition-colors">{r.label}</a> : r.label}
             {r.sublabel && <span class="block text-xs font-normal text-stone">{r.sublabel}</span>}
           </th>

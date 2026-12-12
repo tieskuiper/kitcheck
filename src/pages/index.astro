@@ -5,8 +5,8 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import TeamBanner from "../components/TeamBanner.astro";
 import { IconArrowRight } from "@central-icons-react/round-outlined-radius-3-stroke-2";
-import { toF, pathFor, kitAt, kitSentence, conditionsAt } from "../lib/guideData";
-import { TIER_ACCENT } from "../components/calculator/constants";
+import { toF, pathFor, kitAt, kitSentence } from "../lib/guideData";
+import { getTempBand } from "../lib/tempBand";
 import FaqList from "../components/guide/FaqList.astro";
 import { faqNode } from "../lib/site";
 
@@ -101,9 +101,9 @@ const faq = [
           {QUICK_TEMPS.map((c) => (
             <div class="grid grid-cols-[84px_1fr] sm:grid-cols-[110px_1fr] gap-3 px-4 sm:px-5 py-3.5">
               <dt class="flex items-start gap-2">
-                <span class="mt-2 size-2 rounded-full shrink-0" style={`background:${TIER_ACCENT[conditionsAt(c).label]}`} aria-hidden="true"></span>
+                <span class="mt-2 size-2 rounded-full shrink-0" style={`background:${getTempBand(c).color}`} aria-hidden="true"></span>
                 <span>
-                  <a href={pathFor(c)} aria-label={`What to wear cycling at ${c}°C`} class="font-sans font-bold text-ink hover:text-signal-ink transition-colors">{c}°C</a>
+                  <a href={pathFor(c)} aria-label={`What to wear cycling at ${c}°C`} class="kc-num font-semibold text-ink hover:text-signal-ink transition-colors">{c}°C</a>
                   <span class="block text-xs text-stone">{toF(c)}°F</span>
                 </span>
               </dt>

@@ -82,7 +82,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
               {effort.map((e) => (
                 <li class="grid grid-cols-[110px_1fr_auto] sm:grid-cols-[150px_1fr_auto] items-center gap-3 text-sm">
                   <span><strong class="font-sans text-ink">{e.label}</strong><span class="block text-xs text-stone">{e.desc}</span></span>
-                  <span class="h-2.5 rounded-full bg-chalk overflow-hidden"><span class="block h-full rounded-full bg-signal" style={`width:${barWidth(e.c)}`}></span></span>
+                  <span class="h-2.5 rounded-full bg-chalk overflow-hidden"><span class="block h-full rounded-full bg-ink" style={`width:${barWidth(e.c)}`}></span></span>
                   <span class="font-sans font-semibold text-ink tabular-nums">{e.c}°C <span class="text-stone font-normal">{toF(e.c)}°F</span></span>
                 </li>
               ))}

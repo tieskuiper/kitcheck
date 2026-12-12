@@ -12,8 +12,9 @@ import FaqList from "./FaqList.astro";
 import EffortRanges from "./EffortRanges.astro";
 import { KIT_ITEM_PAGES, type KitItemPage } from "../../lib/guideContent";
 import { itemRanges, itemSentence } from "../../lib/kitRanges";
-import { TEMP_PAGES, toF, pathFor, conditionsAt } from "../../lib/guideData";
-import { CAT_ICONS, CAT_LABELS, TIER_ACCENT } from "../calculator/constants";
+import { TEMP_PAGES, toF, pathFor } from "../../lib/guideData";
+import { CAT_ICONS, CAT_LABELS } from "../calculator/constants";
+import { getTempBand } from "../../lib/tempBand";
 import { abs, articleNode, breadcrumbNode, faqNode } from "../../lib/site";
 
 interface Props { page: KitItemPage }
@@ -112,11 +113,10 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
         <SectionHead eyebrow="Full kit lists" title={`Temperatures where you'll want ${page.name}`} />
         <div class="flex flex-wrap gap-2.5">
           {inRange.map(({ tempC }) => {
-            const label = conditionsAt(tempC).label;
             return (
               <a href={pathFor(tempC)} class="flex items-center gap-3 bg-paper rounded-card pl-3 pr-4 py-2.5 hover:bg-mist/50 transition-colors">
-                <span class="size-2.5 rounded-full" style={`background:${TIER_ACCENT[label]}`}></span>
-                <span class="font-sans font-bold text-ink">{tempC}°C</span>
+                <span class="size-2.5 rounded-full" style={`background:${getTempBand(tempC).color}`}></span>
+                <span class="kc-num font-semibold text-ink">{tempC}°C</span>
                 <span class="text-sm text-stone">{toF(tempC)}°F</span>
               </a>
             );

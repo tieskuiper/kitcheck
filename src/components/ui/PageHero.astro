@@ -15,8 +15,10 @@ interface Props {
   crumbs?: { name: string; href?: string }[];
   /** Last-updated line, for articles (freshness signal for search engines and AI tools) */
   byline?: boolean;
+  /** Temperature pages: the band colour (lib/tempBand) shown beside the eyebrow */
+  swatch?: string;
 }
-const { title, eyebrow, lead, crumbs, byline = false } = Astro.props;
+const { title, eyebrow, lead, crumbs, byline = false, swatch } = Astro.props;
 const hasAside = Astro.slots.has("aside");
 const updated = new Date(CONTENT_UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 ---
@@ -27,7 +29,12 @@ const updated = new Date(CONTENT_UPDATED).toLocaleDateString("en-GB", { day: "nu
       {crumbs && <Breadcrumb items={crumbs} />}
       <div class={hasAside ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-16 items-start mt-6 md:mt-10" : "mt-6 md:mt-10"}>
         <div class="max-w-2xl">
-          {eyebrow && <p class="kc-label text-signal-ink mb-3">{eyebrow}</p>}
+          {eyebrow && (
+            <p class="kc-label text-signal-ink mb-3 flex items-center gap-2">
+              {swatch && <span class="inline-block w-7 h-2 rounded-[3px]" style={`background:${swatch}`} aria-hidden="true"></span>}
+              {eyebrow}
+            </p>
+          )}
           <h1 class="font-display text-h1 text-ink text-balance">
             <Fragment set:html={title} />
           </h1>

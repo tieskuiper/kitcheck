@@ -24,11 +24,11 @@ const F_ROWS = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90];
 const cRows = C_ROWS.map((c) => ({
   label: `${c}°C`, sublabel: `${toF(c)}°F`,
   href: TEMP_PAGES.some((p) => p.tempC === c) ? pathFor(c) : undefined,
-  kit: kitAt(c),
+  kit: kitAt(c), tempC: c,
 }));
 const fRows = F_ROWS.map((f) => ({
   label: `${f}°F`, sublabel: `${Math.round(fToC(f))}°C`,
-  kit: kitAt(fToC(f)),
+  kit: kitAt(fToC(f)), tempC: fToC(f),
 }));
 
 const effortShift = INTENSITY_OPTIONS.map((o) => ({
@@ -98,9 +98,9 @@ const crumbs = [
         <summary class="list-none [&::-webkit-details-marker]:hidden inline-flex items-center gap-2 font-sans text-sm font-semibold text-signal-ink cursor-pointer mb-5">
           <span class="group-open:hidden">Show the table</span><span class="hidden group-open:inline">Hide the table</span>
         </summary>
-        <div class="flex rounded-lg border border-mist overflow-hidden font-sans text-[13px] font-semibold leading-none w-fit mb-4" role="group" aria-label="Table unit">
-          <button type="button" data-chart-unit="C" aria-pressed="true" class="chart-unit px-3 py-[9px] cursor-pointer">°C</button>
-          <button type="button" data-chart-unit="F" aria-pressed="false" class="chart-unit px-3 py-[9px] cursor-pointer">°F</button>
+        <div class="kc-seg mb-4" role="group" aria-label="Table unit">
+          <button type="button" data-chart-unit="C" aria-pressed="true">°C</button>
+          <button type="button" data-chart-unit="F" aria-pressed="false">°F</button>
         </div>
         <div data-chart="C"><KitTable rows={cRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
         <div data-chart="F" hidden><KitTable rows={fRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
@@ -116,11 +116,6 @@ const crumbs = [
     text="The calculator reads the hourly forecast for your location and ride window, and tells you what to wear for the whole ride."
   />
   <SiteFooter slot="footer" />
-
-  <style>
-    .chart-unit { background: transparent; color: var(--color-stone); transition: background 0.15s, color 0.15s; }
-    .chart-unit[aria-pressed="true"] { background: var(--color-signal); color: #fff; }
-  </style>
 
   <script>
     import { preferredUnit } from "../../lib/units";
