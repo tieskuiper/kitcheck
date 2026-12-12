@@ -37,9 +37,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
     breadcrumbNode([{ name: "kitcheck.cc", url: abs("/") }, { name: "How it works", url: canonical }]),
   ]}
 >
-  <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
-  </SiteHeader>
+  <SiteHeader slot="header" />
 
   <PageHero
     byline

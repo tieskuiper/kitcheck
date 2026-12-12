@@ -34,9 +34,7 @@ const facts = [
     breadcrumbNode([{ name: "kitcheck.cc", url: abs("/") }, { name: "About", url: canonical }]),
   ]}
 >
-  <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
-  </SiteHeader>
+  <SiteHeader slot="header" />
 
   <PageHero
     title="About kitcheck.cc"
@@ -45,7 +43,7 @@ const facts = [
   />
 
   <section class="bg-chalk">
-    <div class="container py-16 md:py-20">
+    <div class="container pb-16 md:pb-20">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         {facts.map((f) => (
           <div class="bg-paper rounded-card p-6">
