@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-12
+
+### Fixed
+- Calculator: only the newest location request updates the result. Before, picking a second city (or uploading a GPX, using My location or resetting) while a slow forecast was still loading could show the first place's weather and kit under the new name
+- Calculator: a city-suggestion reply that arrives late no longer reopens the dropdown after you chose a city
+- City search gives up after 5 seconds and says "Could not search for that location. Please try again." when the geocoding service is slow or down, instead of a search button that silently did nothing
+
+### Added
+- CI on GitHub Actions for every pull request and push to `develop`: type check, unit tests, kit-docs check, icon check and build
+- Unit tests (Vitest) for the GPX parser, route sampling and descents, ride duration, the °C→°F page text and the city search
+
 ## [1.6.1] - 2026-12-12
 
 ### Changed
