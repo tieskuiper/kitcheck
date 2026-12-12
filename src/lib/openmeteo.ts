@@ -111,8 +111,10 @@ export async function reverseGeocode(lat: number, lon: number): Promise<string> 
 
 export async function searchCity(query: string): Promise<CityResult[]> {
   const res = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`,
+    { signal: AbortSignal.timeout(GEOCODE_TIMEOUT_MS) }
   )
+  if (!res.ok) throw new Error('Location search unavailable')
   const data = await res.json()
   return (data.results || []).map((r: Record<string, unknown>) => ({
     name: [r.name, r.admin1, r.country].filter(Boolean).join(', '),

@@ -147,7 +147,14 @@ export function useKitCalculator() {
     clearTimeout(searchTimer.current)
     setSuggestions([])
     const id = locationReq.next(); suggestReq.next()
-    const results = await searchCity(cityQuery)
+    let results: CityResult[]
+    try {
+      results = await searchCity(cityQuery)
+    } catch {
+      // Geocoding down or too slow: say so instead of a search button that does nothing
+      if (locationReq.isCurrent(id)) setLocationError('Could not search for that location. Please try again.')
+      return
+    }
     if (!locationReq.isCurrent(id)) return
     if (results[0]) { await selectCity(results[0], 'search') }
     else {
