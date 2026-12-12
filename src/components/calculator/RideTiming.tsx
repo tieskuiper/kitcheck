@@ -40,9 +40,9 @@ export default function RideTiming({
       <div className="mb-1 flex justify-between items-baseline">
         <Label text="Start time" />
         <div className="flex items-center gap-1.5">
-          <span className="kc-num text-[22px] font-semibold text-ink">{hourLabel}</span>
+          <span className="kc-num text-[15px] font-semibold text-ink">{hourLabel}</span>
           <span className="text-stone text-base">→</span>
-          <span className="kc-num text-[22px] font-semibold text-ink">{endLabel}</span>
+          <span className="kc-num text-[15px] font-semibold text-ink">{endLabel}</span>
         </div>
       </div>
       <input type="range" min={0} max={23.5} step={0.5} value={selectedHour}
@@ -65,7 +65,7 @@ export default function RideTiming({
         <div className="mt-4">
           <div className="flex justify-between items-baseline mb-1">
             <Label text="Ride duration" />
-            <span className="kc-num text-[22px] font-semibold text-ink">{fmtDuration(rideDuration)}</span>
+            <span className="kc-num text-[15px] font-semibold text-ink">{fmtDuration(rideDuration)}</span>
           </div>
           <input type="range" min={1} max={8} step={0.5} value={rideDuration}
             aria-label="Ride duration"

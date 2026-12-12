@@ -6,7 +6,7 @@ const center = align === "center";
 ---
 
 <div class={`mb-8 md:mb-10 ${center ? "max-w-2xl mx-auto text-center" : "max-w-2xl"}`}>
-  {eyebrow && <p class="font-serif text-xl md:text-kicker text-ink mb-2">{eyebrow}</p>}
-  <h2 id={id} class="scroll-mt-24 font-display text-[1.5rem] leading-[1.875rem] tracking-[-0.02em] font-semibold md:text-h2 lowercase text-ink text-balance" set:html={keepUnits(title)} />
+  {eyebrow && <p class="kc-label text-signal-ink mb-3">{eyebrow}</p>}
+  <h2 id={id} class="scroll-mt-24 font-display text-[1.25rem] leading-[1.625rem] tracking-[-0.02em] font-semibold md:text-h2 lowercase text-ink text-balance" set:html={keepUnits(title)} />
   {lead && <p class="text-stone mt-3">{lead}</p>}
 </div>

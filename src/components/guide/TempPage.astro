@@ -116,7 +116,7 @@ const crumbs = [
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -159,7 +159,7 @@ const crumbs = [
               <div class="flex items-center gap-3 mb-4">
                 <span class="flex items-center justify-center size-9 rounded-card bg-paper text-signal-ink shrink-0"><Icon size={17} /></span>
                 <div>
-                  <h3 class="font-display text-[15px] font-bold text-ink leading-tight">{v.title}</h3>
+                  <h3 class="font-sans text-[15px] font-semibold text-ink leading-tight">{v.title}</h3>
                   <p class="text-xs text-stone">{v.detail}</p>
                 </div>
               </div>
@@ -167,11 +167,11 @@ const crumbs = [
                 <dl class="space-y-2.5">
                   {v.changes.map((ch) => (
                     <div>
-                      <dt class="font-display text-[10px] font-bold tracking-[0.07em] uppercase text-stone mb-1">{ZONE_LABELS[ch.zone]}</dt>
+                      <dt class="kc-label text-stone mb-1.5">{ZONE_LABELS[ch.zone]}</dt>
                       <dd class="flex flex-wrap gap-1.5">
                         {ch.items.map((it) => it.optional
-                          ? <span class="font-display text-[12px] font-medium text-stone px-2.5 py-1 rounded-lg border border-dashed border-black/15">{it.name} <span class="text-[9px] uppercase opacity-70">opt</span></span>
-                          : <span class="font-sans text-[12px] font-semibold text-ink px-2.5 py-1 rounded-lg bg-paper border border-black/5">{it.name}</span>)}
+                          ? <span class="font-sans text-[13px] text-stone px-3 py-1 rounded-full ring-1 ring-inset ring-mist">{it.name} <span class="text-[12px]">· optional</span></span>
+                          : <span class="font-sans text-[13px] font-medium text-ink px-3 py-1 rounded-full bg-chalk">{it.name}</span>)}
                       </dd>
                     </div>
                   ))}
@@ -204,7 +204,7 @@ const crumbs = [
         {neighbours.map((n) => (
           <a href={pathFor(n.tempC)} class="group bg-paper rounded-card p-5 hover:bg-mist/50 transition-colors">
             <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-stone">{n.dir}</p>
-            <h3 class="font-display font-bold text-lg text-ink mt-1 mb-3">What to wear at {n.tempC}°C <span class="text-stone font-semibold">({toF(n.tempC)}°F)</span></h3>
+            <h3 class="font-sans font-semibold text-lg text-ink mt-1 mb-3">What to wear at {n.tempC}°C <span class="text-stone font-semibold">({toF(n.tempC)}°F)</span></h3>
             <dl class="space-y-1.5 text-sm">
               {n.changes.map((ch) => (
                 <div class="flex gap-2">
@@ -220,13 +220,13 @@ const crumbs = [
       <nav class="grid grid-cols-4 sm:grid-cols-7 gap-2" aria-label="Other temperatures">
         {siblings.map((s) => (
           <a href={s.href} aria-current={s.current ? "page" : undefined}
-            class={`flex flex-col items-center rounded-card border overflow-hidden transition-colors ${s.current ? "border-signal bg-signal/6" : "border-mist bg-paper hover:bg-mist/50"}`}>
-            <span class={`font-sans font-bold text-base sm:text-lg pt-2.5 ${s.current ? "text-signal-ink" : "text-ink"}`}>{s.label}</span>
-            <span class="text-[11px] text-stone pb-2.5">{s.sub}</span>
+            class={`flex flex-col items-center rounded-card overflow-hidden transition-colors ${s.current ? "bg-ink text-chalk" : "bg-paper hover:bg-mist/50"}`}>
+            <span class={`kc-num font-semibold text-base sm:text-lg pt-2.5 ${s.current ? "text-chalk" : "text-ink"}`}>{s.label}</span>
+            <span class={`text-[12px] pb-2.5 ${s.current ? "text-chalk/70" : "text-stone"}`}>{s.sub}</span>
           </a>
         ))}
       </nav>
-      <a href="/guide/cycling-temperature-chart/" class="inline-flex items-center gap-1 mt-5 font-sans text-sm font-semibold text-signal-ink hover:opacity-75">Every temperature in the interactive chart <IconArrowRight size={15} /></a>
+      <a href="/guide/cycling-temperature-chart/" class="kc-wave inline-block mt-6 text-[19px]">Every temperature in the interactive chart</a>
     </div>
   </section>
 

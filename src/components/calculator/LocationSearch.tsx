@@ -13,13 +13,13 @@ function OptionTile({ icon: Icon, confirmed, busy, title, busyTitle, subtitle, c
 }) {
   if (confirmed) {
     return (
-      <div className="relative flex items-center gap-2 sm:gap-3 px-1.5 sm:px-3 py-2 sm:py-2.5 rounded-card border border-green-700/40 bg-green-600/5">
-        <div className="w-8 h-8 shrink-0 rounded-lg bg-paper border border-green-700/40 flex items-center justify-center">
-          <Icon size={15} className="text-green-700" />
+      <div className="relative flex items-center gap-2 sm:gap-3 px-1.5 sm:px-3 py-2 sm:py-2.5 rounded-card bg-paper ring-[1.5px] ring-ink">
+        <div className="w-8 h-8 shrink-0 rounded-full bg-ink flex items-center justify-center">
+          <Icon size={15} className="text-chalk" />
         </div>
         <div className="min-w-0 pr-5 shrink-0">
-          <div className="font-sans text-[12px] font-bold text-green-700 leading-[1.2]">{confirmedTitle}</div>
-          <div className="text-[11px] text-green-700/70 mt-[2px]">{confirmedSubtitle}</div>
+          <div className="font-sans text-[14px] font-semibold text-ink leading-[1.2]">{confirmedTitle}</div>
+          <div className="text-[12px] text-stone mt-[2px]">{confirmedSubtitle}</div>
         </div>
         <button type="button" onClick={onReset} aria-label="Clear location" className="absolute top-1/2 -translate-y-1/2 right-2 sm:right-3 cursor-pointer text-stone hover:text-ink transition-colors flex items-center">
           <IconCrossLarge size={13} className="shrink-0" />
@@ -29,15 +29,15 @@ function OptionTile({ icon: Icon, confirmed, busy, title, busyTitle, subtitle, c
   }
   return (
     <button onClick={onClick} disabled={busy}
-      className="flex items-center gap-2 sm:gap-3 px-1.5 sm:px-3 py-2 sm:py-2.5 rounded-card bg-chalk hover:border-dark/25 cursor-pointer transition-all text-left disabled:opacity-50">
-      <div className="w-8 h-8 shrink-0 rounded-lg bg-paper flex items-center justify-center">
+      className="flex items-center gap-2 sm:gap-3 px-1.5 sm:px-3 py-2 sm:py-2.5 rounded-card bg-chalk hover:bg-mist cursor-pointer transition-colors text-left disabled:opacity-50">
+      <div className="w-8 h-8 shrink-0 rounded-full bg-paper flex items-center justify-center">
         {busy
-          ? <IconLoadingCircle size={15} className="text-dark animate-spin-slow" />
-          : <Icon size={15} className="text-dark" />}
+          ? <IconLoadingCircle size={15} className="text-ink animate-spin-slow" />
+          : <Icon size={15} className="text-ink" />}
       </div>
       <div className="min-w-0">
-        <div className="font-sans text-[12px] font-bold text-ink leading-[1.2]">{busy ? busyTitle : title}</div>
-        <div className="text-[11px] text-stone mt-[2px]">{subtitle}</div>
+        <div className="font-sans text-[14px] font-semibold text-ink leading-[1.2]">{busy ? busyTitle : title}</div>
+        <div className="text-[12px] text-stone mt-[2px]">{subtitle}</div>
       </div>
     </button>
   )
@@ -138,7 +138,7 @@ export default function LocationSearch({
       />
 
       {locationError && (
-        <div className="mt-2 text-[12px] text-[#e53] py-[7px] px-[11px] bg-[#fff5f5] rounded-lg border border-[#fdd]">
+        <div className="mt-2 text-[14px] text-signal-ink py-2 px-3 bg-chalk rounded-[12px]">
           {locationError}
         </div>
       )}

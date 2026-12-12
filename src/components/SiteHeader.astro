@@ -13,24 +13,28 @@ const isActive = (href: string) =>
     : pathname.startsWith(href);
 ---
 
-<header class="bg-chalk/90 backdrop-blur-md sticky top-0 z-40">
+<header class="bg-paper/90 backdrop-blur-md border-b border-mist sticky top-0 z-40">
   <div class="container">
-    <div class="flex items-center justify-between gap-4 h-16">
-      <a href="/" aria-label="KitCheck home" class="shrink-0 hover:opacity-80 transition-opacity">
-        <img src="/logo/kitcheck-logo.svg" alt="kitcheck" width="245" height="32" class="h-7 md:h-8 w-auto" />
+    <!-- Three columns: the nav sits dead centre whatever the logo and actions measure -->
+    <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-6 h-16">
+      <a href="/" aria-label="KitCheck home" class="justify-self-start shrink-0 hover:opacity-80 transition-opacity">
+        <img src="/logo/kitcheck-logo.svg" alt="kitcheck" width="245" height="32" class="h-4 md:h-[18px] w-auto" />
       </a>
 
-      <nav class="hidden md:inline-flex kc-nav" aria-label="Main">
+      <nav class="hidden md:inline-flex kc-nav col-start-2" aria-label="Main" data-nav>
+        <!-- Sliding pills (progressive enhancement): soft one follows hover, ink one marks the page -->
+        <span class="kc-nav-pill kc-nav-pill-hover" aria-hidden="true"></span>
+        <span class="kc-nav-pill kc-nav-pill-active" aria-hidden="true"></span>
         {NAV.map((n) => (
           <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>
         ))}
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="col-start-3 justify-self-end flex items-center gap-2">
         <slot />
         <!-- Mobile menu: <details> needs no JavaScript -->
         <details class="md:hidden relative group">
-          <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-center size-11 rounded-full bg-paper cursor-pointer" aria-label="Menu">
+          <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-center size-10 rounded-full bg-chalk cursor-pointer" aria-label="Menu">
             <svg class="size-4 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             <svg class="size-4 hidden group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </summary>
@@ -44,3 +48,50 @@ const isActive = (href: string) =>
     </div>
   </div>
 </header>
+
+<script>
+  // Nav pills: the ink pill slides from the last page's item to this one, the soft pill follows
+  // the pointer and keyboard focus. Without JS the plain aria-current pill from brand.css stays.
+  const nav = document.querySelector<HTMLElement>("[data-nav]");
+  if (nav) {
+    const active = nav.querySelector<HTMLElement>(".kc-nav-pill-active")!;
+    const hover = nav.querySelector<HTMLElement>(".kc-nav-pill-hover")!;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("a")];
+    const current = links.find((a) => a.getAttribute("aria-current") === "page");
+    const place = (pill: HTMLElement, a: HTMLElement, animate = true) => {
+      if (!animate) pill.style.transition = "none";
+      pill.style.width = `${a.offsetWidth}px`;
+      pill.style.transform = `translateX(${a.offsetLeft}px)`;
+      if (!animate) { void pill.offsetWidth; pill.style.transition = ""; }
+    };
+    nav.classList.add("js");
+
+    const KEY = "kc-nav-last";
+    let from: HTMLAnchorElement | undefined;
+    try { from = links.find((a) => a.getAttribute("href") === sessionStorage.getItem(KEY)); } catch { /* storage blocked */ }
+    if (current) {
+      current.dataset.on = "";
+      place(active, from ?? current, false);
+      active.style.opacity = "1";
+      requestAnimationFrame(() => place(active, current));
+      try { sessionStorage.setItem(KEY, current.getAttribute("href")!); } catch { /* storage blocked */ }
+    }
+
+    const show = (a: HTMLAnchorElement) => {
+      if (a === current) { hover.style.opacity = "0"; return; }
+      place(hover, a, hover.style.opacity !== "1");
+      hover.style.opacity = "1";
+    };
+    links.forEach((a) => {
+      a.addEventListener("pointerenter", () => show(a));
+      a.addEventListener("focus", () => show(a));
+    });
+    nav.addEventListener("pointerleave", () => { hover.style.opacity = "0"; });
+    nav.addEventListener("focusout", (e) => { if (!nav.contains(e.relatedTarget as Node)) hover.style.opacity = "0"; });
+
+    // Widths change once the web font has loaded and on resize
+    const settle = () => { if (current) place(active, current, false); };
+    document.fonts?.ready.then(settle);
+    window.addEventListener("resize", settle);
+  }
+</script>

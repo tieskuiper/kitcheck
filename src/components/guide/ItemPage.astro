@@ -60,7 +60,7 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -88,8 +88,8 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
     <div class="container py-16 md:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 lg:gap-14">
         <div>
-          <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink mb-3">Good to know</p>
-          <h2 class="font-display font-bold text-2xl md:text-[2rem] tracking-tight leading-tight text-ink text-balance">Practical tips</h2>
+          <p class="kc-label text-signal-ink mb-3">Good to know</p>
+          <h2 class="font-display font-semibold text-[1.25rem] leading-[1.625rem] md:text-h2 tracking-[-0.02em] lowercase text-ink text-balance">Practical tips</h2>
           {page.intro.slice(1).map((p) => <p class="text-stone leading-relaxed mt-4">{p}</p>)}
         </div>
         <ol class="grid grid-cols-1 sm:grid-cols-3 gap-3 self-start">
@@ -135,7 +135,7 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
           const Icon = CAT_ICONS[p.zone];
           return (
             <a href={`/guide/${p.slug}/`} class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
-              <span class="flex items-center justify-center size-9 rounded-card bg-signal/10 text-signal-ink shrink-0"><Icon size={16} /></span>
+              <span class="flex items-center justify-center size-9 rounded-full bg-chalk text-ink shrink-0"><Icon size={16} /></span>
               <span class="font-sans font-bold text-[14px] text-ink">{p.label}</span>
             </a>
           );

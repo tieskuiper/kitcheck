@@ -9,6 +9,7 @@ import CookieBanner from "../components/CookieBanner.astro";
 // Above-the-fold fonts, preloaded so headings and body render in the right face straight away (less CLS)
 import displayFont from "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url";
 import bodyFont from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
+import accentFont from "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url";
 import { SITE_URL, siteGraph, CONTENT_UPDATED } from "../lib/site";
 
 interface Props {
@@ -97,13 +98,16 @@ const jsonLd = {
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large"} />
     <!-- Icons and manifest: brand/BRAND.md §3. og:image keeps the /og.png URL (now the brand image) so structured data stays unchanged -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <!-- Light/dark: the SVG switches itself (prefers-color-scheme inside); the PNG fallbacks via media -->
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#F4F3F0" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={accentFont} as="font" type="font/woff2" crossorigin />
     {
       alternates.length > 0 && [
         ...alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />),

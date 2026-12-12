@@ -75,7 +75,7 @@ const faq = GUIDE_FAQ;
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -101,7 +101,7 @@ const faq = GUIDE_FAQ;
       />
       <KitTable rows={tableRows} caption="Optional items in grey. Generated from the same logic as the calculator." />
       <p class="text-sm text-stone mt-4">
-        Want every degree from -10°C to 35°C? Use the <a href="/guide/cycling-temperature-chart/" class="text-signal-ink">interactive temperature chart</a>.
+        Want every degree from -10°C to 35°C? Use the <a href="/guide/cycling-temperature-chart/" class="kc-wave text-[18px]">interactive temperature chart</a>.
       </p>
     </div>
   </section>
@@ -123,7 +123,7 @@ const faq = GUIDE_FAQ;
                 <span class="size-2 rounded-full" style={`background:${TIER_ACCENT[b.label]}`}></span>
                 {b.heading}
               </p>
-              <h2 class="font-display font-bold text-2xl md:text-[1.75rem] tracking-tight text-ink mt-2">
+              <h2 class="font-display font-semibold text-xl md:text-[1.375rem] tracking-tight text-ink mt-2">
                 {b.tempC >= 30 ? `${b.tempC}°C (${toF(b.tempC)}°F) and hotter` : b.tempC < 0 ? `Below 0°C (32°F)` : `Around ${b.tempC}°C (${toF(b.tempC)}°F)`}
               </h2>
               <p class="text-[15px] text-stone leading-relaxed mt-3">{b.note}</p>
@@ -162,7 +162,7 @@ const faq = GUIDE_FAQ;
         {PRINCIPLES.map((p, i) => (
           <article class="bg-paper rounded-card p-6 sm:p-7">
             <span class="font-display text-[11px] font-bold tracking-[0.08em] text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
-            <h3 class="font-display font-bold text-lg text-ink mt-2 mb-2">{p.heading}</h3>
+            <h3 class="font-sans font-semibold text-lg text-ink mt-2 mb-2">{p.heading}</h3>
             <p class="text-[15px] text-stone leading-relaxed">{p.body}</p>
             {p.link && <a href={p.link.href} class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-3 hover:opacity-75">{p.link.label} <IconArrowRight size={14} /></a>}
           </article>
@@ -180,7 +180,7 @@ const faq = GUIDE_FAQ;
           const Icon = CONDITION_ICONS[p.icon];
           return (
             <a href={`/guide/${p.slug}/`} class="group flex flex-col bg-chalk rounded-card p-5 transition-colors hover:bg-mist/50">
-              <span class="flex items-center justify-center size-11 rounded-card bg-signal/10 text-signal-ink mb-5"><Icon size={22} /></span>
+              <span class="flex items-center justify-center size-11 rounded-full bg-chalk text-ink mb-5"><Icon size={22} /></span>
               <span class="font-sans font-bold text-lg text-ink">{p.label}</span>
               <span class="text-sm text-stone leading-relaxed mt-1.5 flex-1">{p.teaser}</span>
               <span class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-4">Read the guide <IconArrowRight size={14} /></span>

@@ -52,7 +52,7 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -67,8 +67,8 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
     <Fragment slot="aside">
       <div class="bg-paper rounded-card p-5 sm:p-6">
         <div class="flex items-center gap-3 mb-5">
-          <span class="flex items-center justify-center size-11 rounded-card bg-signal/10 text-signal-ink"><Icon size={22} /></span>
-          <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink">{page.label} at a glance</p>
+          <span class="flex items-center justify-center size-11 rounded-full bg-chalk text-ink"><Icon size={22} /></span>
+          <p class="kc-label text-stone">{page.label} at a glance</p>
         </div>
         <dl class="divide-y divide-mist">
           {page.facts.map((f) => (
@@ -98,7 +98,7 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
         {page.sections.map((s, i) => (
           <article class="bg-paper rounded-card p-6 sm:p-7">
             <span class="font-display text-[11px] font-bold tracking-[0.08em] text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
-            <h3 class="font-display font-bold text-lg text-ink mt-2 mb-2">{s.heading}</h3>
+            <h3 class="font-sans font-semibold text-lg text-ink mt-2 mb-2">{s.heading}</h3>
             {s.body.map((p) => <p class="text-[15px] text-stone leading-relaxed mt-2">{p}</p>)}
           </article>
         ))}
@@ -113,13 +113,13 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
         {related.length > 0 && (
           <div>
-            <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink mb-4">Kit for these conditions</p>
+            <p class="kc-label text-stone mb-4">Kit for these conditions</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {related.map((p) => {
                 const Icon = CAT_ICONS[p!.zone];
                 return (
                   <a href={`/guide/${p!.slug}/`} class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
-                    <span class="flex items-center justify-center size-9 rounded-card bg-signal/10 text-signal-ink shrink-0"><Icon size={16} /></span>
+                    <span class="flex items-center justify-center size-9 rounded-full bg-chalk text-ink shrink-0"><Icon size={16} /></span>
                     <span class="font-sans font-bold text-[14px] text-ink">{p!.label}</span>
                   </a>
                 );
@@ -128,19 +128,19 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
           </div>
         )}
         <div>
-          <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink mb-4">Other conditions</p>
+          <p class="kc-label text-stone mb-4">Other conditions</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {others.map((p) => {
               const Icon = ICONS[p.icon];
               return (
                 <a href={`/guide/${p.slug}/`} class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
-                  <span class="flex items-center justify-center size-9 rounded-card bg-signal/10 text-signal-ink shrink-0"><Icon size={16} /></span>
+                  <span class="flex items-center justify-center size-9 rounded-full bg-chalk text-ink shrink-0"><Icon size={16} /></span>
                   <span class="font-sans font-bold text-[14px] text-ink">{p.label}</span>
                 </a>
               );
             })}
             <a href="/guide/cycling-temperature-chart/" class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
-              <span class="flex items-center justify-center size-9 rounded-card bg-signal/10 text-signal-ink shrink-0 font-sans font-bold text-sm">°</span>
+              <span class="flex items-center justify-center size-9 rounded-full bg-chalk text-ink shrink-0 font-sans font-bold text-sm">°</span>
               <span class="font-sans font-bold text-[14px] text-ink">Temperature chart</span>
             </a>
           </div>

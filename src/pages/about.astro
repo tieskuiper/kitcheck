@@ -35,7 +35,7 @@ const facts = [
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -50,8 +50,8 @@ const facts = [
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         {facts.map((f) => (
           <div class="bg-paper rounded-card p-6">
-            <span class="flex items-center justify-center size-11 rounded-card bg-signal/10 text-signal-ink mb-5"><f.icon size={22} /></span>
-            <h2 class="font-display font-bold text-lg text-ink mb-2">{f.title}</h2>
+            <span class="flex items-center justify-center size-11 rounded-full bg-chalk text-ink mb-5"><f.icon size={22} /></span>
+            <h2 class="font-display font-semibold text-lg text-ink mb-2">{f.title}</h2>
             <p class="text-[15px] text-stone leading-relaxed">{f.text}</p>
           </div>
         ))}
@@ -66,14 +66,14 @@ const facts = [
     <div class="container py-16 md:py-20">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 max-w-5xl">
         <div>
-          <h2 class="font-display font-bold text-2xl tracking-tight text-ink mb-3">How it works</h2>
+          <h2 class="font-display font-semibold text-xl tracking-tight text-ink mb-3">How it works</h2>
           <p class="text-[15px] text-stone leading-relaxed">
             The calculator combines the hourly forecast for your ride with your effort level and how warm you naturally
             run. <a href="/how-it-works/" class="text-signal-ink">How it works</a> explains every step, and the <a href="/guide/" class="text-signal-ink">kit guide</a> and the <a href="/guide/cycling-temperature-chart/" class="text-signal-ink">temperature chart</a> use exactly the same logic.
           </p>
         </div>
         <div>
-          <h2 class="font-display font-bold text-2xl tracking-tight text-ink mb-3">Data sources</h2>
+          <h2 class="font-display font-semibold text-xl tracking-tight text-ink mb-3">Data sources</h2>
           <p class="text-[15px] text-stone leading-relaxed">
             Forecasts and place search come from <a href="https://open-meteo.com" rel="noopener" class="text-signal-ink">Open-Meteo</a>,
             place names from <a href="https://nominatim.org" rel="noopener" class="text-signal-ink">Nominatim</a> and maps from <a href="https://openfreemap.org" rel="noopener" class="text-signal-ink">OpenFreeMap</a>.

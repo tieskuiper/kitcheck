@@ -32,14 +32,19 @@ pnpm docs:kit | pnpm docs:kit:check
   winter body kit and only mentions the lighter option.
 - **Dry cold:** thermal gloves and overshoes, also well below freezing; waterproof only when
   rain is likely. The optional wind gilet below freezing in strong wind is deliberate.
-- **Brand colour:** keep coral `#FF5130` as is (contrast of white-on-coral was reviewed and accepted).
+- **Brand colour:** signal orange `#FF5130` stays; text on it is ink, never white (v2 brand, Dec 2026).
 - **Scope:** road cycling only (no gravel, MTB or commuting content).
 - **Units:** °C by default; °F only for a US timezone or when the visitor chose it.
 - **Privacy:** Google Analytics 4 only after explicit consent, with no consent-mode pings before
   that. No Cloudflare Web Analytics, no Plausible. Every new `localStorage` key or tracked event
   goes into `src/pages/privacy.astro` and `src/pages/cookies.astro`.
-- **Design:** clean and calm, tool-first homepage, light brand touch (coral, Space Grotesk, DM
-  Sans). No decorative glows, pill labels or heavy styling; propose style changes small first.
+- **Design (v2 brand, Dec 2026):** spec in `brand/BRAND.md`; tokens in `src/styles/brand.css`
+  (a straight copy of the kit, don't edit). Unbounded headlines (lowercase via CSS, units kept with
+  `keepUnits()`), Instrument Serif kickers and accents, DM Sans body. Pills for nav, buttons and
+  toggles; flat paper cards on chalk; temperature colours for data only; max two drawn touches per
+  screen. Favicon = the bare cap emblem (dark-mode aware `public/favicon.svg`), not the app tile;
+  the tile stays for apple-touch-icon and the manifest. The owner found the kit's sizes too bulky: the calmer scale and weights in
+  `src/styles/global.css` override it, so keep new UI at that scale. Propose style changes small first.
 - **Pages:** few strong pages over many near-duplicates (no separate °F pages).
 - **Brand-neutral:** no product recommendations, affiliate links or ads in the advice.
 

@@ -32,7 +32,7 @@ export default function RouteDuration({ route, duration, speedKmh, speedSource, 
     <div className="mt-4">
       <div className="flex justify-between items-baseline mb-2">
         <Label text="Est. duration" />
-        <span className="kc-num text-[22px] font-semibold text-ink">{fmtDuration(duration)}</span>
+        <span className="kc-num text-[15px] font-semibold text-ink">{fmtDuration(duration)}</span>
       </div>
 
       <div className="bg-chalk rounded-[10px] px-3 py-[10px] text-[11px] text-stone leading-[1.5]">

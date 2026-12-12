@@ -22,7 +22,7 @@ export default function RiderProfile({ intensity, onIntensityChange, warmthBias,
                 <div className="font-sans text-[14px] font-semibold text-ink">
                   {o.label}
                 </div>
-                <div className="text-[12px] text-stone">{o.desc}</div>
+                <div className="text-[12px] text-ink/70">{o.desc}</div>
               </div>
             </button>
           ))}

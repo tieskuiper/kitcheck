@@ -91,7 +91,7 @@ export default function ChartExplorer() {
 
   const toggle = (on: boolean, set: (v: boolean) => void, label: string, Icon: typeof IconWind) => (
     <button type="button" aria-pressed={on} onClick={() => set(!on)}
-      className={`flex items-center gap-2 px-3 py-2 rounded-[10px] border-[1.5px] font-sans text-[12px] font-bold cursor-pointer transition-colors ${on ? 'border-signal bg-signal/6 text-signal-ink' : 'border-mist text-stone hover:bg-mist/50'}`}>
+      className={`flex items-center gap-2 px-4 min-h-10 rounded-full font-sans text-[14px] font-medium cursor-pointer transition-colors ${on ? 'bg-ink text-chalk' : 'bg-chalk text-ink hover:bg-mist'}`}>
       <Icon size={16} />{label}
     </button>
   )
@@ -104,8 +104,8 @@ export default function ChartExplorer() {
         <div className="bg-paper rounded-card p-5 sm:p-7 md:sticky md:top-[88px]">
           <div className="flex items-start justify-between gap-4 mb-5">
             <div>
-              <p className="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink mb-1">Feels like</p>
-              <p className="kc-num font-bold text-[56px] sm:text-[72px] tracking-[-0.04em] text-ink leading-none">
+              <p className="kc-label text-stone mb-1">Feels like</p>
+              <p className="kc-num font-semibold text-[44px] sm:text-[52px] tracking-[-0.04em] text-ink leading-none">
                 {fmt(tempC, unit)}
               </p>
               <p className="text-sm text-stone mt-1.5 tabular-nums">{unit === 'F' ? `${Math.round(tempC)}°C` : `${toF(tempC)}°F`}</p>
@@ -124,18 +124,18 @@ export default function ChartExplorer() {
             <span>{fmt(MIN_C, unit)}</span><span>{fmt(MAX_C, unit)}</span>
           </div>
 
-          <p className="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink mt-6 mb-2">Effort</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-1.5">
+          <p className="kc-label text-stone mt-6 mb-2">Effort</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-1 p-1 rounded-card bg-mist">
             {INTENSITY_OPTIONS.map(o => (
               <button key={o.value} type="button" aria-pressed={intensity === o.value} onClick={() => setIntensity(o.value)}
-                className={`flex items-center gap-2 px-3 py-[9px] rounded-[10px] border-[1.5px] cursor-pointer text-left transition-colors ${intensity === o.value ? 'border-signal bg-signal/6' : 'border-mist hover:bg-mist/50'}`}>
+                className={`flex items-center gap-2 px-3 min-h-10 rounded-[12px] cursor-pointer text-left transition-colors ${intensity === o.value ? 'bg-paper' : 'bg-transparent hover:bg-paper/50'}`}>
                 {o.icon(intensity === o.value)}
-                <span className={`font-sans text-[12px] font-bold ${intensity === o.value ? 'text-signal-ink' : 'text-ink'}`}>{o.label}</span>
+                <span className="font-sans text-[14px] font-semibold text-ink">{o.label}</span>
               </button>
             ))}
           </div>
 
-          <p className="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-signal-ink mt-6 mb-2">Conditions</p>
+          <p className="kc-label text-stone mt-6 mb-2">Conditions</p>
           <div className="flex flex-wrap gap-1.5">
             {toggle(windy, setWindy, unit === 'F' ? `Windy (${Math.round(WINDY_KMH * 0.621)} mph)` : `Windy (${WINDY_KMH} km/h)`, IconWind)}
             {toggle(rain, setRain, 'Rain likely', IconRainy)}
@@ -149,7 +149,7 @@ export default function ChartExplorer() {
       <div>
         <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
           <div className="max-w-xl">
-            <h2 className="font-display font-bold text-2xl md:text-[2rem] tracking-tight leading-tight text-ink">When each piece of kit comes in</h2>
+            <h2 className="font-display font-semibold text-[1.25rem] leading-[1.625rem] md:text-h2 tracking-[-0.02em] lowercase text-ink">When each piece of kit comes in</h2>
             <p className="text-stone leading-relaxed mt-2">
               Every bar is the temperature range where you need it, for the effort and conditions above. Click the chart to jump to a temperature.
             </p>
