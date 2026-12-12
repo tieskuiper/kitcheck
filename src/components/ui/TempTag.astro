@@ -1,0 +1,19 @@
+---
+/**
+ * Temperature tag: the temperature (or its band name) set in its band colour, so a reader learns
+ * which colour means which temperature where the text explains it. Colour and text colour come
+ * from getTempBand() (lib/tempBand), never hard-coded. Replaces the loose swatch bars and dots.
+ * With href the tag is the link (temperature pages); without, a plain label.
+ */
+import { getTempBand } from "../../lib/tempBand";
+
+interface Props { tempC: number; label: string; href?: string; ariaLabel?: string; size?: "sm" | "md" }
+const { tempC, label, href, ariaLabel, size = "md" } = Astro.props;
+const band = getTempBand(tempC);
+const style = `background:${band.color};color:${band.text === "white" ? "var(--color-paper)" : "var(--color-ink)"}`;
+const cls = `kc-temp-tag ${size === "sm" ? "kc-temp-tag-sm" : ""}`;
+---
+
+{href
+  ? <a href={href} class={`${cls} kc-temp-tag-link`} style={style} aria-label={ariaLabel}>{label}</a>
+  : <span class={cls} style={style}>{label}</span>}

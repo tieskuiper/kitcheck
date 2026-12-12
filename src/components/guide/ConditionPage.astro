@@ -53,18 +53,17 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
     byline
-    eyebrow={`Kit guide · ${page.label}`}
     title={page.title}
     lead={page.intro}
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling", href: "/guide/" }, { name: page.label }]}
   >
-    {page.table && <a href="#kit-table" class="btn-primary py-3! px-5! text-[14px]!">{page.table.heading}</a>}
-    <a href="/" class="btn-secondary-outline py-3! px-5! text-[14px]!">Check your ride</a>
+    {page.table && <a href="#kit-table" class="btn-primary">{page.table.heading}</a>}
+    <a href="/" class="btn-secondary-outline">Check your ride</a>
     <Fragment slot="aside">
       <div class="bg-paper rounded-card p-5 sm:p-6">
         <div class="flex items-center gap-3 mb-5">
@@ -74,7 +73,7 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
         <dl class="divide-y divide-mist">
           {page.facts.map((f) => (
             <div class="grid grid-cols-[110px_1fr] gap-4 py-3.5 first:pt-0 last:pb-0 items-baseline">
-              <dt class="font-sans font-bold text-xl text-ink tracking-tight">{f.value}</dt>
+              <dt class="font-sans font-semibold text-xl text-ink tracking-tight">{f.value}</dt>
               <dd class="text-sm text-stone leading-snug">{f.text}</dd>
             </div>
           ))}
@@ -86,7 +85,7 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
   {page.table && rows && (
     <section class="bg-chalk">
       <div class="container py-16 md:py-20">
-        <SectionHead id="kit-table" eyebrow="Kit table" title={page.table.heading} lead={`${page.table.caption} Generated from the same logic as the calculator.`} />
+        <SectionHead id="kit-table" title={page.table.heading} lead={`${page.table.caption} Generated from the same logic as the calculator.`} />
         <KitTable rows={rows} caption="Optional items in grey. Click a temperature for the full kit list." />
       </div>
     </section>
@@ -94,11 +93,11 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
 
   <section class="bg-chalk">
     <div class="container py-16 md:py-20">
-      <SectionHead eyebrow="What to know" title={`${page.label}: the essentials`} />
+      <SectionHead title={`${page.label}: the essentials`} />
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         {page.sections.map((s, i) => (
           <article class="bg-paper rounded-card p-6 sm:p-7">
-            <span class="font-display text-[11px] font-bold tracking-[0.08em] text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
+            <span class="kc-num text-[13px] text-stone">{String(i + 1).padStart(2, "0")}</span>
             <h3 class="font-display text-h3 text-ink mt-2 mb-2">{s.heading}</h3>
             {s.body.map((p) => <p class="text-[15px] text-stone leading-relaxed mt-2">{p}</p>)}
           </article>
@@ -121,7 +120,7 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
                 return (
                   <a href={`/guide/${p!.slug}/`} class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
                     <span class="flex items-center justify-center size-9 rounded-full bg-chalk text-ink shrink-0"><Icon size={16} /></span>
-                    <span class="font-sans font-bold text-[14px] text-ink">{p!.label}</span>
+                    <span class="font-sans font-semibold text-[14px] text-ink">{p!.label}</span>
                   </a>
                 );
               })}
@@ -136,13 +135,13 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
               return (
                 <a href={`/guide/${p.slug}/`} class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
                   <span class="flex items-center justify-center size-9 rounded-full bg-chalk text-ink shrink-0"><Icon size={16} /></span>
-                  <span class="font-sans font-bold text-[14px] text-ink">{p.label}</span>
+                  <span class="font-sans font-semibold text-[14px] text-ink">{p.label}</span>
                 </a>
               );
             })}
             <a href="/guide/cycling-temperature-chart/" class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
-              <span class="flex items-center justify-center size-9 rounded-full bg-chalk text-ink shrink-0 font-sans font-bold text-sm">°</span>
-              <span class="font-sans font-bold text-[14px] text-ink">Temperature chart</span>
+              <span class="kc-num text-[18px] text-ink shrink-0 w-6 text-center" aria-hidden="true">°</span>
+              <span class="font-sans font-semibold text-[14px] text-ink">Temperature chart</span>
             </a>
           </div>
         </div>

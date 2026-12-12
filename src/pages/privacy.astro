@@ -10,7 +10,7 @@ import SiteFooter from "../components/SiteFooter.astro";
   canonical="https://kitcheck.cc/privacy/"
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary">Use the calculator</a>
+    <a href="/" class="btn-primary hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <section class="bg-chalk">
@@ -168,7 +168,7 @@ import SiteFooter from "../components/SiteFooter.astro";
     margin-bottom: 0.25rem;
   }
   .prose-custom a {
-    color: var(--color-signal-ink);
+    color: var(--color-ink);
     text-decoration: underline;
     text-underline-offset: 3px;
   }

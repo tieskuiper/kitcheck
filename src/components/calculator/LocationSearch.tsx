@@ -138,7 +138,7 @@ export default function LocationSearch({
       />
 
       {locationError && (
-        <div className="mt-2 text-[14px] text-signal-ink py-2 px-3 bg-chalk rounded-[12px]">
+        <div className="mt-2 text-[14px] text-ink py-2 px-3 bg-chalk rounded-[12px]">
           {locationError}
         </div>
       )}

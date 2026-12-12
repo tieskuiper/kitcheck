@@ -14,13 +14,16 @@ import CtaBand from "../../components/ui/CtaBand.astro";
 import AboutAdvice from "../../components/guide/AboutAdvice.astro";
 import FaqList from "../../components/guide/FaqList.astro";
 import KitTable from "../../components/guide/KitTable.astro";
+import TempTag from "../../components/ui/TempTag.astro";
+import GuideNav from "../../components/guide/GuideNav.astro";
+import { kitIconFor, kitIconSvg } from "../../components/calculator/kitIcons";
+import { getTempBand } from "../../lib/tempBand";
 import { kitAt, conditionsAt, toF, fmtTemp, ZONES, ZONE_LABELS } from "../../lib/guideData";
 import { KIT_ITEM_PAGES, CONDITION_PAGES } from "../../lib/guideContent";
 import { BANDS, PRINCIPLES, GUIDE_FAQ } from "../../lib/guideHub";
 import { itemRanges, rangePhrase } from "../../lib/kitRanges";
 import { abs, articleNode, breadcrumbNode, faqNode, CONTENT_PUBLISHED } from "../../lib/site";
 import { CAT_ICONS } from "../../components/calculator/constants";
-import { getTempBand } from "../../lib/tempBand";
 import { IconRainy, IconWind, IconSnowFlakes, IconSun, IconClock, IconArrowRight } from "@central-icons-react/round-outlined-radius-3-stroke-2";
 
 const canonical = abs("/guide/");
@@ -56,6 +59,20 @@ const items = KIT_ITEM_PAGES.map((p) => {
   return { ...p, range: r.required ?? r.optional, optionalOnly: !r.required };
 });
 
+// Kit illustrations (brand/kit-icons, the same art as the calculator result)
+const icon = (name: string, size: number) => { const i = kitIconFor(name); return i ? kitIconSvg(i, size) : ""; };
+const zoneRows = (kit: (typeof bands)[number]["kit"]) => ZONES.map((z) => ({
+  zone: z, items: kit[z].items.filter((i) => i.name !== "Helmet"),
+}));
+const bandTitle = (t: number) => t >= 30 ? `${t}°C (${toF(t)}°F) and hotter` : t < 0 ? `Below 0°C (32°F)` : `Around ${t}°C (${toF(t)}°F)`;
+const SECTIONS = [
+  { href: "#at-a-glance", label: "At a glance" },
+  { href: "#by-temperature", label: "By temperature" },
+  { href: "#rules", label: "Six rules" },
+  { href: "#weather", label: "Weather and kit" },
+  { href: "#faq", label: "FAQ" },
+];
+
 const CONDITION_ICONS = { rain: IconRainy, wind: IconWind, snow: IconSnowFlakes, sun: IconSun, clock: IconClock };
 const faq = GUIDE_FAQ;
 ---
@@ -76,33 +93,61 @@ const faq = GUIDE_FAQ;
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
     byline
-    eyebrow="Kit guide"
     title="What to wear cycling, <em>temperature by temperature</em>"
     lead="A complete guide for road cyclists: the kit for every temperature from below freezing to real heat, how to layer, and what changes with effort, wind and rain. Every kit list comes from the same rules as the kitcheck.cc calculator."
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling" }]}
   >
     <div slot="answer"><AnswerCard text={answer} /></div>
-    <a href="#by-temperature" class="btn-primary py-3! px-5! text-[14px]!">Find your temperature</a>
-    <a href="/" class="btn-secondary-outline py-3! px-5! text-[14px]!">Check your ride</a>
+    <a href="#by-temperature" class="btn-primary">Find your temperature</a>
+    <a href="/" class="btn-secondary-outline">Check your ride</a>
+    <div slot="aside" class="bg-paper rounded-panel p-5 sm:p-6">
+      <p class="kc-label">Jump to your temperature</p>
+      <ol class="grid grid-cols-8 gap-1 mt-4">
+        {bands.map((b) => (
+          <li>
+            <a href={`#t${b.tempC}`} class="group flex flex-col items-center gap-2 min-h-11 pt-1" aria-label={`${b.tempC}°: ${b.heading}, ${bandTitle(b.tempC)}`}>
+              <span class="block w-full h-2.5 rounded-sm transition-[scale] group-hover:scale-y-150" style={`background:${getTempBand(b.tempC).color}`}></span>
+              <span class="kc-num text-[13px] text-ink">{b.tempC}°</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <ul class="hidden sm:block mt-5 divide-y divide-mist border-t border-mist">
+        {bands.map((b) => (
+          <li>
+            <a href={`#t${b.tempC}`} class="kc-hover-line flex items-baseline justify-between gap-4 py-2.5 text-[14px]">
+              <span class="text-ink font-medium">{b.heading}</span>
+              <span class="flex gap-3 kc-num text-[13px]"><span class="text-ink">{b.tempC}°C</span><span class="text-stone w-10 text-right">{toF(b.tempC)}°F</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </PageHero>
+
+  <GuideNav items={SECTIONS} />
 
   <!-- AT A GLANCE -->
   <section class="bg-chalk">
     <div class="container py-16 md:py-20">
       <SectionHead
         id="at-a-glance"
-        eyebrow="At a glance"
         title="What to wear cycling by temperature"
         lead="Feels-like temperature, moderate pace, light wind and no rain. Click a temperature for the full kit list, with what changes for effort, wind and rain."
       />
-      <KitTable rows={tableRows} caption="Optional items in grey. Generated from the same logic as the calculator." />
+      <details class="group" data-accordion open>
+        <summary class="list-none [&::-webkit-details-marker]:hidden kc-action inline-flex items-center gap-2 font-sans text-sm font-semibold text-ink cursor-pointer mb-5">
+          <span class="group-open:hidden">Show the table</span><span class="hidden group-open:inline">Hide the table</span>
+        </summary>
+        <KitTable rows={tableRows} caption="Optional items in grey. Generated from the same logic as the calculator." />
+      </details>
       <p class="text-sm text-stone mt-4">
-        Want every degree from -10°C to 35°C? Use the <a href="/guide/cycling-temperature-chart/" class="kc-wave">interactive temperature chart</a>.
+        Want every degree from -10°C to 35°C? Use the <a href="/guide/cycling-temperature-chart/" class="kc-inline-link">interactive temperature chart</a>.
       </p>
     </div>
   </section>
@@ -112,42 +157,37 @@ const faq = GUIDE_FAQ;
     <div class="container py-16 md:py-24">
       <SectionHead
         id="by-temperature"
-        eyebrow="Temperature by temperature"
         title="What to wear at each temperature"
         lead="The kit the calculator recommends at each feels-like temperature (moderate pace, light wind, no rain), and what to keep in mind."
       />
-      <div class="divide-y divide-mist border-y border-mist">
+      <div class="divide-y divide-mist border-t border-mist">
         {bands.map((b) => (
-          <article id={`t${b.tempC}`} class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-6 lg:gap-12 py-8 md:py-10">
+          <article id={`t${b.tempC}`} class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-6 lg:gap-14 py-10 md:py-12">
             <div>
-              <p class="flex items-center gap-2 kc-label">
-                <span class="size-2 rounded-full" style={`background:${getTempBand(b.tempC).color}`}></span>
-                {b.heading}
-              </p>
-              <h2 class="font-display text-h3 text-ink mt-2">
-                {b.tempC >= 30 ? `${b.tempC}°C (${toF(b.tempC)}°F) and hotter` : b.tempC < 0 ? `Below 0°C (32°F)` : `Around ${b.tempC}°C (${toF(b.tempC)}°F)`}
-              </h2>
+              <TempTag tempC={b.tempC} label={b.heading} />
+              <h2 class="font-display text-h3 text-ink mt-2">{bandTitle(b.tempC)}</h2>
               <p class="text-[15px] text-stone leading-relaxed mt-3">{b.note}</p>
-              <a href={b.href} class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-4 hover:opacity-75">{b.linkLabel} <IconArrowRight size={14} /></a>
+              <a href={b.href} class="inline-flex items-center gap-1 kc-action font-sans text-[14px] font-semibold text-ink mt-4">{b.linkLabel} <IconArrowRight size={14} /></a>
             </div>
-            <dl class="bg-chalk rounded-card divide-y divide-mist self-start">
-              {ZONES.map((z) => {
-                const zoneItems = b.kit[z].items.filter((i) => i.name !== "Helmet");
-                return (
-                  <div class="grid grid-cols-[110px_1fr] gap-3 px-4 sm:px-5 py-3">
-                    <dt class="kc-label pt-0.5">{ZONE_LABELS[z]}</dt>
-                    <dd class="text-sm leading-snug">
-                      {zoneItems.length ? zoneItems.map((i) => (
-                        <span class="block">
-                          {i.optional
-                            ? <span class="text-stone">{i.name} <span class="text-[11px]">(optional)</span></span>
-                            : <span class="text-ink">{i.name}</span>}
-                        </span>
-                      )) : <span class="text-stone">Helmet only</span>}
-                    </dd>
-                  </div>
-                );
-              })}
+            <dl class="divide-y divide-mist self-start">
+              {zoneRows(b.kit).map(({ zone, items }) => (
+                <div class="grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[110px_minmax(0,1fr)] gap-3 py-3 first:pt-0">
+                  <dt class="text-[14px] text-stone pt-2.5">{ZONE_LABELS[zone].charAt(0) + ZONE_LABELS[zone].slice(1).toLowerCase()}</dt>
+                  <dd class="flex flex-wrap gap-2">
+                    {items.length ? items.map((i) => i.optional ? (
+                      <span class="inline-flex items-center gap-2 min-h-10 pl-1 pr-3 rounded-full ring-1 ring-inset ring-mist text-[13px] text-stone">
+                        <span class="grid place-items-center size-8" aria-hidden="true" set:html={icon(i.name, 22)} />
+                        {i.name} <span class="sr-only">(optional)</span><span aria-hidden="true" class="text-[11px]">optional</span>
+                      </span>
+                    ) : (
+                      <span class="inline-flex items-center gap-2.5 rounded-card bg-chalk p-1 pr-3 text-[13px] sm:text-[14px] font-medium text-ink leading-tight">
+                        <span class="grid place-items-center size-10 rounded-card bg-paper shrink-0" aria-hidden="true" set:html={icon(i.name, 32)} />
+                        {i.name}
+                      </span>
+                    )) : <span class="text-[14px] text-stone pt-2.5">Helmet only</span>}
+                  </dd>
+                </div>
+              ))}
             </dl>
           </article>
         ))}
@@ -158,66 +198,82 @@ const faq = GUIDE_FAQ;
   <!-- PRINCIPLES -->
   <section class="bg-chalk">
     <div class="container py-16 md:py-24">
-      <SectionHead eyebrow="How to dress" title="Six rules for dressing on the bike" lead="What holds at every temperature, and what the calculator takes into account for you." />
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+      <SectionHead id="rules" title="Six rules for dressing on the bike" lead="What holds at every temperature, and what the calculator takes into account for you." />
+      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10">
         {PRINCIPLES.map((p, i) => (
-          <article class="bg-paper rounded-card p-6 sm:p-7">
-            <span class="font-display text-[11px] font-bold tracking-[0.08em] text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
-            <h3 class="font-display text-h3 text-ink mt-2 mb-2">{p.heading}</h3>
+          <li class="border-t border-ink/80 pt-5 pb-10">
+            <span class="kc-num text-[32px] leading-none text-ink">{i + 1}</span>
+            <h3 class="font-display text-h3 text-ink mt-4 mb-2">{p.heading}</h3>
             <p class="text-[15px] text-stone leading-relaxed">{p.body}</p>
-            {p.link && <a href={p.link.href} class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-3 hover:opacity-75">{p.link.label} <IconArrowRight size={14} /></a>}
-          </article>
+            {p.link && <a href={p.link.href} class="inline-flex items-center gap-1 kc-action font-sans text-[14px] font-semibold text-ink mt-3">{p.link.label} <IconArrowRight size={14} /></a>}
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
-  <!-- CONDITIONS -->
+  <!-- GUIDES BY TOPIC: weather, then pieces of kit (one band, two groups) -->
   <section class="bg-paper border-y border-mist">
-    <div class="container py-16 md:py-24">
-      <SectionHead eyebrow="By weather" title="Rain, wind, seasons and timing" lead="What changes when the weather does, and when to set off." />
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        {CONDITION_PAGES.map((p) => {
-          const Icon = CONDITION_ICONS[p.icon];
-          return (
-            <a href={`/guide/${p.slug}/`} class="group flex flex-col bg-chalk rounded-card p-5 transition-colors hover:bg-mist/50">
-              <span class="flex items-center justify-center size-11 rounded-full bg-chalk text-ink mb-5"><Icon size={22} /></span>
-              <span class="font-sans font-bold text-lg text-ink">{p.label}</span>
-              <span class="text-sm text-stone leading-relaxed mt-1.5 flex-1">{p.teaser}</span>
-              <span class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-4">Read the guide <IconArrowRight size={14} /></span>
-            </a>
-          );
-        })}
+    <div class="container py-16 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16">
+      <div>
+        <SectionHead id="weather" title="Rain, wind, seasons and timing" lead="What changes when the weather does, and when to set off." />
+        <ul class="divide-y divide-mist border-y border-mist">
+          {CONDITION_PAGES.map((p) => {
+            const Icon = CONDITION_ICONS[p.icon];
+            return (
+              <li>
+                <a href={`/guide/${p.slug}/`} class="group grid grid-cols-[40px_minmax(0,1fr)_auto] items-start gap-3 py-4">
+                  <span class="grid place-items-center size-10 text-ink"><Icon size={22} /></span>
+                  <span class="min-w-0">
+                    <span class="block font-sans font-semibold text-[16px] text-ink">{p.label}</span>
+                    <span class="block text-[14px] text-stone leading-relaxed mt-0.5">{p.teaser}</span>
+                  </span>
+                  <span class="kc-action mt-2.5 text-ink"><IconArrowRight size={16} /><span class="sr-only">Read the guide</span></span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div>
+        <SectionHead id="kit-pieces" title="When to wear what" lead="The temperature where each piece of kit comes in, at a moderate pace. Every page shows the range per effort level." />
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
+          {items.map((p) => {
+            const art = icon(p.label, 40);
+            const Icon = CAT_ICONS[p.zone];
+            return (
+              <li>
+                <a href={`/guide/${p.slug}/`} class="group flex items-center gap-3.5 rounded-card bg-chalk p-2 pr-4 h-full transition-colors hover:bg-mist/60">
+                  {art
+                    ? <span class="grid place-items-center size-14 rounded-card bg-paper shrink-0" aria-hidden="true" set:html={art} />
+                    : <span class="grid place-items-center size-14 rounded-card bg-paper shrink-0 text-ink" aria-hidden="true"><Icon size={22} /></span>}
+                  <span class="min-w-0">
+                    <span class="block font-sans font-semibold text-[15px] text-ink">{p.label}</span>
+                    <span class="block text-[13px] text-stone mt-0.5">
+                      {p.range ? <>{p.optionalOnly ? "Optional at " : ""}{rangePhrase(p.range)}</> : "Depends on conditions"}
+                      {p.condition && <span> {p.condition.replace(/ \(.*\)$/, "")}</span>}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- KIT ITEMS -->
-  <section class="bg-chalk">
-    <div class="container py-16 md:py-24">
-      <SectionHead eyebrow="By piece of kit" title="When to wear what" lead="The temperature where each piece of kit comes in, at a moderate pace. Every page shows the range per effort level." />
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        {items.map((p) => {
-          const Icon = CAT_ICONS[p.zone];
-          return (
-            <a href={`/guide/${p.slug}/`} class="group flex items-start gap-3.5 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
-              <span class="flex items-center justify-center size-10 rounded-card bg-chalk text-signal-ink shrink-0"><Icon size={18} /></span>
-              <span class="min-w-0">
-                <span class="block font-sans font-bold text-[15px] text-ink">{p.label}</span>
-                <span class="block text-[13px] text-stone mt-0.5">
-                  {p.range ? <>{p.optionalOnly ? "Optional at " : ""}{rangePhrase(p.range)}</> : "Depends on conditions"}
-                  {p.condition && <span class="text-stone"> {p.condition.replace(/ \(.*\)$/, "")}</span>}
-                </span>
-              </span>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <FaqList faq={faq} />
+  <FaqList faq={faq} id="faq" />
   <AboutAdvice />
   <CtaBand />
   <SiteFooter slot="footer" />
 </Base>
+
+<style is:global>
+  /* Jump targets land below the site header and the section bar */
+  main [id] {
+    scroll-margin-top: calc(var(--kc-header-h, 64px) + 76px);
+  }
+  /* Section heads carry a label above the h2: leave room for it */
+  main h2[id] { scroll-margin-top: calc(var(--kc-header-h, 64px) + 112px); }
+</style>

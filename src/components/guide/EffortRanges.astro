@@ -34,7 +34,7 @@ const ticks = [-10, 0, 10, 20, 30];
     {rows.map((r) => (
       <div>
         <div class="flex items-baseline justify-between gap-3 mb-1.5">
-          <span class="font-sans text-[13px] font-bold text-ink">{r.option.label} <span class="font-normal text-stone">· {r.option.desc}</span></span>
+          <span class="font-sans text-[13px] font-semibold text-ink">{r.option.label} <span class="font-normal text-stone">· {r.option.desc}</span></span>
         </div>
         <div class="relative h-3 rounded-full bg-chalk">
           {r.optional && <span class="absolute inset-y-0 rounded-full bar-optional" style={bar(r.optional)}></span>}

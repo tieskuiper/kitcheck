@@ -54,7 +54,7 @@ const canonical = abs("/sitemap/");
   schema={[breadcrumbNode([{ name: "kitcheck.cc", url: abs("/") }, { name: "Sitemap", url: canonical }])]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -74,14 +74,14 @@ const canonical = abs("/sitemap/");
             </h2>
             <ul class="space-y-2">
               {s.links.map((l) => (
-                <li><a href={l.href} class="text-[15px] text-stone hover:text-signal-ink transition-colors">{l.label}</a></li>
+                <li><a href={l.href} class="text-[15px] text-stone kc-hover-line">{l.label}</a></li>
               ))}
             </ul>
           </nav>
         ))}
       </div>
       <p class="text-xs text-stone mt-12">
-        For search engines and AI tools: <a href="/sitemap-index.xml" class="hover:text-stone">sitemap-index.xml</a> · <a href="/llms.txt" class="hover:text-stone">llms.txt</a> · <a href="/llms-full.txt" class="hover:text-stone">llms-full.txt</a>
+        For search engines and AI tools: <a href="/sitemap-index.xml" class="hover:text-stone">sitemap-index.xml</a>, <a href="/llms.txt" class="hover:text-stone">llms.txt</a> and <a href="/llms-full.txt" class="hover:text-stone">llms-full.txt</a>
       </p>
     </div>
   </section>

@@ -32,11 +32,18 @@ const isActive = (href: string) =>
 
       <div class="col-start-3 justify-self-end flex items-center gap-2">
         <slot />
+        <!-- °C/°F on every page: the calculator, the chart and the temperatures in the text follow it (lib/unit-text.ts) -->
+        <div class="kc-seg" role="group" aria-label="Temperature unit" data-unit-switch>
+          <button type="button" data-unit="C" aria-pressed="true">°C</button>
+          <button type="button" data-unit="F" aria-pressed="false">°F</button>
+        </div>
         <!-- Mobile menu: <details> works without JavaScript; lib/motion-ui.ts adds the open/close motion -->
         <details class="md:hidden relative group" data-menu>
           <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-center size-11 rounded-full bg-paper cursor-pointer" aria-label="Menu">
-            <svg class="size-4 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-            <svg class="size-4 hidden group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            <span class="kc-menu-icon" aria-hidden="true">
+            <svg class="kc-bars size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            <svg class="kc-x size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </span>
           </summary>
           <nav class="absolute right-0 top-[calc(100%+8px)] w-56 bg-paper rounded-card shadow-pop p-1.5" aria-label="Main">
             {NAV.map((n) => (
@@ -50,6 +57,19 @@ const isActive = (href: string) =>
 </header>
 
 <script>
+  // °C/°F switch: paints the saved or detected unit, announces a change to the page (kitcheck:unit),
+  // and follows changes made elsewhere (the chart's own switch). lib/units holds the preference.
+  import { preferredUnit, saveUnit, type Unit } from "../lib/units";
+  const unitButtons = document.querySelectorAll<HTMLButtonElement>("[data-unit-switch] [data-unit]");
+  const paintUnit = (u: Unit) => unitButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.unit === u)));
+  paintUnit(preferredUnit());
+  unitButtons.forEach((b) => b.addEventListener("click", () => {
+    const u = b.dataset.unit as Unit;
+    saveUnit(u);
+    window.dispatchEvent(new CustomEvent("kitcheck:unit", { detail: { unit: u } }));
+  }));
+  window.addEventListener("kitcheck:unit", (e) => paintUnit((e as CustomEvent<{ unit: Unit }>).detail.unit));
+
   // Nav pills: the ink pill slides from the last page's item to this one, the soft pill follows
   // the pointer and keyboard focus. Without JS the plain aria-current pill from brand.css stays.
   const nav = document.querySelector<HTMLElement>("[data-nav]");
@@ -58,10 +78,12 @@ const isActive = (href: string) =>
     const hover = nav.querySelector<HTMLElement>(".kc-nav-pill-hover")!;
     const links = [...nav.querySelectorAll<HTMLAnchorElement>("a")];
     const current = links.find((a) => a.getAttribute("aria-current") === "page");
+    // Each pill spans the whole nav and is clipped to the item: clip-path glides between items
+    // without animating width (no layout work per frame).
     const place = (pill: HTMLElement, a: HTMLElement, animate = true) => {
       if (!animate) pill.style.transition = "none";
-      pill.style.width = `${a.offsetWidth}px`;
-      pill.style.transform = `translateX(${a.offsetLeft}px)`;
+      const right = nav.clientWidth - a.offsetLeft - a.offsetWidth;
+      pill.style.clipPath = `inset(0 ${right}px 0 ${a.offsetLeft}px round 9999px)`;
       if (!animate) { void pill.offsetWidth; pill.style.transition = ""; }
     };
     nav.classList.add("js");

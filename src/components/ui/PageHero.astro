@@ -1,7 +1,7 @@
 ---
 /**
  * Hero for every page except the homepage (which goes straight into the tool): a separate white
- * band with a bottom border, left-aligned. Breadcrumb, eyebrow, title, lead, actions (default
+ * band with a bottom border, left-aligned. Breadcrumb, title, lead, actions (default
  * slot) and an optional aside (named slot "aside") next to the text on desktop.
  * The section after it should use the page background (bg-chalk) so the band stands apart.
  */
@@ -10,15 +10,12 @@ import { CONTENT_UPDATED } from "../../lib/site";
 
 interface Props {
   title: string;
-  eyebrow?: string;
   lead?: string;
   crumbs?: { name: string; href?: string }[];
   /** Last-updated line, for articles (freshness signal for search engines and AI tools) */
   byline?: boolean;
-  /** Temperature pages: the band colour (lib/tempBand) shown beside the eyebrow */
-  swatch?: string;
 }
-const { title, eyebrow, lead, crumbs, byline = false, swatch } = Astro.props;
+const { title, lead, crumbs, byline = false } = Astro.props;
 const hasAside = Astro.slots.has("aside");
 const updated = new Date(CONTENT_UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 ---
@@ -29,12 +26,6 @@ const updated = new Date(CONTENT_UPDATED).toLocaleDateString("en-GB", { day: "nu
       {crumbs && <Breadcrumb items={crumbs} />}
       <div class={hasAside ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-10 lg:gap-16 items-start mt-6 md:mt-10" : "mt-6 md:mt-10"}>
         <div class="max-w-2xl">
-          {eyebrow && (
-            <p class="kc-label text-signal-ink mb-3 flex items-center gap-2">
-              {swatch && <span class="inline-block w-7 h-2 rounded-[3px]" style={`background:${swatch}`} aria-hidden="true"></span>}
-              {eyebrow}
-            </p>
-          )}
           <h1 class="font-display text-h1 text-ink text-balance">
             <Fragment set:html={title} />
           </h1>

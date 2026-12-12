@@ -32,8 +32,16 @@ pnpm docs:kit | pnpm docs:kit:check
   winter body kit and only mentions the lighter option.
 - **Dry cold:** thermal gloves and overshoes, also well below freezing; waterproof only when
   rain is likely. The optional wind gilet below freezing in strong wind is deliberate.
-- **Brand colour:** signal orange `#FF4D00` (v2.1, Dec 2026); text on it is ink, never white. Orange as text is
-  `signal-ink`. At most one orange button per view.
+- **Brand colour:** signal orange `#FF4D00` (v2.1, Dec 2026); text on it is ink, never white. At most one orange
+  button per view. **Orange is never text** (owner override of the kit's signal-ink links and eyebrows, Dec 2026):
+  signal is 3.0:1 on chalk. Links are ink with a permanent 2px signal underline (`.kc-inline-link`), action links add
+  a signal arrow (`.kc-action`); footer and chart links get the line on hover (`.kc-hover-line`).
+- **No labels above headings** (owner, Dec 2026): SectionHead and PageHero have no eyebrow. Labels only name data
+  (Short answer, Feels like, form fields, table heads).
+- **Temperature colour where temperatures are explained:** the temperature itself in its band colour via
+  `TempTag.astro` (tables, lists, guide bands), never a loose swatch bar or dot.
+- **One size per control:** every button 44px, 15px text, 20px sides; nav, °C/°F pill and menu button 44px
+  (inner pills 38px, 14px). No per-page `!` size overrides on buttons.
 - **Scope:** road cycling only (no gravel, MTB or commuting content).
 - **Units:** °C by default; °F only for a US timezone or when the visitor chose it.
 - **Privacy:** Google Analytics 4 only after explicit consent, with no consent-mode pings before
@@ -45,7 +53,7 @@ pnpm docs:kit | pnpm docs:kit:check
   `global.css`. Unbounded 600 for h1–h3 and numbers, DM Sans for everything else, Instrument Serif italic
   only as one `<em>` phrase in the homepage and /guide/ hero H1s. Sentence case, no forced lowercase.
   Temperature colours only via `getTempBand()` in `src/lib/tempBand.ts`. No drawn circles or arrows
-  (the wavy link underline is the only drawn element). Favicon = the bare cap emblem (dark-mode aware
+  (owner, Dec 2026: no wavy underline either; links use the straight signal underline). Favicon = the bare cap emblem (dark-mode aware
   `public/favicon.svg`), not the app tile; the tile stays for apple-touch-icon and the manifest. Header and
   footer logo 20px desktop / 18px mobile (owner: the kit's 26px was too big). The kit result keeps the
   illustrated item icons instead of the kit's checkbox list: artwork in `brand/kit-icons/` (`final/` is

@@ -33,7 +33,7 @@ export default function RideTiming({
 
   return (
     <Card>
-      <div className="font-sans text-[14px] font-bold mb-4">Day & departure time</div>
+      <div className="font-sans text-[14px] font-semibold mb-4">Day & departure time</div>
       <DayTabs days={days} selected={selectedDay} onChange={onDayChange} />
 
       {/* Start time — 30-minute steps */}

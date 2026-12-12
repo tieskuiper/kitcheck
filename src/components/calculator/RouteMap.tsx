@@ -5,7 +5,8 @@ import type { GpxRoute } from '../../lib/gpx'
 import { VECTOR_STYLE_URL, VECTOR_ATTRIBUTION, FALLBACK_RASTER } from '../../lib/mapTiles'
 import { cumulativeKm, type RouteSample, type RouteHighlights } from '../../lib/routeForecast'
 import { fmtDistance, fmtElevation, fmtWind, fmtTime, toF, type Unit } from './format'
-import 'leaflet/dist/leaflet.css'
+// Leaflet's CSS as a URL, linked when the map first mounts (not in the page head: it would block the first paint)
+import leafletCssUrl from 'leaflet/dist/leaflet.css?url'
 import { TEMP_BANDS, getTempBand, tempBandIndex } from '../../lib/tempBand'
 
 const WIND_DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
@@ -35,12 +36,12 @@ function WindBadge({ weather, unit }: { weather: HourlySlice; unit: Unit }) {
   return (
     <div className="absolute top-3 right-3 z-[400] bg-paper/95 backdrop-blur-sm rounded-card px-[10px] py-[8px] shadow-pop flex items-center gap-[10px] pointer-events-none">
       <div style={{ transform: `rotate(${weather.windDirection}deg)` }} className="flex items-center justify-center text-ink shrink-0">
-        <svg viewBox="0 0 14 18" fill="currentColor" width="13" height="17">
+        <svg viewBox="0 0 14 18" fill="currentColor" width="13" height="17" aria-hidden="true">
           <path d="M7 0 L13.5 15 L7 10.5 L0.5 15 Z" />
         </svg>
       </div>
       <div>
-        <div className="font-sans text-[12px] font-bold text-ink leading-[1.2]">{fmtWind(weather.windspeed, unit)}</div>
+        <div className="font-sans text-[12px] font-semibold text-ink leading-[1.2]">{fmtWind(weather.windspeed, unit)}</div>
         <div className="text-[10px] text-stone mt-[1px]">From {fromLabel}</div>
       </div>
     </div>
@@ -59,11 +60,21 @@ function loadStylesheet(href: string): Promise<void> {
   })
 }
 
+function useLeafletCss() {
+  useEffect(() => {
+    if (document.querySelector('link[data-leaflet-css]')) return
+    const link = document.createElement('link')
+    link.rel = 'stylesheet'; link.href = leafletCssUrl; link.dataset.leafletCss = ''
+    document.head.appendChild(link)
+  }, [])
+}
+
 export default function RouteMap({ route, unit, weather, samples = [], highlights, startHour }: {
   route: GpxRoute; unit: Unit; weather: HourlySlice | null
   /** Forecast along the route — colours the line by how it feels */
   samples?: RouteSample[]; highlights?: RouteHighlights | null; startHour: number
 }) {
+  useLeafletCss()
   const mapRef = useRef<HTMLDivElement>(null)
   const leafletMapRef = useRef<import('leaflet').Map | null>(null)
   const leafletRef = useRef<typeof import('leaflet') | null>(null)
@@ -194,8 +205,8 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
       <div className="bg-paper rounded-card overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 sm:px-[22px] border-b border-mist">
           <div className="flex items-center gap-2">
-            <IconMap size={16} className="text-signal-ink shrink-0" />
-            <span className="font-sans text-[14px] font-bold text-ink truncate max-w-[140px] sm:max-w-[220px]">{route.name}</span>
+            <IconMap size={16} className="text-ink shrink-0" />
+            <span className="font-sans text-[14px] font-semibold text-ink truncate max-w-[140px] sm:max-w-[220px]">{route.name}</span>
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <span className="font-sans text-[12px] text-stone">{fmtDistance(route.distanceKm, unit)}</span>

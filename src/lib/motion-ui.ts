@@ -70,6 +70,7 @@ if (menu && panel) {
       g.from(links(), { autoAlpha: 0, y: 4, duration: 0.2, ease: EASE, stagger: 0.03, delay: 0.05, clearProps: 'all' })
     }
     closing = false
+    delete menu.dataset.closing
     menu.open = true
     g.to(panel, { autoAlpha: 1, y: 0, scale: 1, duration: 0.22, ease: EASE, clearProps: 'all' })
   }
@@ -78,9 +79,10 @@ if (menu && panel) {
     if (!g) { menu.open = false; return }
     g.killTweensOf([panel, ...links()])
     closing = true
+    menu.dataset.closing = ''
     g.to(panel, {
-      autoAlpha: 0, y: -4, scale: 0.97, transformOrigin: 'top right', duration: 0.15, ease: 'power1.in',
-      onComplete: () => { menu.open = false; closing = false; g.set(panel, { clearProps: 'all' }) },
+      autoAlpha: 0, y: -4, scale: 0.97, transformOrigin: 'top right', duration: 0.15, ease: EASE,
+      onComplete: () => { menu.open = false; closing = false; delete menu.dataset.closing; g.set(panel, { clearProps: 'all' }) },
     })
   }
 

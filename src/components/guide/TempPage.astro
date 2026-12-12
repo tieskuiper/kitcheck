@@ -1,4 +1,5 @@
 ---
+import TempTag from "../ui/TempTag.astro";
 import Base from "../../layouts/Base.astro";
 import SiteHeader from "../SiteHeader.astro";
 import SiteFooter from "../SiteFooter.astro";
@@ -117,13 +118,11 @@ const crumbs = [
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
     byline
-    swatch={getTempBand(c).color}
-    eyebrow={`${score.label} conditions`}
     title={`${h1} <span class="text-stone">(${other})</span>`}
     lead={intro}
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling", href: "/guide/" }, { name: label }]}
@@ -138,7 +137,7 @@ const crumbs = [
         <p class="text-[13px] text-stone mt-3 px-1">
           More on:{" "}
           {relatedGuides.map((p, i) => (
-            <>{i > 0 && " · "}<a href={`/guide/${p.slug}/`} class="text-signal-ink hover:opacity-75">{p.slug === season ? `${p.label.toLowerCase()} cycling clothing` : p.label.toLowerCase()}</a></>
+            <>{i > 0 && " · "}<a href={`/guide/${p.slug}/`} class="kc-inline-link">{p.slug === season ? `${p.label.toLowerCase()} cycling clothing` : p.label.toLowerCase()}</a></>
           ))}
         </p>
       )}
@@ -149,7 +148,6 @@ const crumbs = [
   <section class="bg-chalk">
     <div class="container py-16 md:py-20">
       <SectionHead
-        eyebrow="Adjust"
         title={`When to change your kit at ${label}`}
         lead="Effort, wind, rain and how warm you run all shift the recommendation. Only the parts that change are listed."
       />
@@ -159,7 +157,7 @@ const crumbs = [
           return (
             <div class="bg-paper rounded-card p-5">
               <div class="flex items-center gap-3 mb-4">
-                <span class="flex items-center justify-center size-9 rounded-card bg-paper text-signal-ink shrink-0"><Icon size={17} /></span>
+                <span class="flex items-center justify-center text-ink shrink-0"><Icon size={20} /></span>
                 <div>
                   <h3 class="font-display text-h3 text-ink">{v.title}</h3>
                   <p class="text-xs text-stone">{v.detail}</p>
@@ -182,7 +180,7 @@ const crumbs = [
                 <p class="text-sm text-stone">No change: same kit as above.</p>
               )}
               {VARIATION_LINKS[v.key] && (
-                <a href={VARIATION_LINKS[v.key].href} class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-4 hover:opacity-75">{VARIATION_LINKS[v.key].label} <IconArrowRight size={14} /></a>
+                <a href={VARIATION_LINKS[v.key].href} class="inline-flex items-center gap-1 kc-action font-sans text-[14px] font-semibold text-ink mt-4">{VARIATION_LINKS[v.key].label} <IconArrowRight size={14} /></a>
               )}
             </div>
           );
@@ -201,11 +199,11 @@ const crumbs = [
   <!-- OTHER TEMPERATURES -->
   <section class="bg-chalk border-t border-mist">
     <div class="container py-16 md:py-20">
-      <SectionHead eyebrow="Other temperatures" title="Colder or warmer?" lead={`What changes compared with ${label}, at the same moderate pace.`} />
+      <SectionHead title="Colder or warmer?" lead={`What changes compared with ${label}, at the same moderate pace.`} />
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
         {neighbours.map((n) => (
           <a href={pathFor(n.tempC)} class="group bg-paper rounded-card p-5 hover:bg-mist/50 transition-colors">
-            <p class="kc-label">{n.dir}</p>
+            <TempTag tempC={n.tempC} label={n.dir} size="sm" />
             <h3 class="font-display text-h3 text-ink mt-1 mb-3">What to wear at {n.tempC}°C <span class="text-stone">({toF(n.tempC)}°F)</span></h3>
             <dl class="space-y-1.5 text-sm">
               {n.changes.map((ch) => (
@@ -215,7 +213,7 @@ const crumbs = [
                 </div>
               ))}
             </dl>
-            <span class="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-signal-ink mt-4 group-hover:opacity-75">Full kit list <IconArrowRight size={14} /></span>
+            <span class="inline-flex items-center gap-1 kc-action font-sans text-[14px] font-semibold text-ink mt-4">Full kit list <IconArrowRight size={14} /></span>
           </a>
         ))}
       </div>
@@ -229,7 +227,7 @@ const crumbs = [
           </a>
         ))}
       </nav>
-      <a href="/guide/cycling-temperature-chart/" class="kc-wave inline-block mt-6">Every temperature in the interactive chart</a>
+      <a href="/guide/cycling-temperature-chart/" class="kc-action inline-flex items-center gap-1 mt-6 font-sans text-[15px] font-semibold text-ink">Every temperature in the interactive chart</a>
     </div>
   </section>
 

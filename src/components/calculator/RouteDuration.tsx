@@ -49,7 +49,7 @@ export default function RouteDuration({ route, duration, speedKmh, speedSource, 
             onClick={() => setOpen(o => !o)}
             aria-expanded={open}
             aria-controls="route-speed"
-            className="shrink-0 font-sans text-[11px] font-semibold text-signal-ink cursor-pointer hover:opacity-75"
+            className="shrink-0 kc-inline-link font-sans text-[11px] font-semibold cursor-pointer"
           >
             {open ? 'Done' : 'Adjust'}
           </button>
@@ -61,7 +61,7 @@ export default function RouteDuration({ route, duration, speedKmh, speedSource, 
               <label htmlFor="route-speed-input" className="font-sans text-[11px] font-semibold text-ink">
                 Your average speed
               </label>
-              <span className="font-sans text-[13px] font-bold text-signal-ink">{fmtSpeed(speedKmh, unit)}</span>
+              <span className="font-sans text-[13px] font-semibold text-ink">{fmtSpeed(speedKmh, unit)}</span>
             </div>
             <input
               id="route-speed-input"

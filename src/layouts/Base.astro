@@ -70,7 +70,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class="overflow-x-clip">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -106,7 +106,8 @@ const jsonLd = {
     <meta name="theme-color" content="#F4F3F0" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={accentFont} as="font" type="font/woff2" crossorigin />
+    {/* The serif is only the one hero phrase on the homepage and /guide/: elsewhere it would take bandwidth from the stylesheet */}
+    {(Astro.url.pathname === "/" || Astro.url.pathname === "/guide/") && <link rel="preload" href={accentFont} as="font" type="font/woff2" crossorigin />}
     {
       alternates.length > 0 && [
         ...alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />),
@@ -118,7 +119,7 @@ const jsonLd = {
     <slot name="head" />
     <!-- Google Analytics loads only after consent: see lib/consent.ts + CookieBanner -->
   </head>
-  <body class="bg-chalk text-ink min-h-screen flex flex-col">
+  <body class="bg-chalk text-ink min-h-screen flex flex-col overflow-x-clip">
     <slot name="header" />
     <main class="flex-1">
       <slot />
@@ -126,6 +127,7 @@ const jsonLd = {
     <slot name="footer" />
     <CookieBanner />
     <!-- Open/close motion for the mobile menu and accordions (GSAP, loads when idle) -->
-    <script>import "../lib/motion-ui";</script>
+    <script>import "../lib/motion-ui";
+  import "../lib/unit-text";</script>
   </body>
 </html>

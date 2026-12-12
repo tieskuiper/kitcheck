@@ -1,0 +1,75 @@
+---
+/**
+ * Section bar for long guide pages: sticks under the site header, jumps to each section and
+ * highlights the one in view with the same sliding pill as the main nav (clip-path, no width
+ * animation). Without JS it is a plain row of anchor links. Scrolls sideways on phones.
+ */
+interface Props { items: { href: string; label: string }[] }
+const { items } = Astro.props;
+---
+
+<div class="guide-nav sticky z-30 bg-chalk/90 backdrop-blur-md border-b border-mist" data-guide-nav>
+  <div class="container">
+    <nav aria-label="On this page" class="relative flex gap-0.5 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <span class="guide-nav-pill" aria-hidden="true"></span>
+      {items.map((i) => (
+        <a href={i.href} class="guide-nav-link relative z-[1] shrink-0 inline-flex items-center min-h-[2.375rem] px-3.5 rounded-full font-sans text-[14px] font-medium text-stone hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{i.label}</a>
+      ))}
+    </nav>
+  </div>
+</div>
+
+<style>
+  .guide-nav { top: var(--kc-header-h, 64px); }
+  .guide-nav-link { transition: color .25s ease; }
+  .guide-nav-link:active { color: var(--color-ink); }
+  .guide-nav-link[aria-current="true"] { color: var(--color-chalk); }
+  .guide-nav-pill {
+    position: absolute; top: 0.5rem; bottom: 0.5rem; left: 0; width: 100%; min-width: max-content;
+    background: var(--color-ink); border-radius: 9999px; opacity: 0; pointer-events: none;
+    clip-path: inset(0 100% 0 0 round 9999px);
+    transition: clip-path .35s cubic-bezier(.3,.7,.2,1), opacity .2s ease;
+  }
+  @media (prefers-reduced-motion: reduce) { .guide-nav-pill, .guide-nav-link { transition: none; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-guide-nav]");
+  const nav = bar?.querySelector<HTMLElement>("nav");
+  const pill = bar?.querySelector<HTMLElement>(".guide-nav-pill");
+  if (bar && nav && pill) {
+    const header = document.querySelector<HTMLElement>("header");
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>("a"));
+    const targets = links.map((a) => document.querySelector<HTMLElement>(a.hash)).filter((t): t is HTMLElement => !!t);
+    const setHeader = () => document.documentElement.style.setProperty("--kc-header-h", `${header?.offsetHeight ?? 64}px`);
+    setHeader();
+    window.addEventListener("resize", setHeader);
+
+    let current: HTMLAnchorElement | null = null;
+    const activate = (a: HTMLAnchorElement | null) => {
+      if (a === current) return;
+      current?.removeAttribute("aria-current");
+      current = a;
+      if (!a) { pill.style.opacity = "0"; return; }
+      a.setAttribute("aria-current", "true");
+      const right = nav.scrollWidth - a.offsetLeft - a.offsetWidth;
+      pill.style.width = `${nav.scrollWidth}px`;
+      pill.style.clipPath = `inset(0 ${right}px 0 ${a.offsetLeft}px round 9999px)`;
+      pill.style.opacity = "1";
+      // Keep the active link in view on phones, without moving the page
+      const l = a.offsetLeft - nav.scrollLeft, r = l + a.offsetWidth;
+      if (l < 0 || r > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+    };
+
+    // The section in view is the last one whose top has passed the bars
+    const update = () => {
+      const line = (header?.offsetHeight ?? 64) + bar.offsetHeight + 24;
+      let idx = -1;
+      targets.forEach((t, i) => { if (t.getBoundingClientRect().top <= line) idx = i; });
+      activate(idx >= 0 ? links[idx] : null);
+    };
+    let ticking = false;
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, { passive: true });
+    update();
+  }
+</script>

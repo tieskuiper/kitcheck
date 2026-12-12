@@ -10,7 +10,7 @@ import SiteFooter from "../components/SiteFooter.astro";
   canonical="https://kitcheck.cc/cookies/"
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary">Use the calculator</a>
+    <a href="/" class="btn-primary hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <section class="bg-chalk">
@@ -46,7 +46,7 @@ import SiteFooter from "../components/SiteFooter.astro";
           <button type="button" data-consent-open class="btn-secondary">Change cookie settings</button>
         </div>
 
-        <h2>Storage that doesn't need consent</h2>
+        <h2>Storage that doesn’t need consent</h2>
         <p>
           These only remember choices you make yourself, stay in your browser and are never
           sent to us or anyone else.
@@ -150,7 +150,8 @@ import SiteFooter from "../components/SiteFooter.astro";
 <style>
   .prose-custom h2 {
     font-family: var(--font-sans, inherit);
-    font-weight: 700;
+    font-weight: 600;
+    text-wrap: balance;
     font-size: 1.125rem;
     color: var(--color-ink);
     margin-top: 2rem;
@@ -164,7 +165,7 @@ import SiteFooter from "../components/SiteFooter.astro";
     margin-bottom: 1rem;
   }
   .prose-custom a {
-    color: var(--color-signal-ink);
+    color: var(--color-ink);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -175,7 +176,7 @@ import SiteFooter from "../components/SiteFooter.astro";
     font-size: 0.8125rem;
     background: var(--color-chalk);
     border-radius: 4px;
-    padding: 1px 5px;
+    padding: 0 4px;
     color: var(--color-ink);
   }
   .consent-box {
@@ -186,7 +187,7 @@ import SiteFooter from "../components/SiteFooter.astro";
     gap: 12px;
     background: var(--color-paper);
     border-radius: var(--radius-card);
-    padding: 14px 16px;
+    padding: 16px;
     margin: 0.5rem 0 1.5rem;
   }
   .prose-custom .consent-status {
@@ -222,7 +223,7 @@ import SiteFooter from "../components/SiteFooter.astro";
     border-bottom: 1px solid var(--color-mist);
   }
   td {
-    padding: 10px 12px;
+    padding: 8px 12px;
     font-size: 0.8125rem;
     border-bottom: 1px solid var(--color-mist);
     color: var(--color-stone);

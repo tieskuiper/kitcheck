@@ -1,3 +1,12 @@
+/* Hallmark · checked: 2026-12-12 · genre: editorial (inferred) · signature: the kit result, illustrated per body zone
+ * surface: absolute (white paper cards on chalk, brand v2.1)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · waive 7b · paper #ffffff on chalk #F4F3F0 · the owner's v2.1 brand tokens (brand/BRAND-RULES.md) set white cards on chalk */
+/* Hallmark · waive 38ii · one serif em phrase in the homepage and guide hero h1 only · owner decision in the kitcheck v2.1 brand rulebook */
+/* Hallmark · brand over Floor, on the record: the uppercase .kc-label (54, 67) and the hero serif em (38i) are the owner's
+ * v2.1 brand rules and stay; the result-card label joins day, place and effort with a middle dot as BRAND.md §7 specifies (63);
+ * TeamBanner keeps the Raas team's own design (4, 48, 67, 75, 81); the accordions animate height because the owner asked for
+ * smooth accordions (10a, motion-ui.ts); dark-mode colours in brand.css are a declared theme block (48) */
 @import "tailwindcss";
 @import "./brand.css";
 
@@ -20,9 +29,10 @@
 }
 
 /* Buttons: pills (brand §7). Primary = signal with ink text (never white on orange), one per view.
-   Secondary (and its old -outline alias) = 1.5px ink outline, inverts on hover. */
+   Secondary (and its old -outline alias) = 1.5px ink outline, inverts on hover.
+   One size everywhere: 44px tall, 15px text, 20px sides. Don't override it per page with ! classes. */
 @utility btn-primary {
-  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-signal text-on-signal border-0 rounded-full font-sans text-[15px] font-semibold cursor-pointer hover:bg-signal-hover;
+  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 whitespace-nowrap bg-signal text-on-signal border-0 rounded-full font-sans text-[15px] font-semibold cursor-pointer hover:bg-signal-hover;
   /* Hover: a 1px lift (flat, no shadow), the arrow slides along (see Small-element motion) */
   &:hover:not(:active) { translate: 0 -1px; }
 
@@ -32,7 +42,20 @@
 }
 
 @utility btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-transparent text-ink ring-inset ring-[1.5px] ring-ink rounded-full font-sans text-[15px] font-semibold cursor-pointer;
+  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 whitespace-nowrap bg-transparent text-ink ring-inset ring-[1.5px] ring-ink rounded-full font-sans text-[15px] font-semibold cursor-pointer;
+
+  /* Hover: the ink fill rises from the bottom (brand: secondary inverts on hover) */
+  background-image: linear-gradient(var(--color-ink), var(--color-ink));
+  background-repeat: no-repeat; background-position: 50% 100%; background-size: 100% 0%;
+  @media (hover: hover) and (pointer: fine) { &:hover { background-size: 100% 100%; color: var(--color-chalk); } }
+
+  svg {
+    @apply size-4.5;
+  }
+}
+
+@utility btn-secondary-outline {
+  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 whitespace-nowrap bg-transparent text-ink ring-inset ring-[1.5px] ring-ink rounded-full font-sans text-[15px] font-semibold cursor-pointer;
 
   /* Hover: the ink fill rises from the bottom (brand: secondary inverts on hover) */
   background-image: linear-gradient(var(--color-ink), var(--color-ink));
@@ -44,40 +67,27 @@
   }
 }
 
-@utility btn-secondary-outline {
-  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-transparent text-ink ring-inset ring-[1.5px] ring-ink rounded-full font-sans text-[15px] font-semibold cursor-pointer;
-
-  /* Hover: the ink fill rises from the bottom (brand: secondary inverts on hover) */
-  background-image: linear-gradient(var(--color-ink), var(--color-ink));
-  background-repeat: no-repeat; background-position: 50% 100%; background-size: 100% 0%;
-  &:hover { background-size: 100% 100%; color: var(--color-chalk); }
-
-  svg {
-    @apply size-4;
-  }
-}
-
 /* ── Typography (brand §5): Unbounded for h1–h3 and numbers, DM Sans for the rest ── */
 /* The one serif use: a closing phrase inside a hero H1 (homepage and /guide/), as <em> */
-h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.15em; letter-spacing: -0.01em; }
+h1 em { font-family: var(--font-serif); font-style: italic; font-synthesis: none; font-weight: 400; font-size: 1.15em; letter-spacing: -0.01em; }
 
 /* Pill nav (brand.css recipe) plus sliding pills: the SiteHeader script moves them.
    Without JS the aria-current pill from brand.css shows. */
 .kc-nav { position: relative; }
-.kc-nav a { position: relative; z-index: 1; transition: color .25s ease; }
+/* One control height site-wide: 44px outside (38px item + 3px track), like buttons, the °C/°F pill and the menu button */
+.kc-nav a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 2.375rem; transition: color .25s ease; }
 .kc-nav-pill {
-  position: absolute; top: 3px; bottom: 3px; left: 0; width: 0;
-  border-radius: 9999px; opacity: 0; pointer-events: none;
-  transition: transform .35s cubic-bezier(.3,.7,.2,1), width .35s cubic-bezier(.3,.7,.2,1), opacity .2s ease;
+  position: absolute; top: 3px; bottom: 3px; left: 0; right: 0;
+  clip-path: inset(0 100% 0 0 round 9999px); opacity: 0; pointer-events: none;
+  transition: clip-path .35s cubic-bezier(.3,.7,.2,1), opacity .2s ease;
 }
-.kc-nav-pill-hover { background: var(--color-chalk); scale: .9; transition: transform .35s cubic-bezier(.3,.7,.2,1), width .35s cubic-bezier(.3,.7,.2,1), opacity .2s ease, scale .25s cubic-bezier(.3,.7,.2,1); }
-.kc-nav-pill-hover.on { opacity: 1; scale: 1; }
+.kc-nav-pill-hover { background: var(--color-chalk); }
+.kc-nav-pill-hover.on { opacity: 1; }
 .kc-nav-pill-active { background: var(--color-ink); }
 .kc-nav.js a:hover, .kc-nav.js a[aria-current="page"] { background: transparent; color: var(--color-ink); }
 .kc-nav.js a[data-on] { color: var(--color-chalk); }
 @media (prefers-reduced-motion: reduce) {
   .kc-nav-pill, .kc-nav a { transition: none; }
-  .kc-nav-pill-hover { scale: 1; }
 }
 
 /* ── °C/°F pill (brand §7, header): paper track, ink selected pill, chalk hover ── */
@@ -86,8 +96,8 @@ h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; fo
   padding: 0.1875rem; border-radius: 9999px; background: var(--color-paper);
 }
 .kc-seg > button {
-  position: relative; z-index: 1; min-width: 2.25rem; min-height: 2rem; padding: 0 0.625rem; line-height: 1;
-  border-radius: 9999px; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600;
+  position: relative; z-index: 1; min-width: 2.75rem; min-height: 2.375rem; padding: 0 0.75rem; line-height: 1;
+  border-radius: 9999px; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600;
   color: var(--color-ink); cursor: pointer; transition: color .25s ease;
 }
 .kc-seg > button[aria-pressed="true"] { color: var(--color-chalk); }
@@ -105,14 +115,37 @@ h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; fo
 .kc-seg:has(> button:nth-child(2)[aria-pressed="true"]):not(:has(> button:hover))::after { transform: translateX(calc(100% + 0.125rem)); }
 @media (prefers-reduced-motion: reduce) { .kc-seg::before, .kc-seg::after, .kc-seg > button { transition: none; } }
 
-/* ── Inline links in running text: signal-ink plus a quiet underline (not colour alone) ── */
-:where(p, li, dd, span) > a.text-signal-ink {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: color-mix(in srgb, var(--color-signal-ink) 45%, transparent);
+/* ── Text links: ink text with a bright signal underline, always visible, so a link reads as a link.
+   Signal (#FF4D00) is only 3.0:1 on chalk, too light for text, so orange is the line, never the letters. ── */
+.kc-inline-link, .prose-custom a {
+  color: var(--color-ink);
+  text-decoration: underline; text-decoration-color: var(--color-signal);
+  text-decoration-thickness: 2px; text-underline-offset: 3px;
+  transition: text-decoration-thickness .15s ease, text-underline-offset .15s ease;
 }
-:where(p, li, dd, span) > a.text-signal-ink:hover { text-decoration-color: currentColor; }
+.kc-inline-link:hover, .prose-custom a:hover { text-decoration-thickness: 3px; text-underline-offset: 2px; }
+/* Standalone links with an arrow ("Full kit at 10°C"): same signal underline, a signal arrow that slides on hover */
+.kc-action {
+  text-decoration: underline; text-decoration-color: var(--color-signal);
+  text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.kc-action > svg { color: var(--color-signal); flex-shrink: 0; transition: translate .25s cubic-bezier(.3,.7,.2,1); }
+@media (hover: hover) and (pointer: fine) { .kc-action:hover > svg, .group:hover .kc-action > svg { translate: 3px 0; } }
+/* Quiet links (footer, chart labels): ink, a signal underline on hover only; context makes them read as links */
+.kc-hover-line { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
+.kc-hover-line:hover { text-decoration-color: var(--color-signal); }
+@media (prefers-reduced-motion: reduce) { .kc-inline-link, .prose-custom a, .kc-action > svg { transition: none; } }
+
+/* ── Temperature tag (TempTag.astro): the temperature in its band colour, 6px chip radius (brand §6) ── */
+.kc-temp-tag {
+  display: inline-flex; align-items: center; min-height: 1.625rem; padding: 0 0.5rem; border-radius: var(--radius-sm);
+  font-family: var(--font-display); font-weight: 600; font-size: 0.8125rem; line-height: 1; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.kc-temp-tag-sm { min-height: 1.375rem; padding: 0 0.375rem; font-size: 0.75rem; }
+.kc-temp-tag-link { transition: box-shadow .2s ease; }
+.kc-temp-tag-link:hover { box-shadow: 0 0 0 2px var(--color-chalk), 0 0 0 4px var(--color-ink); }
+.kc-temp-tag-link:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 
 /* ── Drawn touches ── */
 /* ── Small-element motion (CSS: instant, no JS). Open/close motion is GSAP: lib/motion-ui.ts ── */
@@ -126,32 +159,42 @@ h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; fo
 :is(button, a[class*="btn-"]):not(:disabled, .w-full):active { scale: .97; transition-duration: .08s; }
 /* The arrow at the end of a button slides along on hover (buttons only use trailing icons) */
 :is(a, button)[class*="btn-"] > svg:last-child { transition: translate .25s cubic-bezier(.3,.7,.2,1); }
-:is(a, button)[class*="btn-"]:hover > svg:last-child { translate: 3px 0; }
+@media (hover: hover) and (pointer: fine) { :is(a, button)[class*="btn-"]:hover > svg:last-child { translate: 3px 0; } }
 /* Footer and other quiet links: an underline draws in from the left */
 .kc-link-draw {
-  background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat;
-  background-position: 0 100%; background-size: 0% 1px; padding-bottom: 1px;
+  background-image: linear-gradient(var(--color-signal), var(--color-signal)); background-repeat: no-repeat;
+  background-position: 0 100%; background-size: 0% 1.5px; padding-bottom: 1px;
   transition: color .2s ease, background-size .3s cubic-bezier(.3,.7,.2,1);
 }
-.kc-link-draw:hover { background-size: 100% 1px; }
+.kc-link-draw:hover { background-size: 100% 1.5px; }
 /* Mobile menu links: soft background, the label shifts a touch */
 .kc-menu-link { transition: background-color .2s ease, color .2s ease; }
 .kc-menu-link > span { display: inline-block; transition: translate .25s cubic-bezier(.3,.7,.2,1); }
-.kc-menu-link:hover > span { translate: 2px 0; }
-/* The wavy underline drifts on hover, one wave per 0.9s */
-@keyframes kc-wave-drift { to { background-position-x: 20px; } }
-.kc-wave:hover { animation: kc-wave-drift .9s linear infinite; }
+@media (hover: hover) and (pointer: fine) { .kc-menu-link:hover > span { translate: 2px 0; } }
 /* Pop-overs (city suggestions, cookie banner) ease in from where they come from */
-@keyframes kc-drop { from { opacity: 0; translate: 0 -4px; } }
+@keyframes kc-drop { from { opacity: 0; translate: 0 -4px; scale: .98; } }
 @keyframes kc-rise { from { opacity: 0; translate: 0 12px; } }
-.kc-drop { animation: kc-drop .16s cubic-bezier(.3,.7,.2,1); }
+.kc-drop { animation: kc-drop .16s cubic-bezier(.3,.7,.2,1); transform-origin: top center; }
 .kc-rise { animation: kc-rise .3s cubic-bezier(.3,.7,.2,1); }
+.kc-rise.kc-leaving { opacity: 0; translate: 0 12px; transition: opacity .18s ease-out, translate .18s cubic-bezier(.3,.7,.2,1); pointer-events: none; }
+/* Info tooltip (KitCard): scales in from its corner, near the icon; leaves faster than it comes */
+.kc-tip { transform-origin: top right; opacity: 0; visibility: hidden; scale: .97; translate: 0 -2px;
+  transition: opacity .12s ease-out, scale .12s ease-out, translate .12s ease-out, visibility 0s .12s; }
+.group:hover > .kc-tip, .group:focus-within > .kc-tip { opacity: 1; visibility: visible; scale: 1; translate: 0 0;
+  transition: opacity .16s cubic-bezier(.3,.7,.2,1), scale .16s cubic-bezier(.3,.7,.2,1), translate .16s cubic-bezier(.3,.7,.2,1), visibility 0s; }
+/* Menu button: the bars and the cross swap with a short crossfade instead of a hard cut */
+.kc-menu-icon { position: relative; display: grid; place-items: center; }
+.kc-menu-icon > svg { grid-area: 1 / 1; transition: opacity .18s ease-out, scale .18s cubic-bezier(.3,.7,.2,1), filter .18s ease-out; }
+.kc-menu-icon > .kc-x { opacity: 0; scale: .6; filter: blur(2px); }
+details[open]:not([data-closing]) > summary .kc-menu-icon > .kc-x { opacity: 1; scale: 1; filter: none; }
+details[open]:not([data-closing]) > summary .kc-menu-icon > .kc-bars { opacity: 0; scale: .6; filter: blur(2px); }
 @media (prefers-reduced-motion: reduce) {
   :is(button, summary, a[class*="btn-"]):active, :is(a, button)[class*="btn-"]:hover { scale: none; translate: none; }
   [class*="btn-"] { transition-property: color, background-color; }
   .kc-link-draw, .kc-menu-link > span { transition: none; }
   .kc-menu-link:hover > span { translate: none; }
-  .kc-wave:hover, .kc-drop, .kc-rise { animation: none; }
+  .kc-drop, .kc-rise { animation: none; }
+  .kc-rise.kc-leaving, .kc-tip, .kc-menu-icon > svg { transition: none; scale: none; translate: none; filter: none; }
   :is(a, button)[class*="btn-"]:hover > svg { translate: none; }
 }
 
@@ -181,9 +224,13 @@ input[type="range"]::-webkit-slider-thumb {
   height: 20px;
   border-radius: 50%;
   background: var(--color-signal);
-  cursor: pointer;
+  cursor: grab;
   box-shadow: 0 0 0 2px var(--color-ink);
+  transition: scale .16s cubic-bezier(.3,.7,.2,1);
 }
+input[type="range"]:active::-webkit-slider-thumb { scale: 1.15; cursor: grabbing; }
+input[type="range"]:active::-moz-range-thumb { scale: 1.15; cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { input[type="range"]::-webkit-slider-thumb { transition: none; } }
 
 input[type="range"]::-moz-range-thumb {
   width: 18px;
@@ -257,10 +304,7 @@ html {
 }
 
 /* Font, chalk background, ink text and 16px body come from brand.css (@layer base) */
-body {
-  text-wrap: pretty;
-  overflow-x: clip;
-}
+body { text-wrap: pretty; }
 /* ── Long-form text (about, how it works; privacy and cookies add their own extras) ── */
 .prose-custom h2 {
   font-family: var(--font-display);
@@ -289,15 +333,6 @@ body {
   margin-bottom: 0.25rem;
 }
 
-.prose-custom a {
-  color: var(--color-signal-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.prose-custom a:hover {
-  opacity: 0.75;
-}
 
 /* ── Optional bars in the temperature chart: stone stripes (required bars are ink) ── */
 .bar-optional {

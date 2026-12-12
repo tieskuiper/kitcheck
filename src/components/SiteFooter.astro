@@ -46,7 +46,7 @@ const columns = [
           <p class="kc-label mb-3">{col.title}</p>
           <ul class="space-y-2">
             {col.links.map((l) => (
-              <li><a href={l.href} class="kc-link-draw text-[14px] text-ink hover:text-signal-ink">{l.label}</a></li>
+              <li><a href={l.href} class="kc-link-draw text-[14px] text-ink">{l.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -54,9 +54,11 @@ const columns = [
     </div>
 
     <div class="flex flex-wrap justify-between gap-3 py-5 border-t border-mist">
-      <span class="text-small text-stone">
-        © 2026 kitcheck.cc · Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener" class="text-stone underline underline-offset-2 hover:text-ink">Open-Meteo</a> · Free to use
-      </span>
+      <p class="flex flex-wrap gap-x-5 gap-y-1 text-small text-stone">
+        <span>© 2026 kitcheck.cc</span>
+        <span>Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener" class="text-stone underline underline-offset-2 hover:text-ink whitespace-nowrap">Open-Meteo</a></span>
+        <span>Free to use</span>
+      </p>
       <div class="flex items-center gap-4">
         <a href="/sitemap/" class="text-small text-stone hover:text-ink transition-colors">Sitemap</a>
         <button type="button" data-consent-open class="text-small text-stone hover:text-ink transition-colors cursor-pointer bg-transparent border-0 p-0">Cookie settings</button>

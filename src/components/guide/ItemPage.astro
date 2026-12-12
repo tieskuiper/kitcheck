@@ -1,4 +1,5 @@
 ---
+import TempTag from "../ui/TempTag.astro";
 import Base from "../../layouts/Base.astro";
 import SiteHeader from "../SiteHeader.astro";
 import SiteFooter from "../SiteFooter.astro";
@@ -13,8 +14,7 @@ import EffortRanges from "./EffortRanges.astro";
 import { KIT_ITEM_PAGES, type KitItemPage } from "../../lib/guideContent";
 import { itemRanges, itemSentence } from "../../lib/kitRanges";
 import { TEMP_PAGES, toF, pathFor } from "../../lib/guideData";
-import { CAT_ICONS, CAT_LABELS } from "../calculator/constants";
-import { getTempBand } from "../../lib/tempBand";
+import { CAT_ICONS } from "../calculator/constants";
 import { abs, articleNode, breadcrumbNode, faqNode } from "../../lib/site";
 
 interface Props { page: KitItemPage }
@@ -61,12 +61,11 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
     byline
-    eyebrow={`Kit guide · ${CAT_LABELS[page.zone]}`}
     title={page.title}
     lead={page.intro[0]}
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling", href: "/guide/" }, { name: page.label }]}
@@ -79,7 +78,7 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
       </div>
       <p class="text-xs text-stone mt-3 px-1">
         Feels-like temperature from the forecast, {page.condition ?? "light wind, no rain"}. Always cold or warm?
-        Set your warmth tendency in the <a href="/" class="text-signal-ink hover:opacity-75">calculator</a>.
+        Set your warmth tendency in the <a href="/" class="kc-inline-link">calculator</a>.
       </p>
     </Fragment>
   </PageHero>
@@ -89,14 +88,14 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
     <div class="container py-16 md:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 lg:gap-14">
         <div>
-          <p class="kc-label text-signal-ink mb-3">Good to know</p>
+          
           <h2 class="font-display text-h2 text-ink text-balance">Practical tips</h2>
           {page.intro.slice(1).map((p) => <p class="text-stone leading-relaxed mt-4">{p}</p>)}
         </div>
         <ol class="grid grid-cols-1 sm:grid-cols-3 gap-3 self-start">
           {page.tips.map((t, i) => (
             <li class="bg-paper rounded-card p-5">
-              <span class="flex items-center justify-center size-8 rounded-full bg-ink text-chalk font-sans text-sm font-bold mb-4">{i + 1}</span>
+              <span class="flex items-center justify-center size-8 rounded-full bg-ink text-chalk font-sans text-sm font-semibold mb-4">{i + 1}</span>
               <p class="text-sm text-stone leading-relaxed">{t}</p>
             </li>
           ))}
@@ -110,18 +109,17 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
   {inRange.length > 0 && (
     <section class="bg-chalk border-t border-mist">
       <div class="container py-16 md:py-20">
-        <SectionHead eyebrow="Full kit lists" title={`Temperatures where you'll want ${page.name}`} />
+        <SectionHead title={`Temperatures where you'll want ${page.name}`} />
         <div class="flex flex-wrap gap-2.5">
           {inRange.map(({ tempC }) => {
             return (
               <a href={pathFor(tempC)} class="flex items-center gap-3 bg-paper rounded-card pl-3 pr-4 py-2.5 hover:bg-mist/50 transition-colors">
-                <span class="size-2.5 rounded-full" style={`background:${getTempBand(tempC).color}`}></span>
-                <span class="kc-num font-semibold text-ink">{tempC}°C</span>
+                <TempTag tempC={tempC} label={`${tempC}°C`} />
                 <span class="text-sm text-stone">{toF(tempC)}°F</span>
               </a>
             );
           })}
-          <a href="/guide/cycling-temperature-chart/" class="flex items-center gap-1 font-sans text-sm font-semibold text-signal-ink px-3 hover:opacity-75">Temperature chart <IconArrowRight size={15} /></a>
+          <a href="/guide/cycling-temperature-chart/" class="kc-action flex items-center gap-1 font-sans text-sm font-semibold text-ink px-3">Temperature chart <IconArrowRight size={15} /></a>
         </div>
       </div>
     </section>
@@ -129,14 +127,14 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
 
   <section class="bg-chalk border-t border-mist">
     <div class="container py-16 md:py-20">
-      <SectionHead eyebrow="More kit" title="When to wear the rest" />
+      <SectionHead title="When to wear the rest" />
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {related.map((p) => {
           const Icon = CAT_ICONS[p.zone];
           return (
             <a href={`/guide/${p.slug}/`} class="flex items-center gap-3 bg-paper rounded-card p-4 hover:bg-mist/50 transition-colors">
               <span class="flex items-center justify-center size-9 rounded-full bg-chalk text-ink shrink-0"><Icon size={16} /></span>
-              <span class="font-sans font-bold text-[14px] text-ink">{p.label}</span>
+              <span class="font-sans font-semibold text-[14px] text-ink">{p.label}</span>
             </a>
           );
         })}

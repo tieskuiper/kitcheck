@@ -68,10 +68,10 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
                 <button aria-label="What 'feels like on the bike' means" className="flex items-center cursor-pointer">
                   <IconCircleInfo size={15} className="text-stone hover:text-ink transition-colors" />
                 </button>
-                <div className="absolute top-full right-0 mt-2 w-[260px] max-w-[calc(100vw-3rem)] bg-paper text-ink rounded-card p-3 shadow-pop opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50 pointer-events-none">
+                <div className="absolute top-full right-0 mt-2 w-[260px] max-w-[calc(100vw-3rem)] bg-paper text-ink rounded-card p-3 shadow-pop kc-tip z-50 pointer-events-none">
                   <div className="kc-label mb-[6px]">Feels like on the bike</div>
                   <p className="text-[13px] leading-[1.55] m-0">
-                    The forecast's feels-like temperature, adjusted for how hard you ride, how warm you naturally run and riding into the wind. Your hands and feet don't warm up as much from effort, so their kit is chosen a bit warmer.
+                    The forecast’s feels-like temperature, adjusted for how hard you ride, how warm you naturally run and riding into the wind. Your hands and feet don’t warm up as much from effort, so their kit is chosen a bit warmer.
                   </p>
                 </div>
               </div>
@@ -133,8 +133,8 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
                 <IconRainy size={16} className="text-ink shrink-0 mt-0.5" />
                 <span className="text-ink">
                   {kitResult.rain === 'likely'
-                    ? <><strong className="font-semibold">Rain is likely</strong> — rain gear included above.</>
-                    : <><strong className="font-semibold">Chance of showers</strong> — a packable jacket is listed as optional.</>}
+                    ? <><strong className="font-semibold">Rain is likely:</strong> rain gear included above.</>
+                    : <><strong className="font-semibold">Chance of showers:</strong> a packable jacket is listed as optional.</>}
                 </span>
               </div>
             )}
@@ -147,7 +147,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
             {kitResult.heat && (
               <div data-motion="note:heat" className={NOTE}>
                 <IconSun size={16} className="text-ink shrink-0 mt-0.5" />
-                <span className="text-ink"><strong className="font-semibold">Hot ride</strong> — take an extra bottle and put on sunscreen.</span>
+                <span className="text-ink"><strong className="font-semibold">Hot ride:</strong> take an extra bottle and put on sunscreen.</span>
               </div>
             )}
           </div>

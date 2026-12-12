@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { IconPinLocation } from '@central-icons-react/round-outlined-radius-3-stroke-2'
 import { useKitCalculator } from './useKitCalculator'
 import { Card } from './ui'
@@ -6,7 +6,8 @@ import LocationSearch from './LocationSearch'
 import RiderProfile from './RiderProfile'
 import RideTiming from './RideTiming'
 import KitCard from './KitCard'
-import RouteMap from './RouteMap'
+// The route map (and Leaflet's CSS) loads only once a GPX route is shown: no render-blocking map CSS on first paint
+const RouteMap = lazy(() => import('./RouteMap'))
 import { INTENSITY_OPTIONS } from './constants'
 import { fmtTime } from './format'
 
@@ -41,7 +42,7 @@ export default function Calculator() {
             <div id="ride-inputs" className="flex flex-col gap-3.5 min-w-0 scroll-mt-24">
 
               <Card>
-                <div className="font-sans text-[14px] font-bold mb-4">Where are you riding?</div>
+                <div className="font-sans text-[14px] font-semibold mb-4">Where are you riding?</div>
                 <LocationSearch
                   query={c.cityQuery} setQuery={c.handleSearchInput}
                   suggestions={c.suggestions} onSearch={c.handleSearch}
@@ -73,7 +74,7 @@ export default function Calculator() {
             <div ref={resultRef} className={`md:sticky md:top-[88px] min-w-0 scroll-mt-20 ${hasResult ? 'order-first md:order-none' : ''}`}>
               {hasResult && (
                 <div className="md:hidden flex justify-end mb-2">
-                  <a href="#ride-inputs" className="btn-secondary-outline min-h-9! py-1! px-3.5! text-[14px]!">Edit ride</a>
+                  <a href="#ride-inputs" className="btn-secondary-outline">Edit ride</a>
                 </div>
               )}
               {c.kitResult && c.score && c.weatherLoaded ? (
@@ -94,8 +95,10 @@ export default function Calculator() {
 
           {/* Route map — full width below the grid */}
           {c.gpxRoute && c.weatherLoaded && (
-            <RouteMap route={c.gpxRoute} unit={c.unit} weather={c.weather}
-              samples={c.routeSamples} highlights={c.highlights} startHour={c.selectedHour} />
+            <Suspense fallback={<div className="h-[360px] rounded-panel bg-paper" aria-hidden="true" />}>
+              <RouteMap route={c.gpxRoute} unit={c.unit} weather={c.weather}
+                samples={c.routeSamples} highlights={c.highlights} startHour={c.selectedHour} />
+            </Suspense>
           )}
 
         </div>

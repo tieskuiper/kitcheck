@@ -4,7 +4,7 @@ import { getKitRecommendation, scoreLabel, type Intensity, type KitResult, type 
 import { BASELINE, ZONES } from '../../lib/guideBase'
 import { KIT_ROWS as ROWS, type KitRow as Row } from '../../lib/kitRows'
 import { preferredUnit, saveUnit, type Unit } from '../../lib/units'
-import { TEMP_BANDS, getTempBand } from '../../lib/tempBand'
+import { TEMP_BANDS } from '../../lib/tempBand'
 import KitCard from '../calculator/KitCard'
 import { INTENSITY_OPTIONS, CAT_LABELS, CAT_ICONS } from '../calculator/constants'
 
@@ -51,8 +51,14 @@ export default function ChartExplorer() {
   const [rain, setRain] = useState(false)
   const plotRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => { setUnit(preferredUnit()) }, [])
-  const changeUnit = (u: Unit) => { setUnit(u); saveUnit(u) }
+  useEffect(() => {
+    setUnit(preferredUnit())
+    const follow = (e: Event) => setUnit((e as CustomEvent<{ unit: Unit }>).detail.unit)
+    window.addEventListener('kitcheck:unit', follow)
+    return () => window.removeEventListener('kitcheck:unit', follow)
+  }, [])
+  // Shared with the header switch and the page text (kitcheck:unit)
+  const changeUnit = (u: Unit) => { saveUnit(u); window.dispatchEvent(new CustomEvent('kitcheck:unit', { detail: { unit: u } })) }
 
   const input: Omit<RiderInput, 'apparentTemp'> = {
     ...BASELINE, intensity,
@@ -106,10 +112,7 @@ export default function ChartExplorer() {
           <div className="flex items-start justify-between gap-4 mb-5">
             <div>
               <p className="kc-label text-stone mb-1">Feels like</p>
-              <p className="flex items-center gap-3">
-                <span className="kc-num-xl text-ink">{fmt(tempC, unit)}</span>
-                <span className="inline-block w-2 h-10 rounded-[3px]" style={{ background: getTempBand(tempC).color }} aria-hidden="true" />
-              </p>
+              <p className="kc-num-xl text-ink">{fmt(tempC, unit)}</p>
               <p className="text-sm text-stone mt-1.5 tabular-nums">{unit === 'F' ? `${Math.round(tempC)}°C` : `${toF(tempC)}°F`}</p>
             </div>
             <div className="kc-seg bg-chalk!" role="group" aria-label="Temperature unit">
@@ -194,7 +197,7 @@ export default function ChartExplorer() {
                 {zoneRows.map(r => (
                   <div key={r.label} className="grid grid-cols-[96px_1fr] sm:grid-cols-[180px_1fr] gap-3 items-center py-[5px]">
                     {r.href
-                      ? <a href={r.href} className="text-[11px] sm:text-[13px] text-ink hover:text-signal-ink transition-colors leading-tight">{r.label}</a>
+                      ? <a href={r.href} className="text-[11px] sm:text-[13px] text-ink kc-hover-line leading-tight">{r.label}</a>
                       : <span className="text-[11px] sm:text-[13px] text-ink leading-tight">{r.label}</span>}
                     <div className="relative h-3.5 rounded-full bg-chalk cursor-pointer"
                       ref={zone === 'head' ? plotRef : undefined}
@@ -202,7 +205,7 @@ export default function ChartExplorer() {
                       onPointerMove={e => { if (e.buttons === 1) pickFromPointer(e.clientX) }}>
                       {r.segments.map((s, i) => (
                         <span key={i} title={`${r.label}: ${s.status} from ${fmt(s.from, unit)} to ${fmt(s.to, unit)}`}
-                          className={`absolute inset-y-0 rounded-full transition-all duration-300 ${s.status === 'required' ? 'bg-ink' : 'bar-optional'}`}
+                          className={`absolute inset-y-0 rounded-full transition-colors duration-300 ${s.status === 'required' ? 'bg-ink' : 'bar-optional'}`}
                           style={{ left: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%` }} />
                       ))}
                       <span aria-hidden="true" className="absolute -inset-y-1.5 w-[3px] -translate-x-1/2 bg-signal rounded-full pointer-events-none"

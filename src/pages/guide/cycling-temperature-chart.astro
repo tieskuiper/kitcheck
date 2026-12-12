@@ -69,12 +69,11 @@ const crumbs = [
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline min-h-8! py-1! px-4! text-[13px]! max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
     byline
-    eyebrow="Interactive chart"
     title="Cycling clothing temperature chart"
     lead="Slide to any temperature and see what to wear, from deep winter to a hot summer day. Change the effort, add wind or rain, and watch the kit change."
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling", href: "/guide/" }, { name: "Temperature chart" }]}
@@ -82,7 +81,7 @@ const crumbs = [
 
   <section class="bg-chalk">
     <div class="container py-12 md:py-16">
-      <ChartExplorer client:load />
+      <ChartExplorer client:idle />
     </div>
   </section>
 
@@ -90,20 +89,19 @@ const crumbs = [
   <section class="bg-chalk border-t border-mist">
     <div class="container py-16 md:py-20">
       <SectionHead
-        eyebrow="Reference"
         title="The full chart as a table"
         lead="Every temperature in one table, at a moderate pace, in light wind and without rain. Optional items in grey."
       />
       <details class="group" data-accordion>
-        <summary class="list-none [&::-webkit-details-marker]:hidden inline-flex items-center gap-2 font-sans text-sm font-semibold text-signal-ink cursor-pointer mb-5">
+        <summary class="list-none [&::-webkit-details-marker]:hidden kc-action inline-flex items-center gap-2 font-sans text-sm font-semibold text-ink cursor-pointer mb-5">
           <span class="group-open:hidden">Show the table</span><span class="hidden group-open:inline">Hide the table</span>
         </summary>
         <div class="kc-seg mb-4" role="group" aria-label="Table unit">
           <button type="button" data-chart-unit="C" aria-pressed="true">°C</button>
           <button type="button" data-chart-unit="F" aria-pressed="false">°F</button>
         </div>
-        <div data-chart="C"><KitTable rows={cRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
-        <div data-chart="F" hidden><KitTable rows={fRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
+        <div data-chart="C" data-unit-skip><KitTable rows={cRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
+        <div data-chart="F" hidden data-unit-skip><KitTable rows={fRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
       </details>
     </div>
   </section>
@@ -118,14 +116,19 @@ const crumbs = [
   <SiteFooter slot="footer" />
 
   <script>
-    import { preferredUnit } from "../../lib/units";
+    import { preferredUnit, saveUnit } from "../../lib/units";
     // Both tables are in the HTML (for search engines); the toggle only shows one
     const buttons = document.querySelectorAll<HTMLButtonElement>("[data-chart-unit]");
     const show = (unit: string) => {
       document.querySelectorAll<HTMLElement>("[data-chart]").forEach((el) => (el.hidden = el.dataset.chart !== unit));
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.chartUnit === unit)));
     };
-    buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.chartUnit!)));
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      const unit = b.dataset.chartUnit as "C" | "F";
+      saveUnit(unit);
+      window.dispatchEvent(new CustomEvent("kitcheck:unit", { detail: { unit } }));
+    }));
+    window.addEventListener("kitcheck:unit", (e) => show((e as CustomEvent<{ unit: string }>).detail.unit));
     show(preferredUnit());
   </script>
 </Base>

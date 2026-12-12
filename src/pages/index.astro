@@ -1,4 +1,5 @@
 ---
+import TempTag from "../components/ui/TempTag.astro";
 import Base from "../layouts/Base.astro";
 import Calculator from "../components/calculator/Calculator";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -6,7 +7,6 @@ import SiteFooter from "../components/SiteFooter.astro";
 import TeamBanner from "../components/TeamBanner.astro";
 import { IconArrowRight } from "@central-icons-react/round-outlined-radius-3-stroke-2";
 import { toF, pathFor, kitAt, kitSentence } from "../lib/guideData";
-import { getTempBand } from "../lib/tempBand";
 import FaqList from "../components/guide/FaqList.astro";
 import { faqNode } from "../lib/site";
 
@@ -47,26 +47,20 @@ const faq = [
   schema={[faqNode(faq)]}
 >
   <!-- HEADER -->
-  <SiteHeader slot="header">
-    <div class="kc-seg" role="group" aria-label="Temperature unit">
-      <button id="unit-c" type="button" aria-pressed="true">°C</button>
-      <button id="unit-f" type="button" aria-pressed="false">°F</button>
-    </div>
-  </SiteHeader>
+  <SiteHeader slot="header" />
 
   <!-- INTRO -->
   <section class="bg-chalk">
     <div class="container">
       <!-- Hero recipe (brand §5): label → hero H1 with one serif closing phrase → lead -->
       <div class="max-w-3xl mx-auto text-center pt-10 md:pt-20 pb-8 md:pb-12">
-        <p class="kc-label text-signal-ink mb-4">Free kit calculator for cyclists</p>
         <h1 class="kc-hero text-ink text-balance mb-5">What to wear cycling, sorted <em>before you ride.</em></h1>
         <p class="text-lead text-stone max-w-md mx-auto">
           Search your city, set your effort level and get a full kit list in seconds.
           Free, no app, no account.
         </p>
         <p class="text-[13px] text-stone mt-4">
-          Made by a road cyclist in the Netherlands, for road cyclists everywhere. <a href="/about/" class="text-signal-ink">About kitcheck.cc</a>
+          Made by a road cyclist in the Netherlands, for road cyclists everywhere. <a href="/about/" class="kc-inline-link">About kitcheck.cc</a>
         </p>
       </div>
     </div>
@@ -74,7 +68,7 @@ const faq = [
 
   <!-- CALCULATOR -->
   <section class="bg-chalk">
-    <Calculator client:load />
+    <Calculator client:idle />
   </section>
 
   <!-- TEAM -->
@@ -93,7 +87,7 @@ const faq = [
             exactly one temperature, which is what the calculator above is for.
           </p>
           <div class="flex flex-wrap items-center gap-5">
-            <a href="/guide/" class="kc-wave">Read the full guide</a>
+            <a href="/guide/" class="kc-action inline-flex items-center gap-1 font-sans text-[15px] font-semibold text-ink">Read the full guide</a>
             <a href="/guide/cycling-temperature-chart/" class="btn-secondary-outline">Temperature chart <IconArrowRight size={16} /></a>
           </div>
         </div>
@@ -101,10 +95,9 @@ const faq = [
           {QUICK_TEMPS.map((c) => (
             <div class="grid grid-cols-[84px_1fr] sm:grid-cols-[110px_1fr] gap-3 px-4 sm:px-5 py-3.5">
               <dt class="flex items-start gap-2">
-                <span class="mt-2 size-2 rounded-full shrink-0" style={`background:${getTempBand(c).color}`} aria-hidden="true"></span>
                 <span>
-                  <a href={pathFor(c)} aria-label={`What to wear cycling at ${c}°C`} class="kc-num font-semibold text-ink hover:text-signal-ink transition-colors">{c}°C</a>
-                  <span class="block text-xs text-stone">{toF(c)}°F</span>
+                  <TempTag tempC={c} label={`${c}°C`} href={pathFor(c)} ariaLabel={`What to wear cycling at ${c}°C`} />
+                  <span class="block text-xs text-stone mt-1 pl-0.5">{toF(c)}°F</span>
                 </span>
               </dt>
               <dd class="text-sm text-stone leading-relaxed">{kitSentence(kitAt(c))}</dd>
@@ -120,27 +113,4 @@ const faq = [
   <!-- FOOTER -->
   <SiteFooter slot="footer" />
 
-  <script>
-    import { preferredUnit } from "../lib/units";
-    const btnC = document.getElementById("unit-c") as HTMLButtonElement;
-    const btnF = document.getElementById("unit-f") as HTMLButtonElement;
-
-    function paint(unit: "C" | "F") {
-      btnC.setAttribute("aria-pressed", String(unit === "C"));
-      btnF.setAttribute("aria-pressed", String(unit === "F"));
-    }
-
-    function setUnit(unit: "C" | "F") {
-      paint(unit);
-      window.dispatchEvent(
-        new CustomEvent("kitcheck:unit", { detail: { unit } }),
-      );
-    }
-
-    // Same starting unit as the calculator: saved choice, else °F only in a US timezone
-    paint(preferredUnit());
-
-    btnC.addEventListener("click", () => setUnit("C"));
-    btnF.addEventListener("click", () => setUnit("F"));
-  </script>
 </Base>
