@@ -4,7 +4,7 @@ import type { Intensity } from '../../lib/kitLogic'
 
 // ── Condition colours: the brand's temperature bands (data only, brand §4) ──
 export const TIER_ACCENT: Record<string, string> = {
-  'Extreme cold': 'var(--color-temp-freeze)',
+  'Extreme cold': 'var(--color-temp-freezing)',
   'Cold': 'var(--color-temp-cold)',
   'Cool': 'var(--color-temp-cool)',
   'Comfortable': 'var(--color-temp-mild)',

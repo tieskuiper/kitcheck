@@ -2,7 +2,7 @@ import { toF, type Unit } from './format'
 
 // Brand §4: six flat temperature bands (data colours only), current band outlined in ink.
 const BANDS = [
-  { to: -2, color: 'var(--color-temp-freeze)' },
+  { to: -2, color: 'var(--color-temp-freezing)' },
   { to: 4, color: 'var(--color-temp-cold)' },
   { to: 9, color: 'var(--color-temp-cool)' },
   { to: 14, color: 'var(--color-temp-mild)' },

@@ -191,7 +191,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
     .step-num {
       display: flex; align-items: center; justify-content: center;
       width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
-      background: rgb(255 81 48 / 0.1); color: var(--color-signal);
+      background: color-mix(in srgb, var(--color-signal) 10%, transparent); color: var(--color-signal-ink);
     }
     .step-eyebrow { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-signal); }
     .step-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.25rem; color: var(--color-ink); margin: 0.25rem 0 0.5rem; }

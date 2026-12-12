@@ -1,9 +1,9 @@
 /* ==========================================================================
-   KitCheck brand — Tailwind CSS v4 theme + base styles
-   Import once in your global stylesheet, after `@import "tailwindcss";`
+   KitCheck brand v2.1 — Tailwind CSS v4 theme + base styles
+   Import once, after `@import "tailwindcss";`
      @import "tailwindcss";
      @import "./brand.css";
-   Fonts are self-hosted via Fontsource (see BRAND.md → Fonts).
+   Fonts are self-hosted via Fontsource (see BRAND.md → Type).
    ========================================================================== */
 
 @theme {
@@ -13,51 +13,51 @@
   --color-mist: #e4e3df;       /* hairlines, tracks, dividers */
   --color-ink: #111111;        /* text, icons */
   --color-stone: #6b6a66;      /* secondary text (4.9:1 on chalk) */
-  --color-signal: #ff5130;     /* the cap orange: primary button, emblem, accents */
-  --color-on-signal: #111111;  /* text on signal — never white */
-  --color-signal-ink: #c23516; /* orange as text (links, eyebrows) — 5:1 */
-  --color-cream: #f6efe2;      /* only on the cap artwork, not a UI surface */
+  --color-signal: #ff4d00;     /* brand orange: primary button, emblem, active states */
+  --color-signal-hover: #ff6a26;
+  --color-on-signal: #111111;  /* text on signal (5.7:1) — never white */
+  --color-signal-ink: #b93800; /* orange as text: links, eyebrows (5.2:1 on chalk) */
+  --color-cream: #f6efe2;      /* only inside the cap artwork */
 
-  /* temperature scale — data only */
-  --color-temp-freeze: #2e4bc6; /* < -2°C, white text */
-  --color-temp-cold: #5a8fe8;   /* -2..4 */
-  --color-temp-cool: #9cc3ee;   /* 4..9 */
-  --color-temp-mild: #e9e1c7;   /* 9..14 */
-  --color-temp-warm: #ffb13b;   /* 14..20 */
-  --color-temp-hot: #ff5130;    /* 20+ */
+  /* Temperature scale — data only. One band per guide page (−5 … 25 °C). */
+  --color-temp-freezing: #3f3ab8; /* ≤ −3 °C  · white text */
+  --color-temp-cold: #2d7deb;     /* −2…2 °C  · ink text */
+  --color-temp-chilly: #45bde6;   /* 3…7 °C   · ink text */
+  --color-temp-cool: #4fc08d;     /* 8…12 °C  · ink text */
+  --color-temp-mild: #f2cf30;     /* 13…17 °C · ink text */
+  --color-temp-warm: #ff9a1a;     /* 18…22 °C · ink text */
+  --color-temp-hot: #d42f25;      /* ≥ 23 °C  · white text */
 
-  /* ---------- Type ---------- */
-  --font-display: "Unbounded Variable", "Unbounded", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* ---------- Type: three families, fixed roles ---------- */
+  --font-display: "Unbounded Variable", "Unbounded", ui-sans-serif, system-ui, sans-serif; /* headings + numbers */
+  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;        /* everything else */
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;                               /* hero accent only */
 
-  /* type scale (font-size / line-height / tracking / weight) */
-  --text-temp: 6rem;      --text-temp--line-height: 5.5rem;   --text-temp--letter-spacing: -0.04em;  --text-temp--font-weight: 700;
-  --text-display: 4rem;   --text-display--line-height: 4rem;  --text-display--letter-spacing: -0.035em; --text-display--font-weight: 700;
-  --text-h1: 2.5rem;      --text-h1--line-height: 2.75rem;    --text-h1--letter-spacing: -0.03em;    --text-h1--font-weight: 700;
-  --text-h2: 1.75rem;     --text-h2--line-height: 2.125rem;   --text-h2--letter-spacing: -0.02em;    --text-h2--font-weight: 600;
-  --text-h3: 1.25rem;     --text-h3--line-height: 1.625rem;   --text-h3--letter-spacing: -0.015em;   --text-h3--font-weight: 600;
-  --text-label: 0.6875rem; --text-label--line-height: 1rem;   --text-label--letter-spacing: 0.1em;   --text-label--font-weight: 600;
-  --text-accent-xl: 5rem; --text-accent-xl--line-height: 4.375rem; --text-accent-xl--letter-spacing: -0.01em;
-  --text-accent: 2rem;    --text-accent--line-height: 2.25rem;
-  --text-kicker: 1.5rem;  --text-kicker--line-height: 1.75rem;
-  --text-lead: 1.1875rem; --text-lead--line-height: 1.75rem;
-  --text-body: 1.0625rem; --text-body--line-height: 1.625rem;
-  --text-small: 0.875rem; --text-small--line-height: 1.25rem;
+  /* Scale — desktop values; mobile overrides below */
+  --text-hero: 2.75rem;    --text-hero--line-height: 3rem;       --text-hero--letter-spacing: -0.03em;  --text-hero--font-weight: 600;   /* 44/48 */
+  --text-h1: 2rem;         --text-h1--line-height: 2.375rem;     --text-h1--letter-spacing: -0.025em;   --text-h1--font-weight: 600;     /* 32/38 */
+  --text-h2: 1.5rem;       --text-h2--line-height: 1.875rem;     --text-h2--letter-spacing: -0.02em;    --text-h2--font-weight: 600;     /* 24/30 */
+  --text-h3: 1.125rem;     --text-h3--line-height: 1.5rem;       --text-h3--letter-spacing: -0.01em;    --text-h3--font-weight: 600;     /* 18/24 */
+  --text-num-xl: 3.5rem;   --text-num-xl--line-height: 3.5rem;   --text-num-xl--letter-spacing: -0.035em; --text-num-xl--font-weight: 700; /* 56 */
+  --text-num: 1.25rem;     --text-num--line-height: 1.5rem;      --text-num--letter-spacing: -0.01em;   --text-num--font-weight: 600;    /* 20 */
+  --text-lead: 1.125rem;   --text-lead--line-height: 1.75rem;    /* 18/28 */
+  --text-body: 1rem;       --text-body--line-height: 1.5rem;     /* 16/24 */
+  --text-small: 0.875rem;  --text-small--line-height: 1.25rem;   /* 14/20 */
+  --text-label: 0.75rem;   --text-label--line-height: 1rem;      --text-label--letter-spacing: 0.06em; --text-label--font-weight: 600; /* 12/16 caps */
 
   /* ---------- Shape ---------- */
-  --radius-sm: 8px;    /* small chips, temp bands */
-  --radius-card: 16px; /* inputs, cards */
-  --radius-panel: 24px;/* big panels, result card, sheets */
-  /* buttons/nav/toggles use rounded-full */
+  --radius-sm: 6px;     /* chips, temperature bands, checkboxes */
+  --radius-card: 12px;  /* inputs, cards */
+  --radius-panel: 16px; /* large panels, result card, sheets */
+  /* buttons, nav, toggles: rounded-full */
 
-  --shadow-pop: 0 1px 0 rgb(17 17 17 / 0.05), 0 14px 36px -14px rgb(17 17 17 / 0.28);
+  --shadow-pop: 0 1px 0 rgb(17 17 17 / 0.05), 0 12px 28px -12px rgb(17 17 17 / 0.25);
 
   /* ---------- Layout ---------- */
-  --container-site: 75rem; /* 1200px */
+  --container-site: 72rem; /* 1152px */
 }
 
-/* ---------- Dark theme (optional): add class="dark" on <html> ---------- */
+/* Optional dark theme: class="dark" on <html> */
 @custom-variant dark (&:where(.dark, .dark *));
 .dark {
   --color-chalk: #121211;
@@ -65,84 +65,87 @@
   --color-mist: #2a2a27;
   --color-ink: #f4f3f0;
   --color-stone: #a6a49c;
-  --color-signal-ink: #ff6a4a;
+  --color-signal-ink: #ff7a40;
 }
 
-/* ---------- Base ---------- */
 @layer base {
   html {
     background: var(--color-chalk);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 100%;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
   body { font-size: var(--text-body); line-height: var(--text-body--line-height); }
-  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  /* Headings: Unbounded 600, sentence case as written. No forced lower/upper case. */
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
+  h4, h5, h6 { font-family: var(--font-sans); font-weight: 600; }
   :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
   ::selection { background: var(--color-signal); color: var(--color-on-signal); }
-}
-
-/* ---------- Brand components ---------- */
-@layer components {
-  /* Headline recipe: kicker (serif) → display (Unbounded, lowercase) → accent (serif italic) */
-  .kc-kicker   { font-family: var(--font-serif); font-size: var(--text-kicker); line-height: var(--text-kicker--line-height); }
-  .kc-display  { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing); font-weight: 700; text-transform: lowercase; }
-  .kc-accent   { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: var(--text-accent-xl); line-height: var(--text-accent-xl--line-height); letter-spacing: var(--text-accent-xl--letter-spacing); }
-  .kc-label    { font-family: var(--font-display); font-size: var(--text-label); line-height: var(--text-label--line-height); letter-spacing: var(--text-label--letter-spacing); font-weight: 600; text-transform: uppercase; }
-  .kc-num      { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
 
   @media (max-width: 640px) {
-    .kc-display { font-size: 2.5rem; line-height: 2.625rem; }
-    .kc-accent  { font-size: 3.25rem; line-height: 3rem; }
+    :root {
+      --text-hero: 2rem;     --text-hero--line-height: 2.375rem;  /* 32/38 */
+      --text-h1: 1.625rem;   --text-h1--line-height: 2rem;        /* 26/32 */
+      --text-h2: 1.25rem;    --text-h2--line-height: 1.625rem;    /* 20/26 */
+      --text-h3: 1.0625rem;  --text-h3--line-height: 1.375rem;    /* 17/22 */
+      --text-num-xl: 2.75rem; --text-num-xl--line-height: 2.75rem; /* 44 */
+      --text-lead: 1.0625rem; --text-lead--line-height: 1.625rem; /* 17/26 */
+    }
   }
+}
 
-  /* Buttons */
+@layer components {
+  /* Type roles — use these, not ad-hoc font mixes */
+  .kc-hero   { font-family: var(--font-display); font-size: var(--text-hero); line-height: var(--text-hero--line-height); letter-spacing: var(--text-hero--letter-spacing); font-weight: 600; }
+  /* The ONLY serif use: one closing phrase inside the page's hero H1. Sized up 15% to match Unbounded's x-height. */
+  .kc-hero em, .kc-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.15em; letter-spacing: -0.01em; }
+  .kc-label  { font-family: var(--font-sans); font-size: var(--text-label); line-height: var(--text-label--line-height); letter-spacing: var(--text-label--letter-spacing); font-weight: 600; text-transform: uppercase; color: var(--color-stone); }
+  .kc-num    { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+  .kc-num-xl { font-family: var(--font-display); font-size: var(--text-num-xl); line-height: var(--text-num-xl--line-height); letter-spacing: var(--text-num-xl--letter-spacing); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kc-unit   { font-family: var(--font-sans); font-weight: 500; font-size: 0.45em; letter-spacing: 0; color: var(--color-stone); margin-left: 0.15em; }
+
+  /* Buttons — DM Sans, never Unbounded */
   .kc-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
-    min-height: 3rem; padding: 0 1.5rem; border-radius: 9999px;
-    font-family: var(--font-sans); font-weight: 600; font-size: 1rem;
-    transition: transform .15s ease, background-color .15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0 1.25rem; border-radius: 9999px;
+    font-family: var(--font-sans); font-weight: 600; font-size: 0.9375rem;
+    transition: background-color .15s ease, color .15s ease;
   }
   .kc-btn-primary   { background: var(--color-signal); color: var(--color-on-signal); }
-  .kc-btn-primary:hover { background: #ff6a4a; }
-  .kc-btn-primary:active { transform: translateY(1px); }
-  .kc-btn-secondary { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
+  .kc-btn-primary:hover { background: var(--color-signal-hover); }
+  .kc-btn-secondary { box-shadow: inset 0 0 0 1.5px var(--color-ink); color: var(--color-ink); }
   .kc-btn-secondary:hover { background: var(--color-ink); color: var(--color-chalk); }
+  .kc-btn-sm { min-height: 2.25rem; padding: 0 0.875rem; font-size: 0.875rem; }
 
-  /* Pill nav */
-  .kc-nav { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 9999px; background: var(--color-paper); }
-  .kc-nav a {
-    font-family: var(--font-display); font-size: 0.6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
-    padding: .55rem .9rem; border-radius: 9999px; color: var(--color-ink);
-  }
+  /* Pill nav — DM Sans 500, sentence case */
+  .kc-nav { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9999px; background: var(--color-paper); }
+  .kc-nav a { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; padding: 0.4rem 0.875rem; border-radius: 9999px; color: var(--color-ink); text-decoration: none; }
+  .kc-nav a:hover { background: var(--color-chalk); }
   .kc-nav a[aria-current="page"] { background: var(--color-ink); color: var(--color-chalk); }
 
-  /* Card */
   .kc-card  { background: var(--color-paper); border-radius: var(--radius-card); }
   .kc-panel { background: var(--color-paper); border-radius: var(--radius-panel); }
 
-  /* Hand-drawn wavy underline for the ONE main text link in a view */
+  /* The single drawn element: wavy underline for the one main text link of a view */
   .kc-wave {
-    font-family: var(--font-serif); font-style: italic;
-    padding-bottom: .5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M0 6.5 Q8 1 16 6 T32 6' fill='none' stroke='%23ff5130' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: repeat-x; background-position: 0 100%; background-size: 24px 9px;
-    color: var(--color-ink); text-decoration: none;
+    font-weight: 600; color: var(--color-ink); text-decoration: none; padding-bottom: 0.4rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M0 6.5 Q8 1 16 6 T32 6' fill='none' stroke='%23ff4d00' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x; background-position: 0 100%; background-size: 20px 8px;
   }
 
   /* Round checkbox for the kit list */
   .kc-check {
-    appearance: none; width: 1.375rem; height: 1.375rem; border-radius: 9999px;
-    border: 1.5px solid var(--color-ink); display: inline-grid; place-content: center; flex: none; cursor: pointer;
+    appearance: none; width: 1.25rem; height: 1.25rem; border-radius: 9999px; flex: none; cursor: pointer;
+    box-shadow: inset 0 0 0 1.5px var(--color-ink); display: inline-grid; place-content: center;
   }
-  .kc-check:checked { background: var(--color-signal); border-color: var(--color-signal); }
+  .kc-check:checked { background: var(--color-signal); box-shadow: none; }
   .kc-check:checked::after {
-    content: ""; width: .7rem; height: .7rem;
+    content: ""; width: 0.65rem; height: 0.65rem;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;
   }
 
-  /* Section opener */
-  .kc-rule { border-top: 2px solid var(--color-ink); padding-top: .75rem; }
+  /* Temperature scale */
+  .kc-scale { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .kc-scale > * { height: 0.5rem; border-radius: var(--radius-sm); }
+  .kc-scale > [aria-current] { outline: 2px solid var(--color-ink); outline-offset: 1px; }
 }

@@ -82,7 +82,7 @@ export default function LocationSearch({
         </div>
         {/* Search */}
         <button type="button" onClick={onSearch} disabled={loading || !query.trim()} aria-label="Search location"
-          className="shrink-0 flex items-center justify-center size-12 bg-signal text-on-signal border-none rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors hover:bg-[#ff6a4a]">
+          className="shrink-0 flex items-center justify-center size-12 bg-signal text-on-signal border-none rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors hover:bg-signal-hover">
           {loading ? (
             <IconLoadingCircle size={18} className="text-ink animate-spin-slow" />
           ) : (

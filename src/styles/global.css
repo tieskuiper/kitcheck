@@ -1,20 +1,9 @@
 @import "tailwindcss";
 @import "./brand.css";
 
-/* Brand tokens (colour, type, radius, shadow) live in brand.css, straight from brand/BRAND.md.
-   The type scale below overrides it: one step smaller and lighter than the brand kit
-   (owner feedback, Dec 2026: the kit's 64px/700 Unbounded read too bulky). */
+/* Brand tokens (colour, type, radius, shadow) live in brand.css: a straight copy of
+   brand/css/brand.css (v2.1). Don't edit it; project-only tokens go here. */
 @theme {
-  --text-temp: 4.5rem;      --text-temp--line-height: 4.25rem;
-  --text-display: 3rem;     --text-display--line-height: 3.125rem;  --text-display--font-weight: 600;
-  --text-accent-xl: 3.5rem; --text-accent-xl--line-height: 3.25rem;
-  --text-h1: 2.125rem;      --text-h1--line-height: 2.5rem;         --text-h1--font-weight: 600;
-  --text-h2: 1.375rem;      --text-h2--line-height: 1.75rem;        --text-h2--font-weight: 600;
-  --text-h3: 1.0625rem;     --text-h3--line-height: 1.5rem;         --text-h3--font-weight: 600;
-  --text-kicker: 1.25rem;   --text-kicker--line-height: 1.5rem;
-  --text-lead: 1.125rem;    --text-lead--line-height: 1.75rem;
-  --text-body: 1rem;        --text-body--line-height: 1.625rem;
-
   /* ── Raas Racing Team (their design spec) — used by TeamBanner.astro only ── */
   --color-team-night: #010D14;   /* base */
   --color-team-forest: #052117;  /* second-biggest area */
@@ -25,14 +14,14 @@
   --color-team-mint: #8FD6C4;   /* light print colour from the jersey */
 }
 
-/* ── Container: 1200px, 16px side padding on mobile, 24px gutters from md ── */
+/* ── Container: 1152px, 16px side padding on mobile, 24px gutters from md ── */
 @utility container {
   @apply max-w-site mx-auto px-4 md:px-6;
 }
 
 /* Buttons: pills (brand §7). Primary = signal with ink text (never white on orange). */
 @utility btn-primary {
-  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-signal text-on-signal border-0 rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-colors hover:bg-[#ff6a4a];
+  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-signal text-on-signal border-0 rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-colors hover:bg-signal-hover;
 
   svg {
     @apply size-4.5;
@@ -239,7 +228,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Font, chalk background, ink text and 17px body come from brand.css (@layer base) */
+/* Font, chalk background, ink text and 16px body come from brand.css (@layer base) */
 body {
   text-wrap: pretty;
   overflow-x: clip;
@@ -282,6 +271,6 @@ body {
 
 /* ── Optional bars in the temperature chart: light coral stripes ── */
 .bar-optional {
-  background: repeating-linear-gradient(-45deg, rgb(255 81 48 / 0.35) 0 3px, rgb(255 81 48 / 0.15) 3px 6px);
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-signal) 35%, transparent) 0 3px, color-mix(in srgb, var(--color-signal) 15%, transparent) 3px 6px);
 }
 
