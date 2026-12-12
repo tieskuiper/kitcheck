@@ -182,21 +182,20 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       gap: 1rem 1.25rem;
-      background: #fff;
-      border: 1px solid var(--color-mist);
-      border-radius: 1rem;
+      background: var(--color-paper);
+      border-radius: var(--radius-panel);
       padding: 1.5rem;
     }
     @media (min-width: 640px) { .step { padding: 2rem; gap: 1rem 1.75rem; } }
     .step-num {
       display: flex; align-items: center; justify-content: center;
-      width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
+      width: 2.75rem; height: 2.75rem; border-radius: var(--radius-card);
       background: color-mix(in srgb, var(--color-signal) 10%, transparent); color: var(--color-signal-ink);
     }
     .step-eyebrow { font-family: var(--font-sans); font-size: var(--text-label); line-height: var(--text-label--line-height); font-weight: 600; letter-spacing: var(--text-label--letter-spacing); text-transform: uppercase; color: var(--color-signal-ink); }
     .step-title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-h3); line-height: var(--text-h3--line-height); letter-spacing: var(--text-h3--letter-spacing); color: var(--color-ink); margin: 0.25rem 0 0.5rem; }
     .step-text { font-size: 0.9375rem; line-height: 1.75; color: var(--color-stone); margin-top: 0.5rem; }
-    .fact { display: flex; flex-direction: column; gap: 0.25rem; background: var(--color-chalk); border: 1px solid var(--color-mist); border-radius: 0.75rem; padding: 0.875rem 1rem; }
+    .fact { display: flex; flex-direction: column; gap: 0.25rem; background: var(--color-chalk); border-radius: var(--radius-card); padding: 0.875rem 1rem; }
     .fact-value { font-family: var(--font-display); font-weight: 600; font-size: var(--text-num); font-variant-numeric: tabular-nums; color: var(--color-ink); }
     .fact-text { font-size: 0.8125rem; line-height: 1.5; color: var(--color-stone); }
   </style>

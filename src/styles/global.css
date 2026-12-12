@@ -19,7 +19,8 @@
   @apply max-w-site mx-auto px-4 md:px-6;
 }
 
-/* Buttons: pills (brand §7). Primary = signal with ink text (never white on orange). */
+/* Buttons: pills (brand §7). Primary = signal with ink text (never white on orange), one per view.
+   Secondary (and its old -outline alias) = 1.5px ink outline, inverts on hover. */
 @utility btn-primary {
   @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-signal text-on-signal border-0 rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-colors hover:bg-signal-hover;
 
@@ -28,16 +29,8 @@
   }
 }
 
-@utility btn-primary-outline {
-  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-transparent text-ink ring-inset ring-[1.5px] ring-signal rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-colors hover:bg-signal/10;
-
-  svg {
-    @apply size-4.5;
-  }
-}
-
 @utility btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-ink text-chalk border-0 rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-opacity hover:opacity-85;
+  @apply inline-flex items-center justify-center gap-2 w-fit min-h-11 py-2 px-5 bg-transparent text-ink ring-inset ring-[1.5px] ring-ink rounded-full font-sans text-[15px] font-semibold cursor-pointer transition-colors hover:bg-ink hover:text-chalk;
 
   svg {
     @apply size-4.5;
@@ -73,10 +66,10 @@ h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; fo
   .kc-nav-pill, .kc-nav a { transition: none; }
 }
 
-/* ── Segmented controls and the °C/°F pill (brand §7): mist track, selected = paper pill ── */
+/* ── °C/°F pill (brand §7, header): paper track, ink selected pill, chalk hover ── */
 .kc-seg {
   position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; gap: 0.125rem;
-  padding: 0.1875rem; border-radius: 9999px; background: var(--color-chalk);
+  padding: 0.1875rem; border-radius: 9999px; background: var(--color-paper);
 }
 .kc-seg > button {
   position: relative; z-index: 1; min-width: 2.25rem; min-height: 2rem; padding: 0 0.625rem; line-height: 1;
@@ -91,7 +84,7 @@ h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; fo
   transition: transform .35s cubic-bezier(.3,.7,.2,1), opacity .2s ease;
 }
 .kc-seg::before { background: var(--color-ink); }
-.kc-seg::after { background: var(--color-mist); opacity: 0; z-index: 0; }
+.kc-seg::after { background: var(--color-chalk); opacity: 0; z-index: 0; }
 .kc-seg:has(> button:nth-child(2)[aria-pressed="true"])::before { transform: translateX(calc(100% + 0.125rem)); }
 .kc-seg:has(> button:nth-child(1):hover:not([aria-pressed="true"]))::after { opacity: 1; transform: translateX(0); }
 .kc-seg:has(> button:nth-child(2):hover:not([aria-pressed="true"]))::after { opacity: 1; transform: translateX(calc(100% + 0.125rem)); }
@@ -125,8 +118,8 @@ input[type="range"] {
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--color-signal);
   cursor: pointer;

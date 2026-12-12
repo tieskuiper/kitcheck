@@ -13,7 +13,7 @@ const isActive = (href: string) =>
     : pathname.startsWith(href);
 ---
 
-<header class="bg-paper/90 backdrop-blur-md border-b border-mist sticky top-0 z-40">
+<header class="bg-chalk/90 backdrop-blur-md sticky top-0 z-40">
   <div class="container">
     <!-- Three columns: the nav sits dead centre whatever the logo and actions measure -->
     <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-6 h-16">
@@ -34,13 +34,13 @@ const isActive = (href: string) =>
         <slot />
         <!-- Mobile menu: <details> needs no JavaScript -->
         <details class="md:hidden relative group">
-          <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-center size-10 rounded-full bg-chalk cursor-pointer" aria-label="Menu">
+          <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-center size-11 rounded-full bg-paper cursor-pointer" aria-label="Menu">
             <svg class="size-4 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             <svg class="size-4 hidden group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </summary>
           <nav class="absolute right-0 top-[calc(100%+8px)] w-56 bg-paper rounded-card shadow-pop p-1.5" aria-label="Main">
             {NAV.map((n) => (
-              <a href={n.href} class={`block font-sans text-[15px] font-semibold px-3 py-3 rounded-card hover:bg-mist/60 ${isActive(n.href) ? "text-ink" : "text-stone"}`}>{n.label}</a>
+              <a href={n.href} class={`block font-sans text-[15px] font-medium px-3 py-3 rounded-card hover:bg-chalk ${isActive(n.href) ? "text-ink" : "text-stone"}`}>{n.label}</a>
             ))}
           </nav>
         </details>

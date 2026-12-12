@@ -14,7 +14,7 @@
  * `kitIconFor(name)` maps every item name the engine outputs to an icon.
  */
 // L = body of light garments (a step deeper than cream so they hold on white), C = cream details
-const O = '#FF5130', K = '#111111', C = '#F6EFE2', C2 = '#E7DDC9', L = '#E4D8C0', S = '#BDBAB2', D = '#3A3A38'
+const O = '#FF4D00', K = '#111111', C = '#F6EFE2', C2 = '#E7DDC9', L = '#E4D8C0', S = '#BDBAB2', D = '#3A3A38'
 
 // ── Shared garment parts ──
 const torso = 'M22 9 Q32 15 42 9 L45 11 L45 55 Q32 58 19 55 L19 11 Z'

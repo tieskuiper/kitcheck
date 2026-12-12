@@ -61,7 +61,7 @@ export default function LocationSearch({
     <div>
       <div className="flex gap-2 relative">
         {/* Input */}
-        <div className="flex-1 min-w-0 flex items-center bg-chalk rounded-card px-4 gap-2 min-h-12 focus-within:ring-2 focus-within:ring-ink">
+        <div className="flex-1 min-w-0 flex items-center bg-paper ring-1 ring-inset ring-mist rounded-card px-4 gap-2 min-h-12 focus-within:ring-2 focus-within:ring-ink">
           <IconMagnifyingGlass size={16} className="text-stone" />
           <input
             value={query}

@@ -24,11 +24,11 @@ export default function Calculator() {
     if (window.matchMedia('(max-width: 767px)').matches) resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [hasResult])
 
-  // Ride summary above the result: where, when, how hard
+  // The result card's label: when, where, how hard
   const place = c.gpxRoute?.name || c.cityQuery.split(',')[0]
   const day = c.days.find(d => d.index === c.selectedDay)
   const startMin = Math.round(c.selectedHour * 60), endMin = Math.round((c.selectedHour + c.rideDuration) * 60)
-  const when = `${day?.label ?? ''} · ${fmtTime(Math.floor(startMin / 60) % 24, startMin % 60, c.unit)}–${fmtTime(Math.floor(endMin / 60) % 24, endMin % 60, c.unit)}`
+  const when = `${day?.label ?? ''} ${fmtTime(Math.floor(startMin / 60) % 24, startMin % 60, c.unit)}–${fmtTime(Math.floor(endMin / 60) % 24, endMin % 60, c.unit)}`
   const effort = INTENSITY_OPTIONS.find(o => o.value === c.intensity)?.label
 
   return (
@@ -72,16 +72,13 @@ export default function Calculator() {
             {/* Right: output */}
             <div ref={resultRef} className={`md:sticky md:top-[88px] min-w-0 scroll-mt-20 ${hasResult ? 'order-first md:order-none' : ''}`}>
               {hasResult && (
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  {[place, when, effort].filter(Boolean).map(t => (
-                    <span key={t} className="inline-flex items-center min-h-8 px-3.5 rounded-full bg-paper text-[13px] font-medium text-ink">{t}</span>
-                  ))}
-                  <a href="#ride-inputs" className="md:hidden btn-secondary-outline min-h-8! py-1! px-3.5! text-[13px]!">Edit ride</a>
+                <div className="md:hidden flex justify-end mb-2">
+                  <a href="#ride-inputs" className="btn-secondary-outline min-h-9! py-1! px-3.5! text-[14px]!">Edit ride</a>
                 </div>
               )}
               {c.kitResult && c.score && c.weatherLoaded ? (
                 <KitCard kitResult={c.kitResult} score={c.score} unit={c.unit} highlights={c.highlights} startHour={c.selectedHour}
-                  routeFallback={c.routeFallback} />
+                  routeFallback={c.routeFallback} context={[when, place, effort].filter(Boolean).join(' · ')} />
               ) : (
                 <div className="kc-panel p-12 text-center text-stone">
                   <IconPinLocation size={26} className="mx-auto mb-3" />
