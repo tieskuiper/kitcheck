@@ -19,6 +19,7 @@ import {
   durationFor, estimatedAvgSpeed, initialSpeed, saveSpeed, type SpeedSource,
 } from '../../lib/rideDuration'
 import { track } from '../../lib/consent'
+import { latestRequest } from '../../lib/latestRequest'
 import type { Unit } from './format'
 
 // The full route request can be slow: past this, retry with a few key points, then the start only
@@ -63,6 +64,10 @@ export function useKitCalculator() {
   const searchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   // Forecasts along the loaded GPX route; a ref so handlers always see the current route
   const routeRef = useRef<RouteModel | null>(null)
+  // One id per location request (city, my location, GPX, reset) and per suggestion lookup:
+  // a slow answer that arrives after the rider moved on must not overwrite the newer state
+  const locationReq = useRef(latestRequest()).current
+  const suggestReq = useRef(latestRequest()).current
   const score = useMemo(() => kitResult ? scoreLabel(kitResult.score) : null, [kitResult])
 
   function recalculate(hours: HourWeather[], wb: number, int: Intensity) {
@@ -92,7 +97,7 @@ export function useKitCalculator() {
     if (hours.length) recalculate(hours, wb, int)
   }
 
-  async function loadForecast(lat: number, lon: number, hour = selectedHour, duration = rideDuration, route?: GpxRoute) {
+  async function loadForecast(id: number, lat: number, lon: number, hour = selectedHour, duration = rideDuration, route?: GpxRoute) {
     setLoading(true); setForecast(null); setKitResult(null); setLocationError(''); setRouteFallback(false)
     try {
       let fc
@@ -106,8 +111,10 @@ export function useKitCalculator() {
           // Too slow or rate-limited: the decisive points (start, summit, finish…) one by one;
           // points that fail are left out, as long as the start comes through
           const got = await fetchForecastsEach(keyPoints(points), KEY_POINTS_TIMEOUT_MS).catch(() => undefined)
+          if (!locationReq.isCurrent(id)) return
           if (got) ({ points, forecasts } = got)
         }
+        if (!locationReq.isCurrent(id)) return
         if (forecasts) {
           routeRef.current = { points, forecasts, distanceKm: route.distanceKm, descents: findDescents(route) }
           fc = forecasts[0]
@@ -116,19 +123,22 @@ export function useKitCalculator() {
           routeRef.current = null
           setRouteFallback(true)
           fc = await fetchForecast(lat, lon)
+          if (!locationReq.isCurrent(id)) return
         }
       } else {
         routeRef.current = null
         fc = await fetchForecast(lat, lon)
+        if (!locationReq.isCurrent(id)) return
       }
       setForecast(fc)
       setWeatherLoaded(true)
       updateWeather(fc, selectedDay, hour, duration, warmthBias, intensity)
     } catch {
+      if (!locationReq.isCurrent(id)) return
       setLocationError('Could not load forecast. Please try again.')
       track('forecast_error')
     }
-    finally { setLoading(false) }
+    finally { if (locationReq.isCurrent(id)) setLoading(false) }
   }
 
   async function handleSearch() {
@@ -136,7 +146,16 @@ export function useKitCalculator() {
     if (weatherLoaded && cityQuery === locationName) return
     clearTimeout(searchTimer.current)
     setSuggestions([])
-    const results = await searchCity(cityQuery)
+    const id = locationReq.next(); suggestReq.next()
+    let results: CityResult[]
+    try {
+      results = await searchCity(cityQuery)
+    } catch {
+      // Geocoding down or too slow: say so instead of a search button that does nothing
+      if (locationReq.isCurrent(id)) setLocationError('Could not search for that location. Please try again.')
+      return
+    }
+    if (!locationReq.isCurrent(id)) return
     if (results[0]) { await selectCity(results[0], 'search') }
     else {
       setLocationError(`Could not find "${cityQuery}". Try a different location.`)
@@ -147,36 +166,47 @@ export function useKitCalculator() {
   function handleSearchInput(val: string) {
     setCityQuery(val)
     clearTimeout(searchTimer.current)
+    const id = suggestReq.next()
     if (val.length < 2) { setSuggestions([]); return }
     searchTimer.current = setTimeout(async () => {
-      try { setSuggestions(await searchCity(val)) } catch { setSuggestions([]) }
+      let found: CityResult[] = []
+      try { found = await searchCity(val) } catch { /* no suggestions */ }
+      if (suggestReq.isCurrent(id)) setSuggestions(found)
     }, 350)
   }
 
   async function selectCity(s: CityResult, method: 'search' | 'suggestion' = 'suggestion') {
-    // Cancel a pending suggestion lookup so the dropdown doesn't reopen after choosing
+    const id = locationReq.next()
+    // Cancel pending and in-flight suggestion lookups so the dropdown doesn't reopen after choosing
     clearTimeout(searchTimer.current)
+    suggestReq.next()
+    setGpxLoading(false) // a GPX upload still in flight is now stale and won't clear its own spinner
     setGpxRoute(null); setIsGeolocated(false)
     setLocationName(s.name); setCityQuery(s.name); setSuggestions([])
     const currentHour = new Date().getHours()
     setSelectedHour(currentHour)
     track('location_selected', { method })
-    await loadForecast(s.lat, s.lon, currentHour)
+    await loadForecast(id, s.lat, s.lon, currentHour)
   }
 
   async function geolocate() {
     if (!navigator.geolocation) { setLocationError('Geolocation not supported.'); return }
+    const id = locationReq.next()
+    setGpxLoading(false) // a GPX upload still in flight is now stale and won't clear its own spinner
     setLocating(true); setLocationError('')
     navigator.geolocation.getCurrentPosition(async pos => {
+      if (!locationReq.isCurrent(id)) { setLocating(false); return }
       const { latitude: lat, longitude: lon } = pos.coords
       const name = await reverseGeocode(lat, lon)
+      if (!locationReq.isCurrent(id)) { setLocating(false); return }
       const currentHour = new Date().getHours()
       setSelectedHour(currentHour)
       setGpxRoute(null); setIsGeolocated(true)
       setLocationName(name); setCityQuery(name); setLocating(false)
       track('location_selected', { method: 'geolocation' })
-      await loadForecast(lat, lon, currentHour)
+      await loadForecast(id, lat, lon, currentHour)
     }, err => {
+      if (!locationReq.isCurrent(id)) { setLocating(false); return }
       setLocationError(err.code === err.TIMEOUT
         ? 'Could not detect your location. Please search manually.'
         : 'Location denied. Please search manually.')
@@ -191,9 +221,11 @@ export function useKitCalculator() {
       track('gpx_error', { reason: 'too_large' })
       return
     }
+    const id = locationReq.next()
     setGpxLoading(true); setLocationError('')
     try {
       const text = await file.text()
+      if (!locationReq.isCurrent(id)) return
       const route = parseGpx(text)
       const speed = initialSpeed(route, intensity)
       const estDuration = durationFor(route, speed.kmh)
@@ -201,21 +233,26 @@ export function useKitCalculator() {
       setSpeedKmh(speed.kmh); setSpeedSource(speed.source)
       setRideDuration(estDuration)
       const name = await reverseGeocode(route.startLat, route.startLon)
+      if (!locationReq.isCurrent(id)) return
       const currentHour = new Date().getHours()
       setSelectedHour(currentHour)
       setLocationName(name); setCityQuery(name)
       track('location_selected', { method: 'gpx', distance_km: Math.round(route.distanceKm), speed_source: speed.source })
-      await loadForecast(route.startLat, route.startLon, currentHour, estDuration, route)
+      await loadForecast(id, route.startLat, route.startLon, currentHour, estDuration, route)
     } catch (err) {
+      if (!locationReq.isCurrent(id)) return
       setLocationError(err instanceof Error ? err.message : 'Could not read GPX file.')
       track('gpx_error')
     } finally {
-      setGpxLoading(false)
+      if (locationReq.isCurrent(id)) setGpxLoading(false)
     }
   }
 
   function resetAll() {
     track('location_reset')
+    locationReq.next(); suggestReq.next()
+    // Stale answers no longer clear their own spinners, so reset does it
+    setLoading(false); setLocating(false); setGpxLoading(false)
     setCityQuery('')
     setLocationName('')
     setSuggestions([])
