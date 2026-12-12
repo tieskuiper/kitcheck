@@ -40,6 +40,10 @@ pnpm docs:kit | pnpm docs:kit:check
   (Short answer, Feels like, form fields, table heads).
 - **Temperature colour where temperatures are explained:** the temperature itself in its band colour via
   `TempTag.astro` (tables, lists, guide bands), never a loose swatch bar or dot.
+- **Surfaces** (owner override of brand v2.1, Dec 2026): page stays chalk `#F4F3F0`; stone `#5F5E5A` and mist
+  `#DCDAD3` a step darker (set in `global.css` `@theme`, brand.css untouched); the header gets a mist hairline once
+  scrolled; the footer is ink with the on-ink logo, chalk links and `on-ink-muted` text. Tiles and segmented-control
+  tracks on paper all use chalk (one gray), mist only for lines. The calculator is 50/50 on desktop.
 - **One size per control:** every button 44px, 15px text, 20px sides; nav, °C/°F pill and menu button 44px
   (inner pills 38px, 14px). No per-page `!` size overrides on buttons.
 - **Scope:** road cycling only (no gravel, MTB or commuting content).

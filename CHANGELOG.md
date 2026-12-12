@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-12
+
+### Changed
+- Calculator result shows the forecast’s air temperature next to the feels-like temperature, both named, so the big number is never mistaken for the forecast
+- Calculator input and result side by side at 50/50 on desktop; the effort, day and chart controls use the same light gray as the location and GPX tiles
+- Clearer contrast: secondary text and hairlines a step darker, a hairline under the header once scrolled, and an ink footer (page background stays sand)
+- Header without the "Use the calculator" button; tighter about page; the sibling temperatures on the temperature pages as one flat strip
+
 ## [1.6.0] - 2026-12-12
 
 ### Changed

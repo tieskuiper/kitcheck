@@ -9,14 +9,17 @@ import { formatNote, fmtTime, fmtWind, toF, type Unit } from './format'
 import { useKitMotion } from './motion'
 
 // ── Kit output card ───────────────────────────────────────────────────────────
-// The answer is the focus: the feels-like number, one line of context, the scale, then the kit as
+// The answer is the focus: the feels-like number next to the forecast's air temperature (both named,
+// so nobody reads one for the other), one line of context, the scale, then the kit as
 // illustrated tiles per body zone (kitIcons). Optional items sit in their own row; notes last.
 // Sentence case for the zone names ("Head & Eyes" → "Head & eyes"), brand §5
 const sentence = (t: string) => t.charAt(0) + t.slice(1).toLowerCase()
 const NOTE = 'mt-2 bg-chalk rounded-card py-3 px-4 flex gap-2.5 items-start text-[14px] leading-[1.5]'
 
-export default function KitCard({ kitResult, score, unit, highlights, startHour, routeFallback, context }: {
+export default function KitCard({ kitResult, score, unit, airTempC, highlights, startHour, routeFallback, context }: {
   kitResult: KitResult; score: ReturnType<typeof scoreLabel>; unit: Unit
+  /** The forecast's air temperature at the start of the ride (°C), shown next to the feels-like number */
+  airTempC?: number
   /** Calculator: "Fri 11:00–13:00 · Leiden · Moderate" as the card's label */
   context?: string
   /** GPX only: what stands out along the route */
@@ -30,6 +33,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
   })
   const optional = zones.flatMap(z => z.optional)
   const feels = unit === 'F' ? toF(kitResult.feelsLikeC) : kitResult.feelsLikeC
+  const air = airTempC === undefined ? null : unit === 'F' ? toF(airTempC) : Math.round(airTempC)
   // The quiet half of the verdict: what the weather adds on top of the temperature
   const accent = kitResult.rain === 'likely' ? 'rain likely' : kitResult.rain ? 'showers possible' : kitResult.heat ? 'hot ride' : null
   const tile = (item: ZoneItem) => {
@@ -53,30 +57,36 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
     <div ref={rootRef}>
       <div data-motion-panel className="kc-panel p-4 sm:p-6">
 
-        {/* ── Result header (brand §7): label → feels-like number + unit → one line → scale ── */}
+        {/* ── Result header (brand §7): label → feels-like and air temperature, each named → one line → scale ── */}
         <div className="kc-label">{context ?? 'Kit recommendation'}</div>
-        <div className="mt-2 flex items-end gap-x-4 gap-y-1 flex-wrap">
-          <span ref={numRef} className="kc-num-xl text-ink">{feels}<span className="kc-unit">°{unit}</span></span>
-          <div className="min-w-0 pb-1">
-            <div className="font-sans font-semibold text-[16px] leading-snug text-ink">
-              {score.label} conditions{accent && <span className="font-medium text-stone">, {accent}</span>}
-            </div>
-            {/* relative on the row, not the icon: the tooltip then lines up with the card edge on phones */}
-            <div className="relative flex items-center gap-1.5 mt-0.5">
-              <span className="text-[14px] text-stone leading-snug">Feels like on the bike</span>
+        {/* relative on the row, not the icon: the tooltip then lines up with the card edge on phones */}
+        <div className="relative mt-3 flex items-start gap-x-10 gap-y-3 flex-wrap">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-[14px] text-stone leading-snug">
+              <span>Feels like on the bike</span>
               <div className="group">
                 <button aria-label="What 'feels like on the bike' means" className="flex items-center cursor-pointer">
                   <IconCircleInfo size={15} className="text-stone hover:text-ink transition-colors" />
                 </button>
-                <div className="absolute top-full right-0 mt-2 w-[260px] max-w-[calc(100vw-3rem)] bg-paper text-ink rounded-card p-3 shadow-pop kc-tip z-50 pointer-events-none">
+                <div className="absolute top-full left-0 mt-2 w-[280px] max-w-[calc(100vw-3rem)] bg-paper text-ink rounded-card p-3 shadow-pop kc-tip z-50 pointer-events-none">
                   <div className="kc-label mb-[6px]">Feels like on the bike</div>
                   <p className="text-[13px] leading-[1.55] m-0">
-                    The forecast’s feels-like temperature, adjusted for how hard you ride, how warm you naturally run and riding into the wind. Your hands and feet don’t warm up as much from effort, so their kit is chosen a bit warmer.
+                    The forecast’s feels-like temperature, adjusted for how hard you ride, how warm you naturally run and riding into the wind. The kit is chosen for this number, not the air temperature. Your hands and feet don’t warm up as much from effort, so their kit is chosen a bit warmer.
                   </p>
                 </div>
               </div>
             </div>
+            <span ref={numRef} className="kc-num-xl text-ink block mt-1">{feels}<span className="kc-unit">°{unit}</span></span>
           </div>
+          {air !== null && (
+            <div className="min-w-0">
+              <div className="text-[14px] text-stone leading-snug">Air temperature</div>
+              <span className="kc-num block mt-2 text-[1.75rem] leading-none sm:text-[2rem] font-semibold text-ink">{air}<span className="kc-unit">°{unit}</span></span>
+            </div>
+          )}
+        </div>
+        <div className="mt-3 font-sans font-semibold text-[16px] leading-snug text-ink">
+          {score.label} conditions{accent && <span className="font-medium text-stone">, {accent}</span>}
         </div>
 
         <TempScale feelsLikeC={kitResult.feelsLikeC} unit={unit} />

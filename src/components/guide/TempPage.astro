@@ -6,7 +6,6 @@ import SiteFooter from "../SiteFooter.astro";
 import KitCard from "../calculator/KitCard";
 import FaqList from "./FaqList.astro";
 import PageHero from "../ui/PageHero.astro";
-import { getTempBand } from "../../lib/tempBand";
 import AnswerCard from "../ui/AnswerCard.astro";
 import SectionHead from "../ui/SectionHead.astro";
 import CtaBand from "../ui/CtaBand.astro";
@@ -74,7 +73,7 @@ const faq = [
   ...(changeText(race) ? [{ q: `What if I ride hard at ${label}?`, a: `At race pace or on a fast group ride you warm up a lot more. Change this: ${changeText(race)}.` }] : []),
 ];
 
-const siblings = TEMP_PAGES.map((p) => ({ label: `${p.tempC}°C`, sub: `${toF(p.tempC)}°F`, href: pathFor(p.tempC), current: p.tempC === c, band: getTempBand(p.tempC).color }));
+const siblings = TEMP_PAGES.map((p) => ({ tempC: p.tempC, label: `${p.tempC}°C`, sub: `${toF(p.tempC)}°F`, href: pathFor(p.tempC), current: p.tempC === c }));
 
 // Neighbouring temperature pages and what changes towards them: unique, useful content per page
 const idx = TEMP_PAGES.findIndex((p) => p.tempC === c);
@@ -117,9 +116,7 @@ const crumbs = [
     faqNode(faq),
   ]}
 >
-  <SiteHeader slot="header">
-    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
-  </SiteHeader>
+  <SiteHeader slot="header" />
 
   <PageHero
     byline
@@ -217,13 +214,12 @@ const crumbs = [
           </a>
         ))}
       </div>
-      <nav class="grid grid-cols-4 sm:grid-cols-7 gap-2" aria-label="Other temperatures">
+      <nav class="grid grid-cols-4 sm:grid-cols-7 gap-1 bg-paper rounded-card p-1.5" aria-label="Other temperatures">
         {siblings.map((s) => (
           <a href={s.href} aria-current={s.current ? "page" : undefined}
-            class={`flex flex-col items-center rounded-card overflow-hidden transition-colors ${s.current ? "bg-ink text-chalk" : "bg-paper hover:bg-mist/50"}`}>
-            <span class="block self-stretch h-1.5" style={`background:${s.band}`} aria-hidden="true"></span>
-            <span class={`kc-num font-semibold text-base sm:text-lg pt-2.5 ${s.current ? "text-chalk" : "text-ink"}`}>{s.label}</span>
-            <span class={`text-[12px] pb-2.5 ${s.current ? "text-chalk/70" : "text-stone"}`}>{s.sub}</span>
+            class={`flex flex-col items-center gap-1.5 py-3.5 rounded-[10px] transition-colors ${s.current ? "bg-chalk outline-2 outline-ink -outline-offset-2" : "hover:bg-chalk"}`}>
+            <TempTag tempC={s.tempC} label={s.label} />
+            <span class="text-[12px] text-stone">{s.sub}</span>
           </a>
         ))}
       </nav>

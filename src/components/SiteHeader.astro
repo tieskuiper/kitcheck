@@ -13,7 +13,7 @@ const isActive = (href: string) =>
     : pathname.startsWith(href);
 ---
 
-<header class="bg-chalk/90 backdrop-blur-md sticky top-0 z-40">
+<header class="kc-header bg-chalk/90 backdrop-blur-md sticky top-0 z-40">
   <div class="container">
     <!-- Three columns: the nav sits dead centre whatever the logo and actions measure -->
     <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-6 h-16">
@@ -57,6 +57,12 @@ const isActive = (href: string) =>
 </header>
 
 <script>
+  // Hairline under the header once content scrolls beneath it
+  const header = document.querySelector<HTMLElement>(".kc-header");
+  if (header) {
+    const line = () => header.classList.toggle("kc-scrolled", scrollY > 4);
+    line(); addEventListener("scroll", line, { passive: true });
+  }
   // °C/°F switch: paints the saved or detected unit, announces a change to the page (kitcheck:unit),
   // and follows changes made elsewhere (the chart's own switch). lib/units holds the preference.
   import { preferredUnit, saveUnit, type Unit } from "../lib/units";

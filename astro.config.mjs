@@ -21,7 +21,8 @@ export default defineConfig({
     optimizeDeps: {
       // Pre-bundle at startup: when Vite discovers the icon package mid-session, its cache goes
       // stale (504 "Outdated Optimize Dep") and React islands like the chart stop hydrating in dev
-      include: ['leaflet', '@central-icons-react/round-outlined-radius-3-stroke-2'],
+      // The map libraries are imported lazily (only with a GPX route), so Vite would find them mid-session too
+      include: ['leaflet', '@central-icons-react/round-outlined-radius-3-stroke-2', 'maplibre-gl', '@maplibre/maplibre-gl-leaflet'],
     },
     build: {
       // MapLibre (~1 MB) is lazy-loaded only when a GPX route map is shown
