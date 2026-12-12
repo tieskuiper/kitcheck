@@ -92,7 +92,7 @@ export default function LocationSearch({
 
         {/* Dropdown */}
         {suggestions.length > 0 && (
-          <div className="absolute top-full mt-[6px] left-0 right-0 bg-paper rounded-card overflow-hidden z-20 shadow-pop">
+          <div className="kc-drop absolute top-full mt-[6px] left-0 right-0 bg-paper rounded-card overflow-hidden z-20 shadow-pop">
             {suggestions.map((s, i) => (
               <button key={i} onClick={() => onSelectCity(s)}
                 className={`w-full text-left px-4 py-3 min-h-11 bg-transparent border-none cursor-pointer font-sans text-[15px] text-ink flex items-center gap-2 hover:bg-mist/50 ${i < suggestions.length - 1 ? 'border-b border-mist' : ''}`}>

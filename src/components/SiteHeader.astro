@@ -32,15 +32,15 @@ const isActive = (href: string) =>
 
       <div class="col-start-3 justify-self-end flex items-center gap-2">
         <slot />
-        <!-- Mobile menu: <details> needs no JavaScript -->
-        <details class="md:hidden relative group">
+        <!-- Mobile menu: <details> works without JavaScript; lib/motion-ui.ts adds the open/close motion -->
+        <details class="md:hidden relative group" data-menu>
           <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-center size-11 rounded-full bg-paper cursor-pointer" aria-label="Menu">
             <svg class="size-4 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             <svg class="size-4 hidden group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </summary>
           <nav class="absolute right-0 top-[calc(100%+8px)] w-56 bg-paper rounded-card shadow-pop p-1.5" aria-label="Main">
             {NAV.map((n) => (
-              <a href={n.href} class={`block font-sans text-[15px] font-medium px-3 py-3 rounded-card hover:bg-chalk ${isActive(n.href) ? "text-ink" : "text-stone"}`}>{n.label}</a>
+              <a href={n.href} class={`kc-menu-link block font-sans text-[15px] font-medium px-3 py-3 rounded-card hover:bg-chalk hover:text-ink ${isActive(n.href) ? "text-ink" : "text-stone"}`}><span>{n.label}</span></a>
             ))}
           </nav>
         </details>
@@ -78,16 +78,16 @@ const isActive = (href: string) =>
     }
 
     const show = (a: HTMLAnchorElement) => {
-      if (a === current) { hover.style.opacity = "0"; return; }
-      place(hover, a, hover.style.opacity !== "1");
-      hover.style.opacity = "1";
+      if (a === current) { hover.classList.remove("on"); return; }
+      place(hover, a, !hover.classList.contains("on"));
+      hover.classList.add("on");
     };
     links.forEach((a) => {
       a.addEventListener("pointerenter", () => show(a));
       a.addEventListener("focus", () => show(a));
     });
-    nav.addEventListener("pointerleave", () => { hover.style.opacity = "0"; });
-    nav.addEventListener("focusout", (e) => { if (!nav.contains(e.relatedTarget as Node)) hover.style.opacity = "0"; });
+    nav.addEventListener("pointerleave", () => hover.classList.remove("on"));
+    nav.addEventListener("focusout", (e) => { if (!nav.contains(e.relatedTarget as Node)) hover.classList.remove("on"); });
 
     // Widths change once the web font has loaded and on resize
     const settle = () => { if (current) place(active, current, false); };

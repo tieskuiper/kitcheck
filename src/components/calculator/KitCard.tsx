@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { IconCircleInfo, IconRainy, IconClock, IconMap, IconSun } from '@central-icons-react/round-outlined-radius-3-stroke-2'
 import type { KitResult, ZoneItem, PhaseNote, scoreLabel } from '../../lib/kitLogic'
 import { CAT_LABELS } from './constants'
@@ -5,6 +6,7 @@ import TempScale from './TempScale'
 import { kitIconFor, kitIconSvg } from './kitIcons'
 import type { RouteHighlights } from '../../lib/routeForecast'
 import { formatNote, fmtTime, fmtWind, toF, type Unit } from './format'
+import { useKitMotion } from './motion'
 
 // ── Kit output card ───────────────────────────────────────────────────────────
 // The answer is the focus: the feels-like number, one line of context, the scale, then the kit as
@@ -33,7 +35,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
   const tile = (item: ZoneItem) => {
     const icon = kitIconFor(item.name)
     return (
-      <li key={item.name} className="flex items-center gap-2.5 sm:gap-3 rounded-card bg-chalk p-1.5 pr-2.5 sm:p-2 sm:pr-3 min-w-0">
+      <li key={item.name} data-motion={item.name} className="flex items-center gap-2.5 sm:gap-3 rounded-card bg-chalk p-1.5 pr-2.5 sm:p-2 sm:pr-3 min-w-0">
         <span aria-hidden="true" className="shrink-0 grid place-items-center size-11 sm:size-12 rounded-card bg-paper"
           dangerouslySetInnerHTML={{ __html: icon ? kitIconSvg(icon, 38) : '' }} />
         <span className="text-[13px] sm:text-[14px] font-medium leading-tight text-ink">{item.name}</span>
@@ -41,14 +43,20 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
     )
   }
 
+  const rootRef = useRef<HTMLDivElement>(null)
+  const numRef = useRef<HTMLSpanElement>(null)
+  const signature = [feels, unit, kitResult.rain, kitResult.heat, kitResult.lighterOption, routeFallback,
+    ...zones.flatMap(z => [...z.required, ...z.optional].map(i => i.name))].join('|')
+  useKitMotion(rootRef, numRef, feels, unit, signature)
+
   return (
-    <div className="animate-fade-up">
-      <div className="kc-panel p-4 sm:p-6">
+    <div ref={rootRef}>
+      <div data-motion-panel className="kc-panel p-4 sm:p-6">
 
         {/* ── Result header (brand §7): label → feels-like number + unit → one line → scale ── */}
         <div className="kc-label">{context ?? 'Kit recommendation'}</div>
         <div className="mt-2 flex items-end gap-x-4 gap-y-1 flex-wrap">
-          <span className="kc-num-xl text-ink">{feels}<span className="kc-unit">°{unit}</span></span>
+          <span ref={numRef} className="kc-num-xl text-ink">{feels}<span className="kc-unit">°{unit}</span></span>
           <div className="min-w-0 pb-1">
             <div className="font-sans font-semibold text-[16px] leading-snug text-ink">
               {score.label} conditions{accent && <span className="font-medium text-stone">, {accent}</span>}
@@ -96,7 +104,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
                 {optional.map(item => {
                   const icon = kitIconFor(item.name)
                   return (
-                    <li key={item.name} className="inline-flex items-center gap-2 min-h-10 pl-1.5 pr-3.5 rounded-full ring-1 ring-inset ring-mist text-[14px] text-stone">
+                    <li key={item.name} data-motion={`opt:${item.name}`} className="inline-flex items-center gap-2 min-h-10 pl-1.5 pr-3.5 rounded-full ring-1 ring-inset ring-mist text-[14px] text-stone">
                       <span aria-hidden="true" className="grid place-items-center size-7 rounded-full bg-chalk"
                         dangerouslySetInnerHTML={{ __html: icon ? kitIconSvg(icon, 22) : '' }} />
                       {item.name}
@@ -115,13 +123,13 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
               <RouteNotes highlights={highlights} startHour={startHour} unit={unit} />
             )}
             {routeFallback && (
-              <div className={NOTE}>
+              <div data-motion="note:route" className={NOTE}>
                 <IconMap size={16} className="text-stone shrink-0 mt-0.5" />
                 <span className="text-stone"><strong className="text-ink font-semibold">Weather along your route couldn't be loaded.</strong> This advice uses the forecast at the start; try again later for the full route.</span>
               </div>
             )}
             {kitResult.rain && (
-              <div className={NOTE}>
+              <div data-motion={`note:rain:${kitResult.rain}`} className={NOTE}>
                 <IconRainy size={16} className="text-ink shrink-0 mt-0.5" />
                 <span className="text-ink">
                   {kitResult.rain === 'likely'
@@ -131,13 +139,13 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
               </div>
             )}
             {kitResult.lighterOption && (
-              <div className={NOTE}>
+              <div data-motion="note:lighter" className={NOTE}>
                 <IconCircleInfo size={16} className="text-stone shrink-0 mt-0.5" />
                 <span className="text-stone"><strong className="text-ink font-semibold">Riding hard in the cold?</strong> You could go lighter ({kitResult.lighterOption}), but expect to feel cold at the start and on descents.</span>
               </div>
             )}
             {kitResult.heat && (
-              <div className={NOTE}>
+              <div data-motion="note:heat" className={NOTE}>
                 <IconSun size={16} className="text-ink shrink-0 mt-0.5" />
                 <span className="text-ink"><strong className="font-semibold">Hot ride</strong> — take an extra bottle and put on sunscreen.</span>
               </div>
