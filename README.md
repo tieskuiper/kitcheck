@@ -66,6 +66,7 @@ pnpm dev                        # http://localhost:4321
 - **Locally:** `.env` (git-ignored, see `.env.example`), exported before installing.
 - **Cloudflare Pages:** *Workers & Pages → kitcheck → Settings → Variables and secrets* → add `CENTRAL_LICENSE_KEY` as a secret for Production **and** Preview (it's used during `pnpm install` in the build).
 - **Your shell:** easiest is a line `export CENTRAL_LICENSE_KEY=...` in `~/.zshrc`, so every `pnpm install` and `pnpm dev` just works. pnpm 11 re-checks dependencies before `pnpm dev` and installs when they're out of date — without the key, that install (and therefore `pnpm dev`) fails.
+- **GitHub Actions:** *Settings → Secrets and variables → Actions* → repository secret `CENTRAL_LICENSE_KEY`. The CI workflow (`.github/workflows/ci.yml`) runs `pnpm check`, `pnpm docs:kit:check`, `pnpm icons:check` and `pnpm build` on every pull request and every push to `develop`.
 
 If a deploy fails at the install step with `Central Icons license key is not set`, this variable is missing or expired.
 
