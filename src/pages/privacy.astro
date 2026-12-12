@@ -113,6 +113,7 @@ import SiteFooter from "../components/SiteFooter.astro";
         <ul>
           <li>Google Analytics: 2 months for individual event data, then deleted automatically; only aggregated reports are kept longer</li>
           <li>Your cookie choice: 12 months in your browser, after which we ask again</li>
+          <li>The menu item you came from (for the sliding menu highlight): in your browser until you close the tab</li>
           <li>Your average speed for GPX routes (if you set one): in your browser only, until you reset it</li>
           <li>Your choice of °C or °F (if you switch): in your browser only</li>
           <li>Weather and place name lookups: not stored by us</li>
@@ -167,8 +168,9 @@ import SiteFooter from "../components/SiteFooter.astro";
     margin-bottom: 0.25rem;
   }
   .prose-custom a {
-    color: var(--color-signal);
-    text-decoration: none;
+    color: var(--color-signal-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .prose-custom a:hover {
     opacity: 0.75;

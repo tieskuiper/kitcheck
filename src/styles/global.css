@@ -232,7 +232,8 @@ body {
 
 .prose-custom a {
   color: var(--color-signal-ink);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .prose-custom a:hover {

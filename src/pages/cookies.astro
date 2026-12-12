@@ -73,6 +73,12 @@ import SiteFooter from "../components/SiteFooter.astro";
                 <td>Remembers whether you chose °C or °F</td>
                 <td>Until you clear your browser data</td>
               </tr>
+              <tr>
+                <td><code>kc-nav-last</code></td>
+                <td>Session storage</td>
+                <td>Remembers which menu item you came from, so the menu highlight can slide to the new page</td>
+                <td>When you close the tab</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -158,15 +164,16 @@ import SiteFooter from "../components/SiteFooter.astro";
     margin-bottom: 1rem;
   }
   .prose-custom a {
-    color: var(--color-signal);
-    text-decoration: none;
+    color: var(--color-signal-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .prose-custom a:hover {
     opacity: 0.75;
   }
   .prose-custom code {
     font-size: 0.8125rem;
-    background: #f3f4f6;
+    background: var(--color-chalk);
     border-radius: 4px;
     padding: 1px 5px;
     color: var(--color-ink);
@@ -177,9 +184,8 @@ import SiteFooter from "../components/SiteFooter.astro";
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: #fff;
-    border: 1px solid var(--color-mist);
-    border-radius: 12px;
+    background: var(--color-paper);
+    border-radius: var(--radius-card);
     padding: 14px 16px;
     margin: 0.5rem 0 1.5rem;
   }

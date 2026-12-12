@@ -32,19 +32,23 @@ pnpm docs:kit | pnpm docs:kit:check
   winter body kit and only mentions the lighter option.
 - **Dry cold:** thermal gloves and overshoes, also well below freezing; waterproof only when
   rain is likely. The optional wind gilet below freezing in strong wind is deliberate.
-- **Brand colour:** signal orange `#FF5130` stays; text on it is ink, never white (v2 brand, Dec 2026).
+- **Brand colour:** signal orange `#FF4D00` (v2.1, Dec 2026); text on it is ink, never white. Orange as text is
+  `signal-ink`. At most one orange button per view.
 - **Scope:** road cycling only (no gravel, MTB or commuting content).
 - **Units:** °C by default; °F only for a US timezone or when the visitor chose it.
 - **Privacy:** Google Analytics 4 only after explicit consent, with no consent-mode pings before
   that. No Cloudflare Web Analytics, no Plausible. Every new `localStorage` key or tracked event
   goes into `src/pages/privacy.astro` and `src/pages/cookies.astro`.
-- **Design (v2 brand, Dec 2026):** spec in `brand/BRAND.md`; tokens in `src/styles/brand.css`
-  (a straight copy of the kit, don't edit). Unbounded headlines (lowercase via CSS, units kept with
-  `keepUnits()`), Instrument Serif kickers and accents, DM Sans body. Pills for nav, buttons and
-  toggles; flat paper cards on chalk; temperature colours for data only; max two drawn touches per
-  screen. Favicon = the bare cap emblem (dark-mode aware `public/favicon.svg`), not the app tile;
-  the tile stays for apple-touch-icon and the manifest. The owner found the kit's sizes too bulky: the calmer scale and weights in
-  `src/styles/global.css` override it, so keep new UI at that scale. Propose style changes small first.
+- **Design (v2.1 brand, Dec 2026):** for any UI, styling or asset work, follow `brand/BRAND-RULES.md`
+  (the rulebook; it wins over older styles in the code) and `brand/BRAND.md` (full spec). Tokens are in
+  `src/styles/brand.css`, a straight copy of `brand/css/brand.css`: don't edit it, project-only tokens go in
+  `global.css`. Unbounded 600 for h1–h3 and numbers, DM Sans for everything else, Instrument Serif italic
+  only as one `<em>` phrase in the homepage and /guide/ hero H1s. Sentence case, no forced lowercase.
+  Temperature colours only via `getTempBand()` in `src/lib/tempBand.ts`. No drawn circles or arrows
+  (the wavy link underline is the only drawn element). Favicon = the bare cap emblem (dark-mode aware
+  `public/favicon.svg`), not the app tile; the tile stays for apple-touch-icon and the manifest. The kit
+  result keeps the illustrated item icons (`src/components/calculator/kitIcons.ts`, own colours) instead of
+  the kit's checkbox list. Propose style changes small first.
 - **Pages:** few strong pages over many near-duplicates (no separate °F pages).
 - **Brand-neutral:** no product recommendations, affiliate links or ads in the advice.
 
