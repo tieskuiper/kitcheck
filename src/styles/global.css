@@ -1,7 +1,7 @@
 /* Hallmark · checked: 2026-12-12 · genre: editorial (inferred) · signature: the kit result, illustrated per body zone
  * surface: absolute (white paper cards on chalk, brand v2.1)
  * built: the project · redesign: polish · v2.0.0 */
-/* Hallmark · waive 7b · paper #ffffff on chalk #F4F3F0 · the owner's v2.1 brand tokens (brand/BRAND-RULES.md) set white cards on chalk */
+/* Hallmark · waive 7b · paper #ffffff on chalk #ECEAE4 · the owner's v2.1 brand tokens (brand/BRAND-RULES.md) set white cards on chalk */
 /* Hallmark · waive 38ii · one serif em phrase in the homepage and guide hero h1 only · owner decision in the kitcheck v2.1 brand rulebook */
 /* Hallmark · brand over Floor, on the record: the uppercase .kc-label (54, 67) and the hero serif em (38i) are the owner's
  * v2.1 brand rules and stay; the result-card label joins day, place and effort with a middle dot as BRAND.md §7 specifies (63);
@@ -13,6 +13,14 @@
 /* Brand tokens (colour, type, radius, shadow) live in brand.css: a straight copy of
    brand/css/brand.css (v2.1). Don't edit it; project-only tokens go here. */
 @theme {
+  /* ── Surfaces (owner override of brand v2.1, Dec 2026): a slightly deeper sand so paper cards
+     stand out (1.20:1 instead of 1.11:1), with stone darkened to stay AA (5.4:1 on chalk). ── */
+  --color-chalk: #ECEAE4;
+  --color-stone: #5F5E5A;
+  --color-mist: #DCDAD3;
+  /* Secondary text on the ink footer: 6.8:1 on ink */
+  --color-on-ink-muted: #9C9B96;
+
   /* ── Raas Racing Team (their design spec) — used by TeamBanner.astro only ── */
   --color-team-night: #010D14;   /* base */
   --color-team-forest: #052117;  /* second-biggest area */
@@ -135,6 +143,14 @@ h1 em { font-family: var(--font-serif); font-style: italic; font-synthesis: none
 .kc-hover-line { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
 .kc-hover-line:hover { text-decoration-color: var(--color-signal); }
 @media (prefers-reduced-motion: reduce) { .kc-inline-link, .prose-custom a, .kc-action > svg { transition: none; } }
+
+/* Focus on the ink footer: a chalk ring (the default ink ring would vanish) */
+.kc-footer :focus-visible { outline-color: var(--color-chalk); }
+
+/* ── Header: a hairline appears once the page scrolls under it (SiteHeader script sets .kc-scrolled) ── */
+header.kc-header { transition: box-shadow .2s ease; }
+header.kc-header.kc-scrolled { box-shadow: 0 1px 0 var(--color-mist); }
+@media (prefers-reduced-motion: reduce) { header.kc-header { transition: none; } }
 
 /* ── Temperature tag (TempTag.astro): the temperature in its band colour, 6px chip radius (brand §6) ── */
 .kc-temp-tag {
