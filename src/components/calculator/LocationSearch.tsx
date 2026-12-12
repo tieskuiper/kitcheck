@@ -106,7 +106,7 @@ export default function LocationSearch({
       {/* Or divider */}
       <div className="flex items-center gap-3 my-3">
         <div className="flex-1 h-px bg-mist" />
-        <span className="font-display text-[11px] text-stone uppercase tracking-[0.08em]">or</span>
+        <span className="kc-label">or</span>
         <div className="flex-1 h-px bg-mist" />
       </div>
 

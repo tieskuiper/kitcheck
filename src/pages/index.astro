@@ -57,13 +57,11 @@ const faq = [
   <!-- INTRO -->
   <section class="bg-chalk">
     <div class="container">
-      <!-- One clear stack: label → headline (Unbounded + serif italic at the same size) → lead -->
+      <!-- Hero recipe (brand §5): label → hero H1 with one serif closing phrase → lead -->
       <div class="max-w-3xl mx-auto text-center pt-10 md:pt-20 pb-8 md:pb-12">
         <p class="kc-label text-signal-ink mb-4">Free kit calculator for cyclists</p>
-        <h1 class="kc-hero-title text-ink mb-5">
-          <span class="kc-display block">What to wear cycling,</span>{" "}<span class="kc-accent block text-signal-ink">sorted before you ride.</span>
-        </h1>
-        <p class="text-[16px] leading-[26px] md:text-[17px] md:leading-[27px] text-stone max-w-md mx-auto">
+        <h1 class="kc-hero text-ink text-balance mb-5">What to wear cycling, sorted <em>before you ride.</em></h1>
+        <p class="text-lead text-stone max-w-md mx-auto">
           Search your city, set your effort level and get a full kit list in seconds.
           Free, no app, no account.
         </p>
@@ -87,7 +85,7 @@ const faq = [
     <div class="container py-14 md:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-8 lg:gap-14 items-start">
         <div>
-          <h2 class="font-display text-[1.25rem] leading-[1.625rem] tracking-[-0.02em] font-semibold md:text-h2 lowercase text-ink mb-3">
+          <h2 class="font-display text-h2 text-ink mb-3">
             What to wear cycling by temperature
           </h2>
           <p class="text-stone leading-relaxed mb-6">
@@ -95,7 +93,7 @@ const faq = [
             exactly one temperature, which is what the calculator above is for.
           </p>
           <div class="flex flex-wrap items-center gap-5">
-            <a href="/guide/" class="kc-wave text-[19px]">Read the full guide</a>
+            <a href="/guide/" class="kc-wave">Read the full guide</a>
             <a href="/guide/cycling-temperature-chart/" class="btn-secondary-outline">Temperature chart <IconArrowRight size={16} /></a>
           </div>
         </div>

@@ -45,7 +45,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
   <PageHero
     byline
     eyebrow="How it works"
-    title="From forecast to <span class='kc-accent-inline'>kit list</span>"
+    title="From forecast to kit list"
     lead="kitcheck.cc turns the weather for your ride into a kit list for head, upper body, hands, legs and feet. Here's how, in five steps."
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "How it works" }]}
   />
@@ -153,7 +153,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
       </ol>
 
       <div class="max-w-4xl mx-auto mt-10 rounded-card border border-dashed border-black/15 p-6 sm:p-7">
-        <h2 class="font-display font-semibold text-lg text-ink mb-2">Limits</h2>
+        <h2 class="font-display text-h3 text-ink mb-2">Limits</h2>
         <p class="text-[15px] text-stone leading-relaxed">
           The recommendation is a well-informed starting point, not a guarantee. Forecasts can be wrong, especially for
           rain more than a day ahead, and people differ: use the warmth tendency setting if the advice is consistently
@@ -163,7 +163,7 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
       </div>
 
       <div class="max-w-4xl mx-auto mt-4 rounded-card bg-paper p-6 sm:p-7">
-        <h2 class="font-display font-semibold text-lg text-ink mb-2">Sources and independence</h2>
+        <h2 class="font-display text-h3 text-ink mb-2">Sources and independence</h2>
         <ul class="text-[15px] text-stone leading-relaxed list-disc pl-5 space-y-1">
           <li>Forecast data, including the feels-like (apparent) temperature: <a href="https://open-meteo.com/en/docs" rel="noopener" class="text-signal-ink">Open-Meteo forecast API</a></li>
           <li>Place search and names: <a href="https://open-meteo.com/en/docs/geocoding-api" rel="noopener" class="text-signal-ink">Open-Meteo geocoding</a> and <a href="https://nominatim.org" rel="noopener" class="text-signal-ink">Nominatim</a> (OpenStreetMap)</li>
@@ -193,11 +193,11 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
       width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
       background: color-mix(in srgb, var(--color-signal) 10%, transparent); color: var(--color-signal-ink);
     }
-    .step-eyebrow { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-signal); }
-    .step-title { font-family: var(--font-sans); font-weight: 700; font-size: 1.25rem; color: var(--color-ink); margin: 0.25rem 0 0.5rem; }
+    .step-eyebrow { font-family: var(--font-sans); font-size: var(--text-label); line-height: var(--text-label--line-height); font-weight: 600; letter-spacing: var(--text-label--letter-spacing); text-transform: uppercase; color: var(--color-signal-ink); }
+    .step-title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-h3); line-height: var(--text-h3--line-height); letter-spacing: var(--text-h3--letter-spacing); color: var(--color-ink); margin: 0.25rem 0 0.5rem; }
     .step-text { font-size: 0.9375rem; line-height: 1.75; color: var(--color-stone); margin-top: 0.5rem; }
     .fact { display: flex; flex-direction: column; gap: 0.25rem; background: var(--color-chalk); border: 1px solid var(--color-mist); border-radius: 0.75rem; padding: 0.875rem 1rem; }
-    .fact-value { font-family: var(--font-sans); font-weight: 700; font-size: 1.375rem; color: var(--color-ink); }
+    .fact-value { font-family: var(--font-display); font-weight: 600; font-size: var(--text-num); font-variant-numeric: tabular-nums; color: var(--color-ink); }
     .fact-text { font-size: 0.8125rem; line-height: 1.5; color: var(--color-stone); }
   </style>
 </Base>

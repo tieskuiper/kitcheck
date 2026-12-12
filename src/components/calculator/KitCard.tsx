@@ -51,8 +51,8 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
           </span>
           <div className="min-w-0">
             <div className="kc-label text-stone">Kit recommendation</div>
-            <div className="font-display font-semibold text-[1.25rem] sm:text-[1.5rem] leading-[1.2] tracking-[-0.02em] lowercase text-ink mt-1">
-              {score.label} conditions{accent && <>, <span className="kc-accent-inline">{accent}</span></>}
+            <div className="font-display text-h3 text-ink mt-1">
+              {score.label} conditions{accent && <span className="font-sans font-medium text-[15px] text-stone tracking-normal">, {accent}</span>}
             </div>
             {/* relative on the row, not the icon: the tooltip then lines up with the card edge on phones */}
             <div className="relative flex items-center gap-1.5 mt-1.5">
@@ -80,7 +80,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
         <div className="mt-6">
           {zones.filter(z => z.required.length || z.phaseNotes.length).map(z => (
             <div key={z.key} className="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-mist py-3">
-              <div className="font-serif italic text-[16px] text-stone lowercase sm:pt-3">{CAT_LABELS[z.key]}</div>
+              <div className="text-[14px] text-stone sm:pt-3.5">{CAT_LABELS[z.key]}</div>
               <div className="min-w-0">
                 <ul className="grid grid-cols-2 gap-2">{z.required.map(tile)}</ul>
                 {z.phaseNotes.map((pn, pi) => (
@@ -94,7 +94,7 @@ export default function KitCard({ kitResult, score, unit, highlights, startHour,
           ))}
           {optional.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-mist pt-3">
-              <div className="font-serif italic text-[16px] text-stone sm:pt-2">optional</div>
+              <div className="text-[14px] text-stone sm:pt-2.5">Optional</div>
               <ul className="flex flex-wrap gap-2">
                 {optional.map(item => {
                   const icon = kitIconFor(item.name)

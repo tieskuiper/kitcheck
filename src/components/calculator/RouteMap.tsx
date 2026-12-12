@@ -233,7 +233,7 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
         {/* Legend: feels-like range along the route, under the map so it never covers the line */}
         {samples.length >= 2 && (
           <div className="flex items-center gap-3 px-4 py-[10px] sm:px-[22px] border-t border-mist">
-            <span className="font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-stone">Feels like on the route</span>
+            <span className="kc-label">Feels like on the route</span>
             <div className="flex items-center gap-2 font-sans text-[12px] font-semibold text-ink">
               <span>{legendTemp(tMin)}</span>
               <span className="block w-16 sm:w-24 h-1.5 rounded-full"

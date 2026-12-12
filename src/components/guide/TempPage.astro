@@ -159,7 +159,7 @@ const crumbs = [
               <div class="flex items-center gap-3 mb-4">
                 <span class="flex items-center justify-center size-9 rounded-card bg-paper text-signal-ink shrink-0"><Icon size={17} /></span>
                 <div>
-                  <h3 class="font-sans text-[15px] font-semibold text-ink leading-tight">{v.title}</h3>
+                  <h3 class="font-display text-h3 text-ink">{v.title}</h3>
                   <p class="text-xs text-stone">{v.detail}</p>
                 </div>
               </div>
@@ -203,8 +203,8 @@ const crumbs = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
         {neighbours.map((n) => (
           <a href={pathFor(n.tempC)} class="group bg-paper rounded-card p-5 hover:bg-mist/50 transition-colors">
-            <p class="font-display text-[11px] font-semibold tracking-[0.08em] uppercase text-stone">{n.dir}</p>
-            <h3 class="font-sans font-semibold text-lg text-ink mt-1 mb-3">What to wear at {n.tempC}°C <span class="text-stone font-semibold">({toF(n.tempC)}°F)</span></h3>
+            <p class="kc-label">{n.dir}</p>
+            <h3 class="font-display text-h3 text-ink mt-1 mb-3">What to wear at {n.tempC}°C <span class="text-stone">({toF(n.tempC)}°F)</span></h3>
             <dl class="space-y-1.5 text-sm">
               {n.changes.map((ch) => (
                 <div class="flex gap-2">

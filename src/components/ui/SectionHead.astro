@@ -1,5 +1,4 @@
 ---
-import { keepUnits } from "../../lib/headline";
 interface Props { title: string; eyebrow?: string; lead?: string; align?: "left" | "center"; id?: string }
 const { title, eyebrow, lead, align = "left", id } = Astro.props;
 const center = align === "center";
@@ -7,6 +6,6 @@ const center = align === "center";
 
 <div class={`mb-8 md:mb-10 ${center ? "max-w-2xl mx-auto text-center" : "max-w-2xl"}`}>
   {eyebrow && <p class="kc-label text-signal-ink mb-3">{eyebrow}</p>}
-  <h2 id={id} class="scroll-mt-24 font-display text-[1.25rem] leading-[1.625rem] tracking-[-0.02em] font-semibold md:text-h2 lowercase text-ink text-balance" set:html={keepUnits(title)} />
+  <h2 id={id} class="scroll-mt-24 font-display text-h2 text-ink text-balance" set:html={title} />
   {lead && <p class="text-stone mt-3">{lead}</p>}
 </div>

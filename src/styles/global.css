@@ -52,41 +52,25 @@
   }
 }
 
-/* ── Typography helpers (brand §5) ──────────────────────────────────────── */
-/* Lighter than the kit: Unbounded 600 for display, small headings in DM Sans */
-.kc-display { font-weight: 600; }
-h3 { font-family: var(--font-sans); letter-spacing: -0.01em; }
-@media (max-width: 640px) {
-  .kc-display { font-size: 2.125rem; line-height: 2.375rem; }
-  .kc-accent  { font-size: 2.625rem; line-height: 2.5rem; }
-  .kc-kicker  { font-size: 1.125rem; line-height: 1.375rem; }
-}
-/* Pill nav: same recipe, smaller and lighter, with room to breathe */
-.kc-nav { position: relative; padding: 0.3125rem; gap: 0.25rem; background: var(--color-chalk); }
-.kc-nav a { position: relative; z-index: 1; font-size: 0.625rem; line-height: 1rem; font-weight: 500; padding: .625rem 1.125rem; letter-spacing: .08em; transition: color .25s ease; }
-/* Sliding pills (SiteHeader script). Without JS the aria-current pill from brand.css shows. */
+/* ── Typography (brand §5): Unbounded for h1–h3 and numbers, DM Sans for the rest ── */
+/* The one serif use: a closing phrase inside a hero H1 (homepage and /guide/), as <em> */
+h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.15em; letter-spacing: -0.01em; }
+
+/* Pill nav (brand.css recipe) plus sliding pills: the SiteHeader script moves them.
+   Without JS the aria-current pill from brand.css shows. */
+.kc-nav { position: relative; }
+.kc-nav a { position: relative; z-index: 1; transition: color .25s ease; }
 .kc-nav-pill {
-  position: absolute; top: 0.3125rem; bottom: 0.3125rem; left: 0; width: 0;
+  position: absolute; top: 3px; bottom: 3px; left: 0; width: 0;
   border-radius: 9999px; opacity: 0; pointer-events: none;
   transition: transform .35s cubic-bezier(.3,.7,.2,1), width .35s cubic-bezier(.3,.7,.2,1), opacity .2s ease;
 }
-.kc-nav-pill-hover { background: var(--color-mist); }
+.kc-nav-pill-hover { background: var(--color-chalk); }
 .kc-nav-pill-active { background: var(--color-ink); }
-.kc-nav.js a[aria-current="page"] { background: transparent; color: var(--color-ink); }
+.kc-nav.js a:hover, .kc-nav.js a[aria-current="page"] { background: transparent; color: var(--color-ink); }
 .kc-nav.js a[data-on] { color: var(--color-chalk); }
 @media (prefers-reduced-motion: reduce) {
   .kc-nav-pill, .kc-nav a { transition: none; }
-}
-
-/* The serif "quiet half" inside an Unbounded headline: italic, never lowercased */
-.kc-accent-inline {
-  color: var(--color-signal-ink);
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.2em;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 /* ── Segmented controls and the °C/°F pill (brand §7): mist track, selected = paper pill ── */
@@ -96,7 +80,7 @@ h3 { font-family: var(--font-sans); letter-spacing: -0.01em; }
 }
 .kc-seg > button {
   position: relative; z-index: 1; min-width: 2.25rem; min-height: 2rem; padding: 0 0.625rem; line-height: 1;
-  border-radius: 9999px; font-family: var(--font-display); font-size: 0.625rem; font-weight: 500; letter-spacing: 0.06em;
+  border-radius: 9999px; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600;
   color: var(--color-ink); cursor: pointer; transition: color .25s ease;
 }
 .kc-seg > button[aria-pressed="true"] { color: var(--color-chalk); }
@@ -122,14 +106,6 @@ h3 { font-family: var(--font-sans); letter-spacing: -0.01em; }
   text-decoration-color: color-mix(in srgb, var(--color-signal-ink) 45%, transparent);
 }
 :where(p, li, dd, span) > a.text-signal-ink:hover { text-decoration-color: currentColor; }
-
-/* Homepage hero: both halves of the headline at the same visual size (serif runs ~12% smaller) */
-.kc-hero-title .kc-display { font-size: 2.75rem; line-height: 3rem; }
-.kc-hero-title .kc-accent  { font-size: 3.125rem; line-height: 3.25rem; }
-@media (max-width: 640px) {
-  .kc-hero-title .kc-display { font-size: 1.875rem; line-height: 2.125rem; }
-  .kc-hero-title .kc-accent  { font-size: 2.125rem; line-height: 2.375rem; }
-}
 
 /* ── Drawn touches ── */
 .kc-wave { transition: opacity .15s ease; }
@@ -236,8 +212,9 @@ body {
 /* ── Long-form text (about, how it works; privacy and cookies add their own extras) ── */
 .prose-custom h2 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.125rem;
+  font-weight: 600;
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
   color: var(--color-ink);
   margin-top: 2rem;
   margin-bottom: 0.5rem;

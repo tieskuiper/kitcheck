@@ -89,7 +89,7 @@ const related = KIT_ITEM_PAGES.filter((p) => p.slug !== page.slug);
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-8 lg:gap-14">
         <div>
           <p class="kc-label text-signal-ink mb-3">Good to know</p>
-          <h2 class="font-display font-semibold text-[1.25rem] leading-[1.625rem] md:text-h2 tracking-[-0.02em] lowercase text-ink text-balance">Practical tips</h2>
+          <h2 class="font-display text-h2 text-ink text-balance">Practical tips</h2>
           {page.intro.slice(1).map((p) => <p class="text-stone leading-relaxed mt-4">{p}</p>)}
         </div>
         <ol class="grid grid-cols-1 sm:grid-cols-3 gap-3 self-start">

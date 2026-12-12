@@ -16,9 +16,9 @@ const { rows, caption, zones = ZONES, firstColumn = "Feels like" } = Astro.props
     <caption class="caption-bottom text-left text-xs text-stone pt-3">{caption}</caption>
     <thead>
       <tr class="text-left">
-        <th scope="col" class="font-display text-[10px] font-bold tracking-[0.07em] uppercase text-stone px-4 py-3 border-b border-mist">{firstColumn}</th>
+        <th scope="col" class="kc-label px-4 py-3 border-b border-mist">{firstColumn}</th>
         {zones.map((z) => (
-          <th scope="col" class="font-display text-[10px] font-bold tracking-[0.07em] uppercase text-stone px-4 py-3 border-b border-mist">{ZONE_LABELS[z]}</th>
+          <th scope="col" class="kc-label px-4 py-3 border-b border-mist">{ZONE_LABELS[z]}</th>
         ))}
       </tr>
     </thead>

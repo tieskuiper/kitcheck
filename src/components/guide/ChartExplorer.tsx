@@ -149,7 +149,7 @@ export default function ChartExplorer() {
       <div>
         <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
           <div className="max-w-xl">
-            <h2 className="font-display font-semibold text-[1.25rem] leading-[1.625rem] md:text-h2 tracking-[-0.02em] lowercase text-ink">When each piece of kit comes in</h2>
+            <h2 className="font-display text-h2 text-ink">When each piece of kit comes in</h2>
             <p className="text-stone leading-relaxed mt-2">
               Every bar is the temperature range where you need it, for the effort and conditions above. Click the chart to jump to a temperature.
             </p>
@@ -179,7 +179,7 @@ export default function ChartExplorer() {
               <div key={zone} className="border-t border-mist first-of-type:border-t-0 py-2">
                 <div className="flex items-center gap-1.5 py-1.5 text-stone">
                   <Icon size={13} />
-                  <span className="font-display text-[10px] font-bold tracking-[0.07em] uppercase">{CAT_LABELS[zone]}</span>
+                  <span className="kc-label text-inherit">{CAT_LABELS[zone]}</span>
                 </div>
                 {zoneRows.map(r => (
                   <div key={r.label} className="grid grid-cols-[96px_1fr] sm:grid-cols-[180px_1fr] gap-3 items-center py-[5px]">

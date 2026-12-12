@@ -98,7 +98,7 @@ const others = CONDITION_PAGES.filter((p) => p.slug !== page.slug);
         {page.sections.map((s, i) => (
           <article class="bg-paper rounded-card p-6 sm:p-7">
             <span class="font-display text-[11px] font-bold tracking-[0.08em] text-signal-ink">{String(i + 1).padStart(2, "0")}</span>
-            <h3 class="font-sans font-semibold text-lg text-ink mt-2 mb-2">{s.heading}</h3>
+            <h3 class="font-display text-h3 text-ink mt-2 mb-2">{s.heading}</h3>
             {s.body.map((p) => <p class="text-[15px] text-stone leading-relaxed mt-2">{p}</p>)}
           </article>
         ))}
