@@ -31,6 +31,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Type check
         run: pnpm check
+      - name: Unit tests
+        run: pnpm test
       - name: Kit docs match the engine
         run: pnpm docs:kit:check
       - name: Kit icons
