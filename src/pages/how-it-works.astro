@@ -12,7 +12,6 @@ import { getKitRecommendation, KIT_CONSTANTS } from "../lib/kitLogic";
 import { INTENSITY_OPTIONS, WARMTH_LABELS } from "../components/calculator/constants";
 import { toF } from "../lib/guideData";
 import { abs, articleNode, breadcrumbNode } from "../lib/site";
-import { IconCloudySun, IconGauge, IconHand5Finger, IconRainy, IconChecklist } from "@central-icons-react/round-outlined-radius-3-stroke-2";
 
 const canonical = abs("/how-it-works/");
 const title = "How kitcheck.cc decides what you should wear";
@@ -39,28 +38,26 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
     byline
-    eyebrow="How it works"
-    title="From forecast to <span class='text-coral'>kit list</span>"
+    title="From forecast to kit list"
     lead="kitcheck.cc turns the weather for your ride into a kit list for head, upper body, hands, legs and feet. Here's how, in five steps."
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "How it works" }]}
   />
 
-  <section class="bg-bg">
+  <section class="bg-chalk">
     <div class="container py-16 md:py-20">
       <ol class="max-w-4xl mx-auto flex flex-col gap-4">
 
         <li class="step">
-          <div class="step-num"><IconCloudySun size={20} /></div>
+          <div class="step-num" aria-hidden="true">1</div>
           <div>
-            <p class="step-eyebrow">Step 1</p>
             <h2 class="step-title">The forecast for your whole ride</h2>
             <p class="step-text">
-              The hourly forecast from <a href="https://open-meteo.com" rel="noopener" class="text-coral">Open-Meteo</a> for every
+              The hourly forecast from <a href="https://open-meteo.com" rel="noopener" class="kc-inline-link">Open-Meteo</a> for every
               hour of your ride window: the feels-like temperature (wind chill and humidity included), wind speed and
               the chance of rain. A cold start or rain later in the ride shows up in the advice.
             </p>
@@ -73,24 +70,23 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
         </li>
 
         <li class="step">
-          <div class="step-num"><IconGauge size={20} /></div>
+          <div class="step-num" aria-hidden="true">2</div>
           <div class="min-w-0">
-            <p class="step-eyebrow">Step 2</p>
             <h2 class="step-title">How it feels on the bike</h2>
             <p class="step-text">Riding hard feels much warmer than an easy spin. With a forecast of {t(10)}, it feels like:</p>
             <ul class="grid gap-2 mt-4">
               {effort.map((e) => (
                 <li class="grid grid-cols-[110px_1fr_auto] sm:grid-cols-[150px_1fr_auto] items-center gap-3 text-sm">
-                  <span><strong class="font-head text-text">{e.label}</strong><span class="block text-xs text-text-light">{e.desc}</span></span>
-                  <span class="h-2.5 rounded-full bg-bg-card overflow-hidden"><span class="block h-full rounded-full bg-coral" style={`width:${barWidth(e.c)}`}></span></span>
-                  <span class="font-head font-semibold text-text tabular-nums">{e.c}°C <span class="text-text-light font-normal">{toF(e.c)}°F</span></span>
+                  <span><strong class="font-sans text-ink">{e.label}</strong><span class="block text-xs text-stone">{e.desc}</span></span>
+                  <span class="h-2.5 rounded-full bg-chalk overflow-hidden"><span class="block h-full rounded-full bg-ink" style={`width:${barWidth(e.c)}`}></span></span>
+                  <span class="font-sans font-semibold text-ink tabular-nums">{e.c}°C <span class="text-stone font-normal">{toF(e.c)}°F</span></span>
                 </li>
               ))}
             </ul>
             <p class="step-text mt-5">How warm you naturally run counts too. At a moderate pace and {t(10)}:</p>
             <div class="flex flex-wrap gap-1.5 mt-3">
               {warmth.map((w) => (
-                <span class="font-head text-[12px] font-semibold text-text-mid bg-bg rounded-lg border border-border px-2.5 py-1.5">{w.label}: <span class="text-text">{w.c}°C</span></span>
+                <span class="font-sans text-[12px] font-semibold text-stone bg-chalk rounded-lg px-2.5 py-1.5">{w.label}: <span class="text-ink">{w.c}°C</span></span>
               ))}
             </div>
             <p class="step-text mt-4">
@@ -101,13 +97,12 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
         </li>
 
         <li class="step">
-          <div class="step-num"><IconHand5Finger size={20} /></div>
+          <div class="step-num" aria-hidden="true">3</div>
           <div>
-            <p class="step-eyebrow">Step 3</p>
             <h2 class="step-title">Hands, feet and head are different</h2>
             <p class="step-text">
               Effort warms your body, but your fingers, toes and ears barely benefit. For gloves, overshoes and head
-              covering, effort counts for only about a third and warmth tendency for three quarters. That's why riding
+              covering, effort counts for only about a third and warmth tendency for three quarters. That’s why riding
               hard lightens your layers but not your gloves.
             </p>
             <p class="step-text">
@@ -122,9 +117,8 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
         </li>
 
         <li class="step">
-          <div class="step-num"><IconRainy size={20} /></div>
+          <div class="step-num" aria-hidden="true">4</div>
           <div>
-            <p class="step-eyebrow">Step 4</p>
             <h2 class="step-title">Rain and heat</h2>
             <div class="grid sm:grid-cols-3 gap-2 mt-4">
               <div class="fact"><span class="fact-value">40%</span><span class="fact-text">chance of rain: packable rain jacket as an option</span></div>
@@ -139,9 +133,8 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
         </li>
 
         <li class="step">
-          <div class="step-num"><IconChecklist size={20} /></div>
+          <div class="step-num" aria-hidden="true">5</div>
           <div>
-            <p class="step-eyebrow">Step 5</p>
             <h2 class="step-title">Required and optional</h2>
             <p class="step-text">
               Every zone gets required items and, where it's a judgement call, optional ones: arm warmers on a fresh
@@ -152,22 +145,22 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
         </li>
       </ol>
 
-      <div class="max-w-4xl mx-auto mt-10 rounded-2xl border border-dashed border-black/15 p-6 sm:p-7">
-        <h2 class="font-head font-bold text-lg text-text mb-2">Limits</h2>
-        <p class="text-[15px] text-text-mid leading-relaxed">
+      <div class="max-w-4xl mx-auto mt-10 rounded-card border border-dashed border-black/15 p-6 sm:p-7">
+        <h2 class="font-display text-h3 text-ink mb-2">Limits</h2>
+        <p class="text-[15px] text-stone leading-relaxed">
           The recommendation is a well-informed starting point, not a guarantee. Forecasts can be wrong, especially for
           rain more than a day ahead, and people differ: use the warmth tendency setting if the advice is consistently
-          too warm or too cold for you. The logic is built for road cycling. The <a href="/guide/" class="text-coral">kit guide</a> and
-          the <a href="/guide/cycling-temperature-chart/" class="text-coral">temperature chart</a> use the same logic.
+          too warm or too cold for you. The logic is built for road cycling. The <a href="/guide/" class="kc-inline-link">kit guide</a> and
+          the <a href="/guide/cycling-temperature-chart/" class="kc-inline-link">temperature chart</a> use the same logic.
         </p>
       </div>
 
-      <div class="max-w-4xl mx-auto mt-4 rounded-2xl border border-border bg-white p-6 sm:p-7">
-        <h2 class="font-head font-bold text-lg text-text mb-2">Sources and independence</h2>
-        <ul class="text-[15px] text-text-mid leading-relaxed list-disc pl-5 space-y-1">
-          <li>Forecast data, including the feels-like (apparent) temperature: <a href="https://open-meteo.com/en/docs" rel="noopener" class="text-coral">Open-Meteo forecast API</a></li>
-          <li>Place search and names: <a href="https://open-meteo.com/en/docs/geocoding-api" rel="noopener" class="text-coral">Open-Meteo geocoding</a> and <a href="https://nominatim.org" rel="noopener" class="text-coral">Nominatim</a> (OpenStreetMap)</li>
-          <li>The kit rules are kitcheck.cc's own, tuned on real rides with <a href="/about/" class="text-coral">Raas Racing Team</a>.</li>
+      <div class="max-w-4xl mx-auto mt-4 rounded-card bg-paper p-6 sm:p-7">
+        <h2 class="font-display text-h3 text-ink mb-2">Sources and independence</h2>
+        <ul class="text-[15px] text-stone leading-relaxed list-disc pl-5 space-y-1">
+          <li>Forecast data, including the feels-like (apparent) temperature: <a href="https://open-meteo.com/en/docs" rel="noopener" class="kc-inline-link">Open-Meteo forecast API</a></li>
+          <li>Place search and names: <a href="https://open-meteo.com/en/docs/geocoding-api" rel="noopener" class="kc-inline-link">Open-Meteo geocoding</a> and <a href="https://nominatim.org" rel="noopener" class="kc-inline-link">Nominatim</a> (OpenStreetMap)</li>
+          <li>The kit rules are kitcheck.cc's own, tuned on real rides with <a href="/about/" class="kc-inline-link">Raas Racing Team</a>.</li>
           <li>Brand-neutral: no sponsored products, affiliate links or ads in the advice.</li>
         </ul>
       </div>
@@ -182,22 +175,20 @@ const barWidth = (c: number) => `${Math.max(6, Math.min(100, (c / 25) * 100))}%`
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       gap: 1rem 1.25rem;
-      background: #fff;
-      border: 1px solid var(--color-border);
-      border-radius: 1rem;
+      background: var(--color-paper);
+      border-radius: var(--radius-panel);
       padding: 1.5rem;
     }
     @media (min-width: 640px) { .step { padding: 2rem; gap: 1rem 1.75rem; } }
     .step-num {
       display: flex; align-items: center; justify-content: center;
-      width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
-      background: rgb(255 81 48 / 0.1); color: var(--color-coral);
+      width: 2.75rem; height: 2.75rem;
+      font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1; color: var(--color-ink);
     }
-    .step-eyebrow { font-family: var(--font-head); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-coral); }
-    .step-title { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; color: var(--color-text); margin: 0.25rem 0 0.5rem; }
-    .step-text { font-size: 0.9375rem; line-height: 1.75; color: var(--color-text-mid); margin-top: 0.5rem; }
-    .fact { display: flex; flex-direction: column; gap: 0.25rem; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 0.75rem; padding: 0.875rem 1rem; }
-    .fact-value { font-family: var(--font-head); font-weight: 700; font-size: 1.375rem; color: var(--color-text); }
-    .fact-text { font-size: 0.8125rem; line-height: 1.5; color: var(--color-text-mid); }
+    .step-title { font-family: var(--font-display); font-weight: 600; font-size: var(--text-h3); line-height: var(--text-h3--line-height); letter-spacing: var(--text-h3--letter-spacing); color: var(--color-ink); margin: 0.25rem 0 0.5rem; }
+    .step-text { font-size: 0.9375rem; line-height: 1.75; color: var(--color-stone); margin-top: 0.5rem; }
+    .fact { display: flex; flex-direction: column; gap: 0.25rem; background: var(--color-chalk); border-radius: var(--radius-card); padding: 0.875rem 1rem; }
+    .fact-value { font-family: var(--font-display); font-weight: 600; font-size: var(--text-num); font-variant-numeric: tabular-nums; color: var(--color-ink); }
+    .fact-text { font-size: 0.8125rem; line-height: 1.5; color: var(--color-stone); }
   </style>
 </Base>

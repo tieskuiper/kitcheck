@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-12
+
+### Changed
+- Brand v2.1: signal orange #FF4D00, Unbounded headings and numbers, DM Sans text, the serif only as one hero phrase, new logo, emblem favicon, app icons and share image, chalk and paper surfaces, flat cards
+- Temperature colours from one set of seven bands (`getTempBand()`), shown as a coloured tag on the temperature where temperatures are explained; no loose colour bars or dots
+- /guide/ is easier to navigate: a sticky section bar, a jump-to-your-temperature scale in the hero, each band's kit as illustrated tiles, the six rules without boxes, and the weather and kit-item guides in one section (text, headings and structured data unchanged)
+- No labels above headings; links are ink with a permanent orange underline, never orange text
+- One size for every control: buttons 44px, nav, °C/°F switch and menu button 44px
+
+### Added
+- The °C/°F switch is in the header on every page; the calculator, the chart and the temperatures in the page text follow it, and the choice is remembered (same `kitcheck-unit` key as before)
+- Subtle motion: kit result, accordions, mobile menu, nav pills, button hovers and presses, tooltip, cookie banner; all instant with reduced motion
+
+### Performance
+- The route map and its CSS load only when a GPX route is shown; the calculator and chart hydrate when the browser is idle; the serif font is preloaded only on the two pages that use it
+
 ## [1.5.0] - 2026-11-30
 
 ### Changed

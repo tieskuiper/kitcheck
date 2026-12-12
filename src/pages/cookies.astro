@@ -10,28 +10,28 @@ import SiteFooter from "../components/SiteFooter.astro";
   canonical="https://kitcheck.cc/cookies/"
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary">Use the calculator</a>
+    <a href="/" class="btn-primary hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
-  <section class="bg-bg">
+  <section class="bg-chalk">
     <div class="container">
       <div class="max-w-2xl pt-16 md:pt-18 lg:pt-20 pb-12 md:pb-14">
-        <nav class="flex items-center gap-2 text-xs text-text-light mb-5">
-          <a href="/" class="hover:text-text-mid transition-colors">kitcheck.cc</a>
+        <nav class="flex items-center gap-2 text-xs text-stone mb-5">
+          <a href="/" class="hover:text-stone transition-colors">kitcheck.cc</a>
           <span>›</span>
-          <span class="text-text-mid">Cookie policy</span>
+          <span class="text-stone">Cookie policy</span>
         </nav>
-        <h1 class="font-head text-3xl md:text-4xl font-bold tracking-tight leading-[1.1] text-text mb-4">
+        <h1 class="font-display text-h1 text-ink mb-4">
           Cookie policy
         </h1>
-        <p class="text-text-mid leading-relaxed">
+        <p class="text-stone leading-relaxed">
           Last updated: October 2026
         </p>
       </div>
     </div>
   </section>
 
-  <section class="bg-bg border-t border-border">
+  <section class="bg-chalk border-t border-mist">
     <div class="container py-14 md:py-18">
       <div class="max-w-2xl prose-custom">
 
@@ -46,7 +46,7 @@ import SiteFooter from "../components/SiteFooter.astro";
           <button type="button" data-consent-open class="btn-secondary">Change cookie settings</button>
         </div>
 
-        <h2>Storage that doesn't need consent</h2>
+        <h2>Storage that doesn’t need consent</h2>
         <p>
           These only remember choices you make yourself, stay in your browser and are never
           sent to us or anyone else.
@@ -72,6 +72,12 @@ import SiteFooter from "../components/SiteFooter.astro";
                 <td>Local storage</td>
                 <td>Remembers whether you chose °C or °F</td>
                 <td>Until you clear your browser data</td>
+              </tr>
+              <tr>
+                <td><code>kc-nav-last</code></td>
+                <td>Session storage</td>
+                <td>Remembers which menu item you came from, so the menu highlight can slide to the new page</td>
+                <td>When you close the tab</td>
               </tr>
             </tbody>
           </table>
@@ -143,10 +149,11 @@ import SiteFooter from "../components/SiteFooter.astro";
 
 <style>
   .prose-custom h2 {
-    font-family: var(--font-head, inherit);
-    font-weight: 700;
+    font-family: var(--font-sans, inherit);
+    font-weight: 600;
+    text-wrap: balance;
     font-size: 1.125rem;
-    color: var(--color-text);
+    color: var(--color-ink);
     margin-top: 2rem;
     margin-bottom: 0.5rem;
   }
@@ -154,22 +161,23 @@ import SiteFooter from "../components/SiteFooter.astro";
   .prose-custom ul {
     font-size: 0.9375rem;
     line-height: 1.75;
-    color: var(--color-text-mid);
+    color: var(--color-stone);
     margin-bottom: 1rem;
   }
   .prose-custom a {
-    color: var(--color-coral);
-    text-decoration: none;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .prose-custom a:hover {
     opacity: 0.75;
   }
   .prose-custom code {
     font-size: 0.8125rem;
-    background: #f3f4f6;
+    background: var(--color-chalk);
     border-radius: 4px;
-    padding: 1px 5px;
-    color: var(--color-text);
+    padding: 0 4px;
+    color: var(--color-ink);
   }
   .consent-box {
     display: flex;
@@ -177,15 +185,14 @@ import SiteFooter from "../components/SiteFooter.astro";
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: #fff;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: 14px 16px;
+    background: var(--color-paper);
+    border-radius: var(--radius-card);
+    padding: 16px;
     margin: 0.5rem 0 1.5rem;
   }
   .prose-custom .consent-status {
     margin: 0;
-    color: var(--color-text);
+    color: var(--color-ink);
   }
   .cookie-table-wrap {
     overflow-x: auto;
@@ -206,20 +213,20 @@ import SiteFooter from "../components/SiteFooter.astro";
   }
   th {
     text-align: left;
-    font-family: var(--font-head, inherit);
+    font-family: var(--font-sans, inherit);
     font-weight: 600;
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--color-text-mid);
+    color: var(--color-stone);
     padding: 8px 12px;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-mist);
   }
   td {
-    padding: 10px 12px;
+    padding: 8px 12px;
     font-size: 0.8125rem;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text-mid);
+    border-bottom: 1px solid var(--color-mist);
+    color: var(--color-stone);
     vertical-align: top;
   }
   tr:last-child td {

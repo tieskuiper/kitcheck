@@ -2,50 +2,52 @@
 const { pathname } = Astro.url;
 
 const NAV = [
+  { href: "/", label: "Calculator" },
   { href: "/guide/", label: "Kit guide" },
   { href: "/guide/cycling-temperature-chart/", label: "Temperature chart" },
 ];
 // The guide link stays active on every guide article, except the chart (its own item)
 const isActive = (href: string) =>
-  href === "/guide/"
+  href === "/" ? pathname === "/" : href === "/guide/"
     ? pathname.startsWith("/guide/") && !pathname.startsWith("/guide/cycling-temperature-chart/")
     : pathname.startsWith(href);
 ---
 
-<header class="bg-bg/90 backdrop-blur-md border-b border-border sticky top-0 z-40">
+<header class="bg-chalk/90 backdrop-blur-md sticky top-0 z-40">
   <div class="container">
-    <div class="flex items-center justify-between gap-4 h-16">
-      <a
-        href="/"
-        class="font-head font-bold text-xl text-text tracking-tight hover:opacity-80 transition-opacity shrink-0"
-      >
-        kitcheck<span class="text-coral">.cc</span>
+    <!-- Three columns: the nav sits dead centre whatever the logo and actions measure -->
+    <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-6 h-16">
+      <a href="/" aria-label="KitCheck home" class="justify-self-start shrink-0 hover:opacity-80 transition-opacity">
+        <img src="/logo/kitcheck-logo.svg" alt="kitcheck" width="153" height="20" class="h-[18px] md:h-5 w-auto" />
       </a>
 
-      <nav class="hidden md:flex items-center gap-1" aria-label="Main">
+      <nav class="hidden md:inline-flex kc-nav col-start-2" aria-label="Main" data-nav>
+        <!-- Sliding pills (progressive enhancement): soft one follows hover, ink one marks the page -->
+        <span class="kc-nav-pill kc-nav-pill-hover" aria-hidden="true"></span>
+        <span class="kc-nav-pill kc-nav-pill-active" aria-hidden="true"></span>
         {NAV.map((n) => (
-          <a
-            href={n.href}
-            aria-current={isActive(n.href) ? "page" : undefined}
-            class={`font-head text-sm font-semibold px-3 py-2 rounded-lg transition-colors ${isActive(n.href) ? "text-text bg-black/4" : "text-text-mid hover:text-text"}`}
-          >
-            {n.label}
-          </a>
+          <a href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>{n.label}</a>
         ))}
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="col-start-3 justify-self-end flex items-center gap-2">
         <slot />
-        <!-- Mobile menu: <details> needs no JavaScript -->
-        <details class="md:hidden relative group">
-          <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-center size-9 rounded-lg border border-border cursor-pointer" aria-label="Menu">
-            <svg class="size-4 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-            <svg class="size-4 hidden group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <!-- °C/°F on every page: the calculator, the chart and the temperatures in the text follow it (lib/unit-text.ts) -->
+        <div class="kc-seg" role="group" aria-label="Temperature unit" data-unit-switch>
+          <button type="button" data-unit="C" aria-pressed="true">°C</button>
+          <button type="button" data-unit="F" aria-pressed="false">°F</button>
+        </div>
+        <!-- Mobile menu: <details> works without JavaScript; lib/motion-ui.ts adds the open/close motion -->
+        <details class="md:hidden relative group" data-menu>
+          <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center justify-center size-11 rounded-full bg-paper cursor-pointer" aria-label="Menu">
+            <span class="kc-menu-icon" aria-hidden="true">
+            <svg class="kc-bars size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            <svg class="kc-x size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </span>
           </summary>
-          <nav class="absolute right-0 top-[calc(100%+8px)] w-56 bg-white rounded-xl border border-border shadow-[0_12px_32px_rgba(0,0,0,0.12)] p-1.5" aria-label="Main">
-            <a href="/" class="block font-head text-sm font-semibold px-3 py-2.5 rounded-lg text-text-mid hover:bg-black/4">Calculator</a>
+          <nav class="absolute right-0 top-[calc(100%+8px)] w-56 bg-paper rounded-card shadow-pop p-1.5" aria-label="Main">
             {NAV.map((n) => (
-              <a href={n.href} class={`block font-head text-sm font-semibold px-3 py-2.5 rounded-lg hover:bg-black/4 ${isActive(n.href) ? "text-text" : "text-text-mid"}`}>{n.label}</a>
+              <a href={n.href} class={`kc-menu-link block font-sans text-[15px] font-medium px-3 py-3 rounded-card hover:bg-chalk hover:text-ink ${isActive(n.href) ? "text-ink" : "text-stone"}`}><span>{n.label}</span></a>
             ))}
           </nav>
         </details>
@@ -53,3 +55,65 @@ const isActive = (href: string) =>
     </div>
   </div>
 </header>
+
+<script>
+  // °C/°F switch: paints the saved or detected unit, announces a change to the page (kitcheck:unit),
+  // and follows changes made elsewhere (the chart's own switch). lib/units holds the preference.
+  import { preferredUnit, saveUnit, type Unit } from "../lib/units";
+  const unitButtons = document.querySelectorAll<HTMLButtonElement>("[data-unit-switch] [data-unit]");
+  const paintUnit = (u: Unit) => unitButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.unit === u)));
+  paintUnit(preferredUnit());
+  unitButtons.forEach((b) => b.addEventListener("click", () => {
+    const u = b.dataset.unit as Unit;
+    saveUnit(u);
+    window.dispatchEvent(new CustomEvent("kitcheck:unit", { detail: { unit: u } }));
+  }));
+  window.addEventListener("kitcheck:unit", (e) => paintUnit((e as CustomEvent<{ unit: Unit }>).detail.unit));
+
+  // Nav pills: the ink pill slides from the last page's item to this one, the soft pill follows
+  // the pointer and keyboard focus. Without JS the plain aria-current pill from brand.css stays.
+  const nav = document.querySelector<HTMLElement>("[data-nav]");
+  if (nav) {
+    const active = nav.querySelector<HTMLElement>(".kc-nav-pill-active")!;
+    const hover = nav.querySelector<HTMLElement>(".kc-nav-pill-hover")!;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("a")];
+    const current = links.find((a) => a.getAttribute("aria-current") === "page");
+    // Each pill spans the whole nav and is clipped to the item: clip-path glides between items
+    // without animating width (no layout work per frame).
+    const place = (pill: HTMLElement, a: HTMLElement, animate = true) => {
+      if (!animate) pill.style.transition = "none";
+      const right = nav.clientWidth - a.offsetLeft - a.offsetWidth;
+      pill.style.clipPath = `inset(0 ${right}px 0 ${a.offsetLeft}px round 9999px)`;
+      if (!animate) { void pill.offsetWidth; pill.style.transition = ""; }
+    };
+    nav.classList.add("js");
+
+    const KEY = "kc-nav-last";
+    let from: HTMLAnchorElement | undefined;
+    try { from = links.find((a) => a.getAttribute("href") === sessionStorage.getItem(KEY)); } catch { /* storage blocked */ }
+    if (current) {
+      current.dataset.on = "";
+      place(active, from ?? current, false);
+      active.style.opacity = "1";
+      requestAnimationFrame(() => place(active, current));
+      try { sessionStorage.setItem(KEY, current.getAttribute("href")!); } catch { /* storage blocked */ }
+    }
+
+    const show = (a: HTMLAnchorElement) => {
+      if (a === current) { hover.classList.remove("on"); return; }
+      place(hover, a, !hover.classList.contains("on"));
+      hover.classList.add("on");
+    };
+    links.forEach((a) => {
+      a.addEventListener("pointerenter", () => show(a));
+      a.addEventListener("focus", () => show(a));
+    });
+    nav.addEventListener("pointerleave", () => hover.classList.remove("on"));
+    nav.addEventListener("focusout", (e) => { if (!nav.contains(e.relatedTarget as Node)) hover.classList.remove("on"); });
+
+    // Widths change once the web font has loaded and on resize
+    const settle = () => { if (current) place(active, current, false); };
+    document.fonts?.ready.then(settle);
+    window.addEventListener("resize", settle);
+  }
+</script>

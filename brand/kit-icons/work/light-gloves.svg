@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Light gloves (hands). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/light-gloves.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Light gloves</title>
+  <g id="artwork">
+    <rect id="ink-1" x="21" y="13" width="5" height="21" rx="2.5" fill="#111111"/>
+    <rect id="ink-2" x="27" y="9" width="5" height="25" rx="2.5" fill="#111111"/>
+    <rect id="ink-3" x="33" y="10" width="5" height="24" rx="2.5" fill="#111111"/>
+    <rect id="ink-4" x="39" y="15" width="5" height="19" rx="2.5" fill="#111111"/>
+    <path id="ink-5" d="M13 22 C11 19 13 16 16 17 L24 27 L22 33 Z" fill="#111111"/>
+    <path id="ink-6" d="M21 28 h23 v14 c0 6 -5 9 -11.5 9 c-7 0 -11.5 -3 -11.5 -9 z" fill="#111111"/>
+    <rect id="ink-7" x="22" y="44" width="21" height="15" rx="3" fill="#111111"/>
+    <rect id="charcoal-1" x="22" y="56" width="21" height="2" rx="1" fill="#3A3A38"/>
+  </g>
+</svg>

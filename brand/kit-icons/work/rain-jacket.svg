@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Rain jacket (upper body). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/rain-jacket.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Rain jacket</title>
+  <g id="artwork">
+    <path id="light-1" d="M22 9 L11 15 L5 45 L12 46.5 L19 25 Z M42 9 L53 15 L59 45 L52 46.5 L45 25 Z" fill="#E4D8C0"/>
+    <path id="light-2" d="M22 9 Q32 15 42 9 L45 11 L45 55 Q32 58 19 55 L19 11 Z" fill="#E4D8C0"/>
+    <path id="charcoal-1" d="M19 52 Q32 57 45 52 L45 55 Q32 60 19 55 Z" fill="#3A3A38"/>
+    <path id="light-3" d="M25 5 L39 5 L40 12 Q32 16 24 12 Z" fill="#E4D8C0"/>
+    <path id="cream-1" d="M25 5 L39 5 L39.4 7.5 L24.6 7.5 Z" fill="#F6EFE2"/>
+    <rect id="ink-1" x="31.2" y="7" width="1.6" height="49" rx=".8" fill="#111111"/>
+    <path id="cream-2" d="M19 13 L19 52 M45 13 L45 52" stroke="#F6EFE2" stroke-width="1.4"/>
+  </g>
+</svg>

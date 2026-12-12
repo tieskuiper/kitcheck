@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Toe covers (feet). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/toe-covers.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Toe covers</title>
+  <g id="artwork">
+    <path id="stone-1" d="M8 46 L8 34 C8 30 11 28 15 28 L27 28 C35 30 45 33 52 36 C57 38 59 41 59 44 L59 46 Z" fill="#BDBAB2"/>
+    <path id="stone-2" d="M14 28 L26 28 L24 22 L16 22 Z" fill="#BDBAB2"/>
+    <path id="ink-1" d="M35 30.5 C42 32.3 47.5 34 52 36 C57 38 59 41 59 44 L59 46 L35 46 Z" fill="#111111"/>
+    <rect id="stone-3" x="7" y="46" width="53" height="4" rx="2" fill="#BDBAB2"/>
+    <rect id="charcoal-1" x="30" y="50" width="10" height="2.5" rx="1" fill="#3A3A38"/>
+  </g>
+</svg>

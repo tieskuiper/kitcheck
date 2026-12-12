@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Bib shorts (lower body). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/bib-shorts.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Bib shorts</title>
+  <g id="artwork">
+    <path id="cream-1" d="M19 5 h6 l4 23 h-6 z M45 5 h-6 l-4 23 h6 z" fill="#F6EFE2"/>
+    <path id="ink-1" d="M17 27 h30 l2 22 h-14 l-3 -10 l-3 10 h-14 z" fill="#111111"/>
+    <path id="signal-1" d="M15 46 h14 v3 h-14 z M35 46 h14 v3 h-14 z" fill="#FF4D00"/>
+  </g>
+</svg>

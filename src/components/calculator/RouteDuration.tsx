@@ -32,10 +32,10 @@ export default function RouteDuration({ route, duration, speedKmh, speedSource, 
     <div className="mt-4">
       <div className="flex justify-between items-baseline mb-2">
         <Label text="Est. duration" />
-        <span className="font-head text-[22px] font-bold text-coral">{fmtDuration(duration)}</span>
+        <span className="kc-num text-[15px] font-semibold text-ink">{fmtDuration(duration)}</span>
       </div>
 
-      <div className="bg-bg-card rounded-[10px] px-3 py-[10px] text-[11px] text-text-mid leading-[1.5]">
+      <div className="bg-chalk rounded-[10px] px-3 py-[10px] text-[11px] text-stone leading-[1.5]">
         <div className="flex items-start justify-between gap-3">
           <p className="m-0">
             <strong>{fmtDistance(route.distanceKm, unit)}</strong>
@@ -49,7 +49,7 @@ export default function RouteDuration({ route, duration, speedKmh, speedSource, 
             onClick={() => setOpen(o => !o)}
             aria-expanded={open}
             aria-controls="route-speed"
-            className="shrink-0 font-head text-[11px] font-semibold text-coral cursor-pointer hover:opacity-75"
+            className="shrink-0 kc-inline-link font-sans text-[11px] font-semibold cursor-pointer"
           >
             {open ? 'Done' : 'Adjust'}
           </button>
@@ -58,10 +58,10 @@ export default function RouteDuration({ route, duration, speedKmh, speedSource, 
         {open && (
           <div id="route-speed" className="mt-3 pt-3 border-t border-black/[6%]">
             <div className="flex justify-between items-baseline mb-1">
-              <label htmlFor="route-speed-input" className="font-head text-[11px] font-semibold text-text">
+              <label htmlFor="route-speed-input" className="font-sans text-[11px] font-semibold text-ink">
                 Your average speed
               </label>
-              <span className="font-head text-[13px] font-bold text-coral">{fmtSpeed(speedKmh, unit)}</span>
+              <span className="font-sans text-[13px] font-semibold text-ink">{fmtSpeed(speedKmh, unit)}</span>
             </div>
             <input
               id="route-speed-input"
@@ -71,9 +71,9 @@ export default function RouteDuration({ route, duration, speedKmh, speedSource, 
               onChange={e => onSpeedChange(fromDisplay(Number(e.target.value)))}
             />
             <div className="flex justify-between items-center mt-1">
-              <span className="text-text-light">Like the avg speed in Strava or on your bike computer. Remembered for your next route.</span>
+              <span className="text-stone">Like the avg speed in Strava or on your bike computer. Remembered for your next route.</span>
               {speedSource !== 'estimate' && (
-                <button type="button" onClick={onReset} className="shrink-0 ml-3 font-head text-[11px] font-semibold text-text-mid underline underline-offset-2 cursor-pointer hover:text-text">
+                <button type="button" onClick={onReset} className="shrink-0 ml-3 font-sans text-[11px] font-semibold text-stone underline underline-offset-2 cursor-pointer hover:text-ink">
                   Use estimate
                 </button>
               )}

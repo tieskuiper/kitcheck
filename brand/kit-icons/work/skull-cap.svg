@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Skull cap (head). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/skull-cap.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Skull cap</title>
+  <g id="artwork">
+    <path id="ink-1" d="M10 42 C10 24 20 14 32 14 C44 14 54 24 54 42 C47 38 17 38 10 42 Z" fill="#111111"/>
+    <path id="signal-1" d="M30 14.2 C31.3 14 32.7 14 34 14.2 L34 38.3 L30 38.3 Z" fill="#FF4D00"/>
+    <path id="charcoal-1" d="M10 42 C17 38 47 38 54 42 L54 46 C47 42 17 42 10 46 Z" fill="#3A3A38"/>
+  </g>
+</svg>

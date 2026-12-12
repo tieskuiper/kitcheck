@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KitCheck — brand reference v2.1</title>
+<link rel="icon" href="icons/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@1&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--chalk:#F4F3F0;--paper:#FFF;--mist:#E4E3DF;--ink:#111;--stone:#6B6A66;--signal:#FF4D00;--signal-ink:#B93800}
+*{box-sizing:border-box}body{margin:0;background:var(--chalk);color:var(--ink);font:16px/24px "DM Sans",system-ui,sans-serif}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+header img{height:26px}
+.nav{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--paper)}
+.nav a{font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;color:var(--ink);text-decoration:none}
+.nav a.on{background:var(--ink);color:var(--chalk)}
+.tog{display:inline-flex;padding:3px;border-radius:999px;background:var(--paper);font-size:13px;font-weight:600}
+.tog span{padding:4px 10px;border-radius:999px}.tog .on{background:var(--ink);color:var(--chalk)}
+.label{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.hero{text-align:center;padding:64px 0 72px;display:flex;flex-direction:column;align-items:center;gap:12px}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:600;margin:0}
+.h-hero{font-size:44px;line-height:48px;letter-spacing:-.03em;max-width:720px}
+.h-hero em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.15em;letter-spacing:-.01em}
+.lead{font-size:18px;line-height:28px;color:var(--stone);max-width:520px;margin:4px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--signal)}.btn.s2{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.wave{font-weight:600;padding-bottom:6px;color:var(--ink);text-decoration:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M0 6.5 Q8 1 16 6 T32 6' fill='none' stroke='%23ff4d00' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 100%/20px 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:80px}
+.panel{background:var(--paper);border-radius:16px;padding:20px}
+.num-xl{font:700 56px/56px Unbounded,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.unit{font:500 18px "DM Sans";color:var(--stone);letter-spacing:0;margin-left:4px}
+.num{font:600 20px/24px Unbounded,sans-serif;letter-spacing:-.01em}
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:14px 0 6px}.scale i{height:8px;border-radius:6px}
+.scale i.on{outline:2px solid var(--ink);outline-offset:1px}
+.ticks{display:grid;grid-template-columns:repeat(7,1fr);font-size:12px;color:var(--stone);text-align:center}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--mist);border-bottom:1px solid var(--mist);margin:16px -20px 0}
+.strip div{padding:10px 20px}.strip div+div{border-left:1px solid var(--mist)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--mist)}
+.ck{width:20px;height:20px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);flex:none;display:grid;place-items:center}
+.ck.on{background:var(--signal);box-shadow:none}
+.ck.on::after{content:"";width:10px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.row .n{flex:1;font-weight:500}.row .z{font-size:14px;color:var(--stone)}
+.sw{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:8px;margin-top:12px}
+.sw div{border-radius:12px;height:72px;padding:10px;font-size:12px;font-weight:600;display:flex;align-items:flex-end}
+.tbands{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.tbands div{border-radius:8px;padding:10px 8px 8px;display:flex;flex-direction:column;gap:2px}
+.tbands b{font:600 18px/20px Unbounded,sans-serif;letter-spacing:-.01em}.tbands span{font-size:11px;font-weight:500}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}td{padding:7px 0;border-top:1px solid var(--mist);vertical-align:top}td:first-child{color:var(--stone);width:38%}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="logo/kitcheck-logo.svg" alt="kitcheck">
+<nav class="nav"><a class="on" href="#">Calculator</a><a href="#">Kit guide</a><a href="#">Temperature chart</a></nav>
+<span class="tog"><span class="on">°C</span><span>°F</span></span>
+</header>
+
+<section class="hero">
+<span class="label">Free kit calculator for cyclists</span>
+<h1 class="h-hero">What to wear cycling <em>today.</em></h1>
+<p class="lead">Your town, your start time, how hard you're going. KitCheck reads the hourly forecast and gives you a kit list.</p>
+<div style="display:flex;gap:8px;margin-top:12px"><a class="btn p" href="#">Check my kit <img src="elements/arrow-right.svg" width="16" alt=""></a><a class="btn s2" href="#">Kit guide</a></div>
+<a class="wave" href="#" style="margin-top:14px;font-size:15px">Read the 10 °C guide</a>
+</section>
+
+<div class="grid">
+<div class="panel">
+<span class="label">Tue 07:30 · Leiden · 2h 30m</span>
+<div style="display:flex;align-items:baseline;gap:14px;margin-top:10px"><span class="num-xl">6<span class="unit">°C</span></span><span style="font-size:14px;color:var(--stone)">feels like at the start, 9 °C by 10:00</span></div>
+<div class="scale"><i style="background:#3F3AB8"></i><i style="background:#2D7DEB"></i><i class="on" style="background:#45BDE6"></i><i style="background:#4FC08D"></i><i style="background:#F2CF30"></i><i style="background:#FF9A1A"></i><i style="background:#D42F25"></i></div>
+<div class="ticks"><span>−5</span><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div>
+<div class="strip"><div><div class="label">Wind</div><span class="num">18</span><span class="unit" style="font-size:13px">km/h W</span></div><div><div class="label">Rain</div><span class="num">10</span><span class="unit" style="font-size:13px">%</span></div><div><div class="label">Sunrise</div><span class="num">08:28</span></div></div>
+<h3 style="font-size:18px;line-height:24px;letter-spacing:-.01em;margin:18px 0 6px">Your kit</h3>
+<div class="row"><span class="ck on"></span><span class="n">Thermal base layer</span><span class="z">core</span></div>
+<div class="row"><span class="ck on"></span><span class="n">Long-sleeve jersey</span><span class="z">core</span></div>
+<div class="row"><span class="ck"></span><span class="n">Gilet</span><span class="z">pocket</span></div>
+<div class="row"><span class="ck"></span><span class="n">Light full-finger gloves</span><span class="z">hands</span></div>
+<div class="row"><span class="ck"></span><span class="n">Bib tights</span><span class="z">legs</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="panel">
+<span class="label">Colour</span>
+<div class="sw"><div style="background:#FF4D00">signal #FF4D00</div><div style="background:#111;color:#F4F3F0">ink</div><div style="background:#F4F3F0;box-shadow:inset 0 0 0 1px #DAD8D1">chalk</div><div style="background:#E4E3DF">mist</div></div>
+<span class="label" style="display:block;margin-top:18px">Temperature (data only)</span>
+<div class="tbands">
+<div style="background:#3F3AB8;color:#fff"><b>−5°</b><span>freezing</span></div>
+<div style="background:#2D7DEB"><b>0°</b><span>cold</span></div>
+<div style="background:#45BDE6"><b>5°</b><span>chilly</span></div>
+<div style="background:#4FC08D"><b>10°</b><span>cool</span></div>
+<div style="background:#F2CF30"><b>15°</b><span>mild</span></div>
+<div style="background:#FF9A1A"><b>20°</b><span>warm</span></div>
+<div style="background:#D42F25;color:#fff"><b>25°</b><span>hot</span></div>
+</div>
+</div>
+<div class="panel">
+<span class="label">Type roles</span>
+<table>
+<tr><td>Unbounded 600</td><td><span style="font:600 18px/24px Unbounded;letter-spacing:-.01em">Headings and numbers</span></td></tr>
+<tr><td>DM Sans 400–600</td><td>Body, UI, buttons, nav, labels, units</td></tr>
+<tr><td>Instrument Serif italic</td><td><em style="font:italic 20px 'Instrument Serif'">one closing phrase</em> in the hero H1 only</td></tr>
+</table>
+</div>
+<div class="panel" style="display:flex;align-items:center;gap:20px">
+<img src="icons/app-icon-orange.svg" width="64" alt="App icon">
+<img src="logo/kitcheck-emblem.svg" width="84" alt="Emblem">
+<img src="elements/sticker.svg" width="76" alt="Sticker">
+<span style="font-size:14px;line-height:20px;color:var(--stone)">App icon (tile, only alone) · emblem · sticker</span>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

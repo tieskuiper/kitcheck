@@ -7,21 +7,21 @@
   aria-modal="false"
   aria-labelledby="cookie-banner-title"
   aria-describedby="cookie-banner-text"
-  class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-border shadow-[0_-4px_24px_rgba(0,0,0,0.06)] px-4 py-4 hidden"
+  class="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-50 mx-auto max-w-site bg-paper rounded-panel shadow-pop px-5 py-5 kc-rise hidden"
 >
-  <div class="container">
+  <div>
     <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
       <div class="flex-1">
-        <p id="cookie-banner-title" class="font-head text-sm font-bold text-text mb-1">Analytics cookies</p>
-        <p id="cookie-banner-text" class="text-text-mid text-sm leading-relaxed">
+        <p id="cookie-banner-title" class="font-sans text-[15px] font-semibold text-ink mb-1">Analytics cookies</p>
+        <p id="cookie-banner-text" class="text-stone text-sm leading-relaxed">
           Can we use Google Analytics to see how the calculator is used? It sets cookies and
-          shares usage data with Google. You can change your choice any time via <em>Cookie settings</em> at the bottom of each page. <a href="/cookies/" class="underline hover:opacity-75 transition-opacity">Cookie policy</a>
+          shares usage data with Google. You can change your choice any time via <em>Cookie settings</em> at the bottom of each page. <a href="/cookies/" class="kc-inline-link">Cookie policy</a>
         </p>
       </div>
       <!-- Equal weight on purpose: declining must be as easy as accepting -->
       <div class="flex gap-2 shrink-0 justify-end">
-        <button id="cookie-decline" type="button" class="btn-secondary min-w-[96px]">Decline</button>
-        <button id="cookie-accept" type="button" class="btn-secondary min-w-[96px]">Accept</button>
+        <button id="cookie-decline" type="button" class="btn-secondary-outline min-w-[104px]">Decline</button>
+        <button id="cookie-accept" type="button" class="btn-secondary-outline min-w-[104px]">Accept</button>
       </div>
     </div>
   </div>
@@ -34,13 +34,20 @@
   const acceptBtn = document.getElementById('cookie-accept')!
   const declineBtn = document.getElementById('cookie-decline')!
 
+  // Leaves the way it came (global.css .kc-leaving), then hides; instant with reduced motion
+  const hide = () => {
+    if (banner.classList.contains('hidden')) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { banner.classList.add('hidden'); return }
+    banner.classList.add('kc-leaving')
+    setTimeout(() => { banner.classList.add('hidden'); banner.classList.remove('kc-leaving') }, 180)
+  }
   const show = (focus: boolean) => {
-    banner.classList.remove('hidden')
+    banner.classList.remove('kc-leaving', 'hidden')
     if (focus) declineBtn.focus()
   }
   const choose = (status: ConsentStatus) => {
     setConsent(status)
-    banner.classList.add('hidden')
+    hide()
   }
 
   const consent = getConsent()
@@ -50,5 +57,5 @@
   acceptBtn.addEventListener('click', () => choose('accepted'))
   declineBtn.addEventListener('click', () => choose('declined'))
   window.addEventListener('kitcheck:consent-open', () => show(true))
-  banner.addEventListener('keydown', e => { if (e.key === 'Escape' && getConsent() !== null) banner.classList.add('hidden') })
+  banner.addEventListener('keydown', e => { if (e.key === 'Escape' && getConsent() !== null) hide() })
 </script>

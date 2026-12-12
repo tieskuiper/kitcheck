@@ -54,7 +54,7 @@ const canonical = abs("/sitemap/");
   schema={[breadcrumbNode([{ name: "kitcheck.cc", url: abs("/") }, { name: "Sitemap", url: canonical }])]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
@@ -63,25 +63,25 @@ const canonical = abs("/sitemap/");
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "Sitemap" }]}
   />
 
-  <section class="bg-bg">
+  <section class="bg-chalk">
     <div class="container py-16 md:py-20">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
         {sections.map((s) => (
           <nav aria-label={s.title}>
-            <h2 class="flex items-baseline gap-2 font-head font-bold text-base text-text pb-2 mb-3 border-b border-border">
+            <h2 class="flex items-baseline gap-2 font-display text-h3 text-ink pb-2 mb-3 border-b border-mist">
               {s.title}
-              <span class="font-normal text-xs text-text-light">{s.links.length}</span>
+              <span class="font-normal text-xs text-stone">{s.links.length}</span>
             </h2>
             <ul class="space-y-2">
               {s.links.map((l) => (
-                <li><a href={l.href} class="text-[15px] text-text-mid hover:text-coral transition-colors">{l.label}</a></li>
+                <li><a href={l.href} class="text-[15px] text-stone kc-hover-line">{l.label}</a></li>
               ))}
             </ul>
           </nav>
         ))}
       </div>
-      <p class="text-xs text-text-light mt-12">
-        For search engines and AI tools: <a href="/sitemap-index.xml" class="hover:text-text-mid">sitemap-index.xml</a> · <a href="/llms.txt" class="hover:text-text-mid">llms.txt</a> · <a href="/llms-full.txt" class="hover:text-text-mid">llms-full.txt</a>
+      <p class="text-xs text-stone mt-12">
+        For search engines and AI tools: <a href="/sitemap-index.xml" class="hover:text-stone">sitemap-index.xml</a>, <a href="/llms.txt" class="hover:text-stone">llms.txt</a> and <a href="/llms-full.txt" class="hover:text-stone">llms-full.txt</a>
       </p>
     </div>
   </section>

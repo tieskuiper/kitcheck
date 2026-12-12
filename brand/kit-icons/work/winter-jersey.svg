@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Winter jersey (upper body). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/winter-jersey.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Winter jersey</title>
+  <g id="artwork">
+    <path id="ink-1" d="M22 9 L11 15 L5 45 L12 46.5 L19 25 Z M42 9 L53 15 L59 45 L52 46.5 L45 25 Z" fill="#111111"/>
+    <path id="ink-2" d="M22 9 Q32 15 42 9 L45 11 L45 55 Q32 58 19 55 L19 11 Z" fill="#111111"/>
+    <path id="signal-1" d="M5.6 42 L12.6 43.5 L12 46.5 L5 45 Z M58.4 42 L51.4 43.5 L52 46.5 L59 45 Z" fill="#FF4D00"/>
+    <path id="ink-3" d="M25 5 L39 5 L40 12 Q32 16 24 12 Z" fill="#111111"/>
+    <path id="signal-2" d="M25 5 L39 5 L39.4 7.5 L24.6 7.5 Z" fill="#FF4D00"/>
+    <rect id="signal-3" x="31.2" y="7" width="1.6" height="49" rx=".8" fill="#FF4D00"/>
+  </g>
+</svg>

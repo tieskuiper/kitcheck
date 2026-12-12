@@ -5,28 +5,20 @@ import type { GpxRoute } from '../../lib/gpx'
 import { VECTOR_STYLE_URL, VECTOR_ATTRIBUTION, FALLBACK_RASTER } from '../../lib/mapTiles'
 import { cumulativeKm, type RouteSample, type RouteHighlights } from '../../lib/routeForecast'
 import { fmtDistance, fmtElevation, fmtWind, fmtTime, toF, type Unit } from './format'
-import 'leaflet/dist/leaflet.css'
+// Leaflet's CSS as a URL, linked when the map first mounts (not in the page head: it would block the first paint)
+import leafletCssUrl from 'leaflet/dist/leaflet.css?url'
+import { TEMP_BANDS, getTempBand, tempBandIndex } from '../../lib/tempBand'
 
 const WIND_DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 const STYLE_TIMEOUT_MS = 8000
 
-// Feels-like colour scale, same tones as the kit card tiers (cold blue → hot red)
-const TEMP_STOPS: [number, [number, number, number]][] = [
-  [0, [13, 71, 161]], [6, [21, 101, 192]], [11, [74, 144, 217]],
-  [15, [46, 158, 90]], [20, [245, 166, 35]], [25, [217, 48, 37]],
-]
-export function tempColor(c: number): string {
-  if (c <= TEMP_STOPS[0][0]) return rgb(TEMP_STOPS[0][1])
-  for (let i = 1; i < TEMP_STOPS.length; i++) {
-    const [t1, c1] = TEMP_STOPS[i], [t0, c0] = TEMP_STOPS[i - 1]
-    if (c <= t1) {
-      const f = (c - t0) / (t1 - t0)
-      return rgb(c0.map((v, k) => Math.round(v + (c1[k] - v) * f)) as [number, number, number])
-    }
-  }
-  return rgb(TEMP_STOPS[TEMP_STOPS.length - 1][1])
+// Feels-like colour along the route: the brand's flat temperature bands (lib/tempBand), no blending.
+// Leaflet draws SVG attributes, which can't read CSS variables, so resolve the token once at runtime.
+const cssColor = (value: string) => {
+  const m = value.match(/^var\((--[^)]+)\)$/)
+  return m ? getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() || '#111111' : value
 }
-const rgb = ([r, g, b]: [number, number, number]) => `rgb(${r},${g},${b})`
+export const tempColor = (c: number) => cssColor(getTempBand(c).color)
 
 /** Feels-like at any km, interpolated between the forecast samples */
 function tempAtKm(samples: RouteSample[], km: number): number {
@@ -42,15 +34,15 @@ function tempAtKm(samples: RouteSample[], km: number): number {
 function WindBadge({ weather, unit }: { weather: HourlySlice; unit: Unit }) {
   const fromLabel = WIND_DIRS[Math.round(weather.windDirection / 45) % 8]
   return (
-    <div className="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur-sm rounded-lg px-[10px] py-[8px] shadow-[0_2px_12px_rgba(0,0,0,0.12)] flex items-center gap-[10px] border border-border pointer-events-none">
-      <div style={{ transform: `rotate(${weather.windDirection}deg)` }} className="flex items-center justify-center text-[#4A90D9] shrink-0">
-        <svg viewBox="0 0 14 18" fill="currentColor" width="13" height="17">
+    <div className="absolute top-3 right-3 z-[400] bg-paper/95 backdrop-blur-sm rounded-card px-[10px] py-[8px] shadow-pop flex items-center gap-[10px] pointer-events-none">
+      <div style={{ transform: `rotate(${weather.windDirection}deg)` }} className="flex items-center justify-center text-ink shrink-0">
+        <svg viewBox="0 0 14 18" fill="currentColor" width="13" height="17" aria-hidden="true">
           <path d="M7 0 L13.5 15 L7 10.5 L0.5 15 Z" />
         </svg>
       </div>
       <div>
-        <div className="font-head text-[12px] font-bold text-text leading-[1.2]">{fmtWind(weather.windspeed, unit)}</div>
-        <div className="text-[10px] text-text-light mt-[1px]">From {fromLabel}</div>
+        <div className="font-sans text-[12px] font-semibold text-ink leading-[1.2]">{fmtWind(weather.windspeed, unit)}</div>
+        <div className="text-[10px] text-stone mt-[1px]">From {fromLabel}</div>
       </div>
     </div>
   )
@@ -68,11 +60,21 @@ function loadStylesheet(href: string): Promise<void> {
   })
 }
 
+function useLeafletCss() {
+  useEffect(() => {
+    if (document.querySelector('link[data-leaflet-css]')) return
+    const link = document.createElement('link')
+    link.rel = 'stylesheet'; link.href = leafletCssUrl; link.dataset.leafletCss = ''
+    document.head.appendChild(link)
+  }, [])
+}
+
 export default function RouteMap({ route, unit, weather, samples = [], highlights, startHour }: {
   route: GpxRoute; unit: Unit; weather: HourlySlice | null
   /** Forecast along the route — colours the line by how it feels */
   samples?: RouteSample[]; highlights?: RouteHighlights | null; startHour: number
 }) {
+  useLeafletCss()
   const mapRef = useRef<HTMLDivElement>(null)
   const leafletMapRef = useRef<import('leaflet').Map | null>(null)
   const leafletRef = useRef<typeof import('leaflet') | null>(null)
@@ -165,22 +167,22 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
         }
       }
     } else {
-      L.polyline(pts.map((_, i) => latlng(i)), { ...line, color: '#FF5130' }).addTo(layer)
+      L.polyline(pts.map((_, i) => latlng(i)), { ...line, color: cssColor('var(--color-signal)') }).addTo(layer)
     }
 
     const dot = (color: string) => L.divIcon({
-      html: `<div style="width:14px;height:14px;border-radius:50%;background:${color};border:2.5px solid white;box-shadow:0 1px 6px rgba(0,0,0,0.35)"></div>`,
+      html: `<div style="width:14px;height:14px;border-radius:50%;background:${color};border:2.5px solid ${cssColor('var(--color-paper)')};box-shadow:0 1px 6px rgb(17 17 17 / 0.35)"></div>`,
       className: '', iconSize: [14, 14], iconAnchor: [7, 7],
     })
-    L.marker(latlng(0), { icon: dot('#2E9E5A'), pane: 'route', keyboard: false }).addTo(layer)
-    L.marker(latlng(pts.length - 1), { icon: dot('#111110'), pane: 'route', keyboard: false }).addTo(layer)
+    L.marker(latlng(0), { icon: dot(cssColor('var(--color-signal)')), pane: 'route', keyboard: false }).addTo(layer)
+    L.marker(latlng(pts.length - 1), { icon: dot(cssColor('var(--color-ink)')), pane: 'route', keyboard: false }).addTo(layer)
 
     // Small labelled pins for what the kit card mentions
     const cum = cumulativeKm(route)
     const pointAtKm = (km: number) => { let i = 0; while (i < cum.length - 1 && cum[i] < km) i++; return latlng(i) }
     const clock = (offsetH: number) => { const m = Math.round((startHour + offsetH) * 12) * 5; return fmtTime(Math.floor(m / 60) % 24, m % 60, unit) }
     const pin = (text: string, color: string) => L.divIcon({
-      html: `<div style="position:absolute;left:0;bottom:8px;transform:translateX(-50%);width:max-content;white-space:nowrap;background:white;color:${color};border:1.5px solid ${color};border-radius:8px;padding:3px 7px;font:600 11px/1.2 'Space Grotesk',sans-serif;box-shadow:0 2px 8px rgba(0,0,0,0.18)">${text}</div>`,
+      html: `<div style="position:absolute;left:0;bottom:8px;transform:translateX(-50%);width:max-content;white-space:nowrap;background:${cssColor('var(--color-paper)')};color:${cssColor('var(--color-ink)')};border-left:4px solid ${color};border-radius:6px;padding:3px 7px;font:600 11px/1.2 'DM Sans Variable','DM Sans',sans-serif;box-shadow:0 2px 8px rgb(17 17 17 / 0.18)">${text}</div>`,
       className: '', iconSize: [0, 0],
     })
     const temp = (c: number) => unit === 'F' ? `${toF(c)}°F` : `${c}°C`
@@ -190,7 +192,7 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
     }
     if (highlights?.rain) {
       const r = highlights.rain
-      L.marker(pointAtKm(r.km), { icon: pin(`Rain from ${clock(r.offsetH)}`, '#4A90D9'), pane: 'route', keyboard: false }).addTo(layer)
+      L.marker(pointAtKm(r.km), { icon: pin(`Rain from ${clock(r.offsetH)}`, cssColor('var(--color-ink)')), pane: 'route', keyboard: false }).addTo(layer)
     }
   }, [ready, route, samples, highlights, unit, startHour])
 
@@ -200,29 +202,29 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
 
   return (
     <div className="mt-7 animate-fade-up">
-      <div className="bg-white rounded-2xl border border-border overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3 sm:px-[22px] border-b border-border">
+      <div className="bg-paper rounded-card overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-3 sm:px-[22px] border-b border-mist">
           <div className="flex items-center gap-2">
-            <IconMap size={16} className="text-coral shrink-0" />
-            <span className="font-head text-[14px] font-bold text-text truncate max-w-[140px] sm:max-w-[220px]">{route.name}</span>
+            <IconMap size={16} className="text-ink shrink-0" />
+            <span className="font-sans text-[14px] font-semibold text-ink truncate max-w-[140px] sm:max-w-[220px]">{route.name}</span>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <span className="font-head text-[12px] text-text-mid">{fmtDistance(route.distanceKm, unit)}</span>
+            <span className="font-sans text-[12px] text-stone">{fmtDistance(route.distanceKm, unit)}</span>
             <span className="text-border">·</span>
-            <span className="font-head text-[12px] text-text-mid">↑ {fmtElevation(route.elevationGainM, unit)}</span>
+            <span className="font-sans text-[12px] text-stone">↑ {fmtElevation(route.elevationGainM, unit)}</span>
           </div>
         </div>
         <div className="relative">
           <div ref={mapRef} className="w-full h-[320px] sm:h-[400px]" />
           {/* Custom zoom controls */}
-          <div className="absolute top-3 left-3 z-[400] flex flex-col bg-white/95 backdrop-blur-sm rounded-lg border border-border shadow-[0_2px_12px_rgba(0,0,0,0.12)] overflow-hidden">
+          <div className="absolute top-3 left-3 z-[400] flex flex-col bg-paper/95 backdrop-blur-sm rounded-card shadow-pop overflow-hidden">
             <button onClick={() => leafletMapRef.current?.zoomIn()} aria-label="Zoom in"
-              className="p-[9px] flex items-center justify-center text-text hover:bg-black/5 transition-colors cursor-pointer">
+              className="p-[9px] flex items-center justify-center text-ink hover:bg-black/5 transition-colors cursor-pointer">
               <IconPlusMedium size={14} />
             </button>
-            <div className="h-px bg-border" />
+            <div className="h-px bg-mist" />
             <button onClick={() => leafletMapRef.current?.zoomOut()} aria-label="Zoom out"
-              className="p-[9px] flex items-center justify-center text-text hover:bg-black/5 transition-colors cursor-pointer">
+              className="p-[9px] flex items-center justify-center text-ink hover:bg-black/5 transition-colors cursor-pointer">
               <IconMinusMedium size={14} />
             </button>
           </div>
@@ -232,12 +234,15 @@ export default function RouteMap({ route, unit, weather, samples = [], highlight
 
         {/* Legend: feels-like range along the route, under the map so it never covers the line */}
         {samples.length >= 2 && (
-          <div className="flex items-center gap-3 px-4 py-[10px] sm:px-[22px] border-t border-border">
-            <span className="font-head text-[11px] font-semibold uppercase tracking-[0.06em] text-text-light">Feels like on the route</span>
-            <div className="flex items-center gap-2 font-head text-[12px] font-semibold text-text">
+          <div className="flex items-center gap-3 px-4 py-[10px] sm:px-[22px] border-t border-mist">
+            <span className="kc-label">Feels like on the route</span>
+            <div className="flex items-center gap-2 kc-num text-[12px] font-semibold text-ink">
               <span>{legendTemp(tMin)}</span>
-              <span className="block w-16 sm:w-24 h-1.5 rounded-full"
-                style={{ background: `linear-gradient(to right, ${tempColor(tMin)}, ${tempColor((tMin + tMax) / 2)}, ${tempColor(tMax)})` }} />
+              <span className="flex gap-[2px] w-16 sm:w-24" aria-hidden="true">
+                {TEMP_BANDS.slice(tempBandIndex(tMin), tempBandIndex(tMax) + 1).map(b => (
+                  <span key={b.key} className="block flex-1 h-1.5 rounded-[2px]" style={{ background: b.color }} />
+                ))}
+              </span>
               <span>{legendTemp(tMax)}</span>
             </div>
           </div>

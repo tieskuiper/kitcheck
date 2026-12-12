@@ -24,11 +24,11 @@ const F_ROWS = [15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90];
 const cRows = C_ROWS.map((c) => ({
   label: `${c}°C`, sublabel: `${toF(c)}°F`,
   href: TEMP_PAGES.some((p) => p.tempC === c) ? pathFor(c) : undefined,
-  kit: kitAt(c),
+  kit: kitAt(c), tempC: c,
 }));
 const fRows = F_ROWS.map((f) => ({
   label: `${f}°F`, sublabel: `${Math.round(fToC(f))}°C`,
-  kit: kitAt(fToC(f)),
+  kit: kitAt(fToC(f)), tempC: fToC(f),
 }));
 
 const effortShift = INTENSITY_OPTIONS.map((o) => ({
@@ -69,41 +69,39 @@ const crumbs = [
   ]}
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary max-sm:hidden">Use the calculator</a>
+    <a href="/" class="btn-secondary-outline hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
   <PageHero
     byline
-    eyebrow="Interactive chart"
-    title="Cycling clothing <span class='text-coral'>temperature chart</span>"
+    title="Cycling clothing temperature chart"
     lead="Slide to any temperature and see what to wear, from deep winter to a hot summer day. Change the effort, add wind or rain, and watch the kit change."
     crumbs={[{ name: "kitcheck.cc", href: "/" }, { name: "What to wear cycling", href: "/guide/" }, { name: "Temperature chart" }]}
   />
 
-  <section class="bg-bg">
+  <section class="bg-chalk">
     <div class="container py-12 md:py-16">
-      <ChartExplorer client:load />
+      <ChartExplorer client:idle />
     </div>
   </section>
 
   <!-- Full table: also the version search engines and AI tools read -->
-  <section class="bg-bg border-t border-border">
+  <section class="bg-chalk border-t border-mist">
     <div class="container py-16 md:py-20">
       <SectionHead
-        eyebrow="Reference"
         title="The full chart as a table"
         lead="Every temperature in one table, at a moderate pace, in light wind and without rain. Optional items in grey."
       />
-      <details class="group">
-        <summary class="list-none [&::-webkit-details-marker]:hidden inline-flex items-center gap-2 font-head text-sm font-semibold text-coral cursor-pointer mb-5">
+      <details class="group" data-accordion>
+        <summary class="list-none [&::-webkit-details-marker]:hidden kc-action inline-flex items-center gap-2 font-sans text-sm font-semibold text-ink cursor-pointer mb-5">
           <span class="group-open:hidden">Show the table</span><span class="hidden group-open:inline">Hide the table</span>
         </summary>
-        <div class="flex rounded-lg border border-border overflow-hidden font-head text-[13px] font-semibold leading-none w-fit mb-4" role="group" aria-label="Table unit">
-          <button type="button" data-chart-unit="C" aria-pressed="true" class="chart-unit px-3 py-[9px] cursor-pointer">°C</button>
-          <button type="button" data-chart-unit="F" aria-pressed="false" class="chart-unit px-3 py-[9px] cursor-pointer">°F</button>
+        <div class="kc-seg mb-4" role="group" aria-label="Table unit">
+          <button type="button" data-chart-unit="C" aria-pressed="true">°C</button>
+          <button type="button" data-chart-unit="F" aria-pressed="false">°F</button>
         </div>
-        <div data-chart="C"><KitTable rows={cRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
-        <div data-chart="F" hidden><KitTable rows={fRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
+        <div data-chart="C" data-unit-skip><KitTable rows={cRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
+        <div data-chart="F" hidden data-unit-skip><KitTable rows={fRows} caption="Feels-like temperature, moderate pace, light wind, no rain." /></div>
       </details>
     </div>
   </section>
@@ -117,20 +115,20 @@ const crumbs = [
   />
   <SiteFooter slot="footer" />
 
-  <style>
-    .chart-unit { background: transparent; color: var(--color-text-mid); transition: background 0.15s, color 0.15s; }
-    .chart-unit[aria-pressed="true"] { background: var(--color-coral); color: #fff; }
-  </style>
-
   <script>
-    import { preferredUnit } from "../../lib/units";
+    import { preferredUnit, saveUnit } from "../../lib/units";
     // Both tables are in the HTML (for search engines); the toggle only shows one
     const buttons = document.querySelectorAll<HTMLButtonElement>("[data-chart-unit]");
     const show = (unit: string) => {
       document.querySelectorAll<HTMLElement>("[data-chart]").forEach((el) => (el.hidden = el.dataset.chart !== unit));
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.chartUnit === unit)));
     };
-    buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.chartUnit!)));
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      const unit = b.dataset.chartUnit as "C" | "F";
+      saveUnit(unit);
+      window.dispatchEvent(new CustomEvent("kitcheck:unit", { detail: { unit } }));
+    }));
+    window.addEventListener("kitcheck:unit", (e) => show((e as CustomEvent<{ unit: string }>).detail.unit));
     show(preferredUnit());
   </script>
 </Base>

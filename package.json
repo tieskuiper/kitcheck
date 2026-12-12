@@ -1,7 +1,7 @@
 {
   "name": "kitcheck",
   "type": "module",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "packageManager": "pnpm@11.20.0",
   "engines": {
     "node": ">=22.12.0",
@@ -14,17 +14,20 @@
     "check": "astro check",
     "astro": "astro",
     "docs:kit": "node --no-warnings --import ./scripts/ts-resolve.mjs scripts/kit-docs.mjs",
-    "docs:kit:check": "node --no-warnings --import ./scripts/ts-resolve.mjs scripts/kit-docs.mjs --check"
+    "docs:kit:check": "node --no-warnings --import ./scripts/ts-resolve.mjs scripts/kit-docs.mjs --check",
+    "icons:check": "node scripts/check-kit-icons.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.1",
     "@astrojs/sitemap": "^3.7.4",
     "@central-icons-react/round-outlined-radius-3-stroke-2": "^1.1.215",
-    "@fontsource/dm-sans": "^5.3.0",
-    "@fontsource/space-grotesk": "^5.3.0",
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource-variable/unbounded": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.8",
+    "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "maplibre-gl": "^6.13.0",
     "react": "^19.3.0",

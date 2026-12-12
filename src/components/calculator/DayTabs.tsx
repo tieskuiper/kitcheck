@@ -5,17 +5,15 @@ export default function DayTabs({ days, selected, onChange }: {
   days: ReturnType<typeof getDayLabels>; selected: number; onChange: (i: number) => void
 }) {
   return (
-    <div className="flex gap-2 overflow-x-auto pb-1 mb-4 scrollbar-hide">
+    <div className="flex gap-1 p-1 rounded-card bg-mist overflow-x-auto mb-4 scrollbar-hide">
       {days.map(d => {
         const active = d.index === selected
         return (
           <button key={d.index} onClick={() => onChange(d.index)}
-            className={`shrink-0 flex flex-col items-center px-[14px] py-[9px] rounded-[10px] cursor-pointer font-head text-[12px] font-semibold transition-all min-w-[68px] hover:opacity-90 ${active
-              ? 'border-[1.5px] border-coral bg-coral/[6%] text-coral'
-              : 'border-[1.5px] border-border bg-transparent text-text-mid'
-              }`}>
+            aria-pressed={active}
+            className={`shrink-0 flex flex-col items-center px-[14px] py-[8px] min-h-11 rounded-[12px] cursor-pointer font-sans text-[13px] font-semibold transition-colors min-w-[64px] ${active ? 'bg-paper text-ink' : 'bg-transparent text-ink/70 hover:bg-paper/50'}`}>
             <span>{d.label}</span>
-            <span className="text-[10px] font-normal opacity-70 mt-0.5">{d.date}</span>
+            <span className="text-[11px] font-normal opacity-80 mt-0.5">{d.date}</span>
           </button>
         )
       })}

@@ -10,28 +10,28 @@ import SiteFooter from "../components/SiteFooter.astro";
   canonical="https://kitcheck.cc/privacy/"
 >
   <SiteHeader slot="header">
-    <a href="/" class="btn-primary">Use the calculator</a>
+    <a href="/" class="btn-primary hidden lg:inline-flex">Use the calculator</a>
   </SiteHeader>
 
-  <section class="bg-bg">
+  <section class="bg-chalk">
     <div class="container">
       <div class="max-w-2xl pt-16 md:pt-18 lg:pt-20 pb-12 md:pb-14">
-        <nav class="flex items-center gap-2 text-xs text-text-light mb-5">
-          <a href="/" class="hover:text-text-mid transition-colors">kitcheck.cc</a>
+        <nav class="flex items-center gap-2 text-xs text-stone mb-5">
+          <a href="/" class="hover:text-stone transition-colors">kitcheck.cc</a>
           <span>›</span>
-          <span class="text-text-mid">Privacy policy</span>
+          <span class="text-stone">Privacy policy</span>
         </nav>
-        <h1 class="font-head text-3xl md:text-4xl font-bold tracking-tight leading-[1.1] text-text mb-4">
+        <h1 class="font-display text-h1 text-ink mb-4">
           Privacy policy
         </h1>
-        <p class="text-text-mid leading-relaxed">
+        <p class="text-stone leading-relaxed">
           Last updated: November 2026
         </p>
       </div>
     </div>
   </section>
 
-  <section class="bg-bg border-t border-border">
+  <section class="bg-chalk border-t border-mist">
     <div class="container py-14 md:py-18">
       <div class="max-w-2xl prose-custom">
 
@@ -113,6 +113,7 @@ import SiteFooter from "../components/SiteFooter.astro";
         <ul>
           <li>Google Analytics: 2 months for individual event data, then deleted automatically; only aggregated reports are kept longer</li>
           <li>Your cookie choice: 12 months in your browser, after which we ask again</li>
+          <li>The menu item you came from (for the sliding menu highlight): in your browser until you close the tab</li>
           <li>Your average speed for GPX routes (if you set one): in your browser only, until you reset it</li>
           <li>Your choice of °C or °F (if you switch): in your browser only</li>
           <li>Weather and place name lookups: not stored by us</li>
@@ -145,10 +146,10 @@ import SiteFooter from "../components/SiteFooter.astro";
 
 <style>
   .prose-custom h2 {
-    font-family: var(--font-head, inherit);
+    font-family: var(--font-sans, inherit);
     font-weight: 700;
     font-size: 1.125rem;
-    color: var(--color-text);
+    color: var(--color-ink);
     margin-top: 2rem;
     margin-bottom: 0.5rem;
   }
@@ -156,7 +157,7 @@ import SiteFooter from "../components/SiteFooter.astro";
   .prose-custom ul {
     font-size: 0.9375rem;
     line-height: 1.75;
-    color: var(--color-text-mid);
+    color: var(--color-stone);
     margin-bottom: 1rem;
   }
   .prose-custom ul {
@@ -167,8 +168,9 @@ import SiteFooter from "../components/SiteFooter.astro";
     margin-bottom: 0.25rem;
   }
   .prose-custom a {
-    color: var(--color-coral);
-    text-decoration: none;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .prose-custom a:hover {
     opacity: 0.75;

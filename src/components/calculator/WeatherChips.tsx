@@ -1,27 +1,22 @@
-import { IconThermostat, IconWind, IconRainy, IconCloud } from '@central-icons-react/round-outlined-radius-3-stroke-2'
 import type { HourlySlice } from '../../lib/openmeteo'
-import { toF, fmtWind, type Unit } from './format'
+import { toF, toMph, type Unit } from './format'
 
-// ── Weather chips ─────────────────────────────────────────────────────────────
+// ── Conditions strip (brand §7): label + number + unit per cell, mist hairlines between ──
 export default function WeatherChips({ weather, unit }: { weather: HourlySlice; unit: Unit }) {
-  const temp = unit === 'F' ? `${toF(weather.temperature)}°F` : `${weather.temperature}°C`
-  const chips = [
-    { icon: <IconThermostat size={18} className="text-coral shrink-0" />, label: 'Temperature', value: temp },
-    { icon: <IconWind size={18} className="text-coral shrink-0" />, label: 'Wind', value: fmtWind(weather.windspeed, unit) },
-    { icon: <IconRainy size={18} className="text-coral shrink-0" />, label: 'Rain', value: `${weather.precipProb}%` },
-    { icon: <IconCloud size={18} className="text-coral shrink-0" />, label: 'Cloud', value: `${weather.cloudcover}%` },
+  const cells = [
+    { label: 'Temperature', value: unit === 'F' ? toF(weather.temperature) : weather.temperature, unit: `°${unit}` },
+    { label: 'Wind', value: unit === 'F' ? toMph(weather.windspeed) : weather.windspeed, unit: unit === 'F' ? 'mph' : 'km/h' },
+    { label: 'Rain', value: weather.precipProb, unit: '%' },
+    { label: 'Cloud', value: weather.cloudcover, unit: '%' },
   ]
   return (
-    <div className="grid grid-cols-2 gap-2 mt-3 animate-fade-up">
-      {chips.map(c => (
-        <div key={c.label} className="bg-coral/5 border border-coral/[13%] rounded-[10px] py-[10px] px-3 flex items-center gap-2 md:gap-3">
-          {c.icon}
-          <div>
-            <div className="font-head text-[15px] font-bold text-text leading-[1.1]">{c.value}</div>
-            <div className="text-[10px] text-text-light uppercase tracking-[0.05em]">{c.label}</div>
-          </div>
+    <dl className="grid grid-cols-2 sm:grid-cols-4 mt-4 rounded-card bg-chalk divide-mist [&>div]:border-mist [&>div:nth-child(n+3)]:border-t sm:[&>div:nth-child(n+3)]:border-t-0 [&>div:nth-child(even)]:border-l sm:[&>div:nth-child(n+2)]:border-l animate-fade-up">
+      {cells.map(c => (
+        <div key={c.label} className="px-3 py-2.5 min-w-0">
+          <dt className="kc-label">{c.label}</dt>
+          <dd className="mt-1 text-ink"><span className="kc-num text-num">{c.value}</span><span className="text-[13px] font-medium text-stone ml-1">{c.unit}</span></dd>
         </div>
       ))}
-    </div>
+    </dl>
   )
 }
