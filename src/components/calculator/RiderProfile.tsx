@@ -12,7 +12,7 @@ export default function RiderProfile({ intensity, onIntensityChange, warmthBias,
       <div className="font-sans text-[15px] font-semibold mb-4">Rider profile</div>
       <div className="mb-4">
         <Label text="Intensity" />
-        <div className="grid grid-cols-2 gap-1 p-1 rounded-card bg-mist">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-card bg-chalk">
           {INTENSITY_OPTIONS.map(o => (
             <button key={o.value} onClick={() => onIntensityChange(o.value)}
               aria-pressed={intensity === o.value}

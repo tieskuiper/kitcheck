@@ -130,7 +130,7 @@ export default function ChartExplorer() {
           </div>
 
           <p className="kc-label text-stone mt-6 mb-2">Effort</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-1 p-1 rounded-card bg-mist">
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-1 p-1 rounded-card bg-chalk">
             {INTENSITY_OPTIONS.map(o => (
               <button key={o.value} type="button" aria-pressed={intensity === o.value} onClick={() => setIntensity(o.value)}
                 className={`flex items-center gap-2 px-3 min-h-10 rounded-[12px] cursor-pointer text-left transition-colors ${intensity === o.value ? 'bg-paper' : 'bg-transparent hover:bg-paper/50'}`}>

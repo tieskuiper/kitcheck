@@ -5,7 +5,7 @@ export default function DayTabs({ days, selected, onChange }: {
   days: ReturnType<typeof getDayLabels>; selected: number; onChange: (i: number) => void
 }) {
   return (
-    <div className="flex gap-1 p-1 rounded-card bg-mist overflow-x-auto mb-4 scrollbar-hide">
+    <div className="flex gap-1 p-1 rounded-card bg-chalk overflow-x-auto mb-4 scrollbar-hide">
       {days.map(d => {
         const active = d.index === selected
         return (

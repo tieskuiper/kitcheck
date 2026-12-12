@@ -36,7 +36,7 @@ export default function Calculator() {
     <section id="calculator" className="bg-chalk">
       <div className="container">
         <div className="pt-6 md:pt-10 pb-10 md:pb-16 lg:pb-20">
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-6 lg:gap-8 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-start">
 
             {/* Left: inputs */}
             <div id="ride-inputs" className="flex flex-col gap-3.5 min-w-0 scroll-mt-24">
