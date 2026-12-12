@@ -78,7 +78,7 @@ export default function Calculator() {
                 </div>
               )}
               {c.kitResult && c.score && c.weatherLoaded ? (
-                <KitCard kitResult={c.kitResult} score={c.score} unit={c.unit} highlights={c.highlights} startHour={c.selectedHour}
+                <KitCard kitResult={c.kitResult} score={c.score} unit={c.unit} airTempC={c.weather?.temperature} highlights={c.highlights} startHour={c.selectedHour}
                   routeFallback={c.routeFallback} context={[when, place, effort].filter(Boolean).join(' · ')} />
               ) : (
                 <div className="kc-panel p-12 text-center text-stone">

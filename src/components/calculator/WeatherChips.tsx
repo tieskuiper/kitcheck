@@ -4,7 +4,7 @@ import { toF, toMph, type Unit } from './format'
 // ── Conditions strip (brand §7): label + number + unit per cell, mist hairlines between ──
 export default function WeatherChips({ weather, unit }: { weather: HourlySlice; unit: Unit }) {
   const cells = [
-    { label: 'Temperature', value: unit === 'F' ? toF(weather.temperature) : weather.temperature, unit: `°${unit}` },
+    { label: 'Air temperature', value: unit === 'F' ? toF(weather.temperature) : weather.temperature, unit: `°${unit}` },
     { label: 'Wind', value: unit === 'F' ? toMph(weather.windspeed) : weather.windspeed, unit: unit === 'F' ? 'mph' : 'km/h' },
     { label: 'Rain', value: weather.precipProb, unit: '%' },
     { label: 'Cloud', value: weather.cloudcover, unit: '%' },

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Calculator result shows the forecast’s air temperature next to the feels-like temperature, both named, so the big number is never mistaken for the forecast.
+
 ## [1.6.0] - 2026-12-12
 
 ### Changed
