@@ -46,9 +46,11 @@ pnpm docs:kit | pnpm docs:kit:check
   only as one `<em>` phrase in the homepage and /guide/ hero H1s. Sentence case, no forced lowercase.
   Temperature colours only via `getTempBand()` in `src/lib/tempBand.ts`. No drawn circles or arrows
   (the wavy link underline is the only drawn element). Favicon = the bare cap emblem (dark-mode aware
-  `public/favicon.svg`), not the app tile; the tile stays for apple-touch-icon and the manifest. The kit
-  result keeps the illustrated item icons (`src/components/calculator/kitIcons.ts`, own colours) instead of
-  the kit's checkbox list. Propose style changes small first.
+  `public/favicon.svg`), not the app tile; the tile stays for apple-touch-icon and the manifest. Header and
+  footer logo 20px desktop / 18px mobile (owner: the kit's 26px was too big). The kit result keeps the
+  illustrated item icons instead of the kit's checkbox list: artwork in `brand/kit-icons/` (`final/` is
+  inlined by `kitIcons.ts`, `work/` is the editable version; workflow in its README, `pnpm icons:check`).
+  Propose style changes small first.
 - **Pages:** few strong pages over many near-duplicates (no separate °F pages).
 - **Brand-neutral:** no product recommendations, affiliate links or ads in the advice.
 

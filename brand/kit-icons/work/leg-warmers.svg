@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Leg warmers (lower body). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/leg-warmers.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Leg warmers</title>
+  <g id="artwork">
+    <path id="ink-1" d="M11 3 h15 Q28.5 32 22.5 61 h-8 Q13.5 32 11 3 Z M36 3 h15 Q53.5 32 47.5 61 h-8 Q38.5 32 36 3 Z" fill="#111111"/>
+    <circle id="signal-1" cx="12.5" cy="6" r=".9" fill="#FF4D00"/>
+    <circle id="signal-2" cx="15.5" cy="6" r=".9" fill="#FF4D00"/>
+    <circle id="signal-3" cx="18.5" cy="6" r=".9" fill="#FF4D00"/>
+    <circle id="signal-4" cx="21.5" cy="6" r=".9" fill="#FF4D00"/>
+    <circle id="signal-5" cx="24.5" cy="6" r=".9" fill="#FF4D00"/>
+    <circle id="signal-6" cx="37.5" cy="6" r=".9" fill="#FF4D00"/>
+    <circle id="signal-7" cx="40.5" cy="6" r=".9" fill="#FF4D00"/>
+    <circle id="signal-8" cx="43.5" cy="6" r=".9" fill="#FF4D00"/>
+    <circle id="signal-9" cx="46.5" cy="6" r=".9" fill="#FF4D00"/>
+    <circle id="signal-10" cx="49.5" cy="6" r=".9" fill="#FF4D00"/>
+    <ellipse id="charcoal-1" cx="19.5" cy="27" rx="3.5" ry="4.5" fill="#3A3A38"/>
+    <ellipse id="charcoal-2" cx="44.5" cy="27" rx="3.5" ry="4.5" fill="#3A3A38"/>
+  </g>
+</svg>

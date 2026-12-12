@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Gilet (upper body). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/gilet.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Gilet</title>
+  <g id="artwork">
+    <path id="signal-1" d="M23 9 Q32 15 41 9 L46 12 Q42 18 45 26 L45 55 Q32 58 19 55 L19 26 Q22 18 18 12 Z" fill="#FF4D00"/>
+    <path id="ink-1" d="M19 30 Q20 42 19 55 Q22 56 24 56 L24 31 Z M45 30 Q44 42 45 55 Q42 56 40 56 L40 31 Z" fill="#111111"/>
+    <path id="signal-2" d="M25 5 L39 5 L40 12 Q32 16 24 12 Z" fill="#FF4D00"/>
+    <path id="ink-2" d="M25 5 L39 5 L39.4 7.5 L24.6 7.5 Z" fill="#111111"/>
+    <rect id="ink-3" x="31.2" y="7" width="1.6" height="49" rx=".8" fill="#111111"/>
+  </g>
+</svg>

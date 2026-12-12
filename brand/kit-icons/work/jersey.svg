@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Jersey (upper body). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/jersey.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Jersey</title>
+  <g id="artwork">
+    <path id="signal-1" d="M22 9 L9 16 L5 29 L14 32 L19 24 Z M42 9 L55 16 L59 29 L50 32 L45 24 Z" fill="#FF4D00"/>
+    <path id="signal-2" d="M22 9 Q32 15 42 9 L45 11 L45 55 Q32 58 19 55 L19 11 Z" fill="#FF4D00"/>
+    <path id="ink-1" d="M5 29 L14 32 L15.2 28.6 L6.2 25.6 Z M59 29 L50 32 L48.8 28.6 L57.8 25.6 Z" fill="#111111"/>
+    <path id="ink-2" d="M26 11 Q32 15 38 11 L38 14 Q32 18 26 14 Z" fill="#111111"/>
+    <rect id="cream-1" x="31.2" y="15" width="1.6" height="41" rx=".8" fill="#F6EFE2"/>
+  </g>
+</svg>

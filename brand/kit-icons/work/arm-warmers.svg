@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Arm warmers (upper body). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/arm-warmers.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Arm warmers</title>
+  <g id="artwork">
+    <path id="ink-1" d="M13 6 h12 Q26.5 32 22.5 58 h-7 Q14.5 32 13 6 Z M37 6 h12 Q50.5 32 46.5 58 h-7 Q38.5 32 37 6 Z" fill="#111111"/>
+    <circle id="signal-1" cx="14.5" cy="9" r=".9" fill="#FF4D00"/>
+    <circle id="signal-2" cx="17.5" cy="9" r=".9" fill="#FF4D00"/>
+    <circle id="signal-3" cx="20.5" cy="9" r=".9" fill="#FF4D00"/>
+    <circle id="signal-4" cx="23.5" cy="9" r=".9" fill="#FF4D00"/>
+    <circle id="signal-5" cx="38.5" cy="9" r=".9" fill="#FF4D00"/>
+    <circle id="signal-6" cx="41.5" cy="9" r=".9" fill="#FF4D00"/>
+    <circle id="signal-7" cx="44.5" cy="9" r=".9" fill="#FF4D00"/>
+    <circle id="signal-8" cx="47.5" cy="9" r=".9" fill="#FF4D00"/>
+  </g>
+</svg>

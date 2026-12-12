@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KitCheck kit icon, WORK file: Socks (feet). Edit in Illustrator/Figma on the 64x64 artboard,
+     then export to ../final/socks.svg (see ../README.md). Shapes are named by palette role. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Socks</title>
+  <g id="artwork">
+    <path id="light-1" d="M22 8 h16 v28 l11 8 c6 4 4 13 -3 13 h-15 c-6 0 -9 -4 -9 -10 z" fill="#E4D8C0"/>
+    <path id="cream-1" d="M22 8 h16 v3 h-16 z" fill="#F6EFE2"/>
+    <path id="signal-1" d="M22 44 c0 7 3 13 9 13 h2 c-4 -3 -5 -8 -4 -13 z" fill="#FF4D00"/>
+    <path id="signal-2" d="M43 41 l6 3 c6 4 4 13 -3 13 h-2 c4 -4 3 -11 -1 -16 z" fill="#FF4D00"/>
+  </g>
+</svg>
